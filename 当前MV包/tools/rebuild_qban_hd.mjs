@@ -3,7 +3,7 @@
 // 每帧用与引擎相同的 unit（(1/oldFrameScale)/upp）经 drawFrame 烘焙，不缩进旧格、不降采样；
 // 版面按全表帧的脚底锚点极值放大成等格网格（同列帧脚底对齐），人物/index.json 同步更新
 // cell/pad/margin 与每帧 sheet 矩形，帧名、行列、atlas 矩形、actions 保持不变。
-// 六表共 478 格（whale/gpt/claude/gemini/本鲸扮小克/大肥鱼）必须全部存在于补丁图集，缺帧直接报错（不许静默用旧图兜底或漏帧）。
+// 五表共 386 格（whale/gpt/claude/gemini/本鲸扮小克）必须全部存在于补丁图集，缺帧直接报错（不许静默用旧图兜底或漏帧）。大肥鱼是骨骼版（部件在 q版/大肥鱼/），无 Q版动作表。
 // doubao 不在补丁内，保持原样；Grok / 笨鱼是独立静态图，不动。
 // split_cast.py 重跑会把五表覆盖回旧图集裁图并重建整个 index，慎跑。
 // 用法：node tools/rebuild_qban_hd.mjs
@@ -72,7 +72,7 @@ const result = await page.evaluate(async (baseUrl) => {
     return { cv, ax, ay };
   }
 
-  const SHEETS = ['q版/whale.png', 'q版/大肥鱼.png', 'q版/gpt.png', 'q版/claude.png', 'q版/gemini.png', 'q版/本鲸扮小克.png'];
+  const SHEETS = ['q版/whale.png', 'q版/gpt.png', 'q版/claude.png', 'q版/gemini.png', 'q版/本鲸扮小克.png'];
   const PAD = 12, MARGIN = 12;
   const out = {}, stats = {};
   for (const rel of SHEETS) {
@@ -122,4 +122,4 @@ for (const rel of Object.keys(result.out)) {
   console.log(`${rel} ${st.w}×${st.h} · ${st.total} 格 · cell ${o.cell} → ${fs.statSync(file).size} bytes`);
 }
 fs.writeFileSync(indexPath, JSON.stringify(index, null, 1));
-console.log('QBAN_NATIVE_OK（478 格全部来自补丁图集原生帧；doubao.png 无高清帧，未动；grok/笨鱼静态图未动）');
+console.log('QBAN_NATIVE_OK（386 格全部来自补丁图集原生帧；doubao.png 无高清帧，未动；grok/笨鱼静态图未动）');

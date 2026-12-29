@@ -4,15 +4,23 @@
     "noUnusedLocals": false,
     "noUnusedParameters": false,
     "paths": {
-      "@tpl/*": ["通用模板/engine/*"],
-      "@/*": ["人物/立绘/src/*"]
+      "@tpl/*": [
+        "通用模板/engine/*"
+      ],
+      "@/*": [
+        "人物/立绘/src/*"
+      ]
     }
   },
   "include": [
     "通用模板/engine/**/*.ts",
     "通用模板/preview/**/*.ts",
     "通用模板/样板/**/*.ts",
-    "人物/代码/笨鱼/benyu.ts"
+    "人物/代码/笨鱼/benyu.ts",
+    "人物/q版/大肥鱼/**/*.ts"
   ],
-  "exclude": ["存档", "node_modules"]
+  "exclude": [
+    "存档",
+    "node_modules"
+  ]
 }

@@ -397,7 +397,7 @@ track([[0, A], [0.5, B], [1, C]], u) // 多段运镜；每段起止机位要不�
 | `claude` | Claude 大小姐 | `idle`呼吸待机 `curtsy`提裙行礼 `read`低头看书 `tilt`歪头（疑问） `nod`点头 `shake`摇头 `petri`石化 `lookaround`左右张望 `sad`低落 `hop`开心跳 | `prop_teacup` `prop_book` `prop_hourglass` |
 | `doubao` | 豆包 | `idle`呼吸待机 `step`踩拍 `sway`摇摆舞 `hop`开心跳 `nod`点头 `bow`鞠躬 `tilt`歪头（疑问） `surprise`吃惊 `spin`转圈 | `prop_basket` `prop_redshoes` |
 | `gemini` | Gemini | `idle`呼吸待机 `lookaround`左右张望 `choose`两边想想再选 `hop`开心跳 `sway`摇摆舞 `spin`转圈 `nod`点头 `surprise`吃惊 `tilt`歪头（疑问） | `prop_catclock` `prop_brush` |
-| `bigfish` | 大肥鱼 | `idle`呼吸待机 `wave`挥手打招呼 `point`递出去（让位） `eat`干饭（8 帧已烘入可见饭碗） `hop`开心跳 `nod`点头 `shake`摇头 `bow`鞠躬 `sway`摇摆舞 `surprise`吃惊 `sad`低落 `spin`转圈 `shiver`发抖 | `prop_bowl` `prop_basket` |
+| `bigfish` | 大肥鱼（骨骼版） | `idle`呼吸待机 `wave`挥手打招呼 `point`递出去（让位） `eat`干饭（8 帧已烘入可见饭碗） `hop`开心跳 `nod`点头 `shake`摇头 `bow`鞠躬 `sway`摇摆舞 `surprise`吃惊 `sad`低落 `spin`转圈 `shiver`发抖 | `prop_bowl` `prop_basket` |
 | `fishcopy` | 本鲸扮小克 | `idle`呼吸待机 `wave`挥手打招呼 `point`递出去（让位） `eat`干饭 `hop`开心跳 `nod`点头 `shake`摇头 `bow`鞠躬 `sway`摇摆舞 `surprise`吃惊 `sad`低落 `spin`转圈 `shiver`发抖 | — |
 | `kimi` | Kimi | `idle`呼吸待机 `think`想事情 `nod`点头 `bow`鞠躬 `lookaround`左右张望 `shake`摇头 `sad`低落 `hop`开心跳 | `prop_scroll` |
 | `qwen` | 千问 | `idle`呼吸待机 `spin`转圈 `bow`鞠躬 `sway`摇摆舞 `nod`点头 `tilt`歪头（疑问） `hop`开心跳 `shake`摇头 | `prop_fan` `prop_teacup` |

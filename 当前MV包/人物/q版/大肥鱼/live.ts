@@ -1,4 +1,4 @@
-// 本鲸 · three.js 实时层：每个渲染帧把骨骼画进一张透明画布，当作角色纸片的贴图。
+// 大肥鱼 · three.js 实时层：每个渲染帧把骨骼画进一张透明画布，当作角色纸片的贴图。
 import * as THREE from 'three';
 import { drawWhale, loadWhale, type Pose } from './rig';
 import { blend, poseAt, secondsFromOldFrame } from './motion';
@@ -41,11 +41,11 @@ export class WhaleLive {
 }
 /** 旧素材格名 → 动作与秒数；不认识的返回 null */
 export function fromSpriteKey(key: string, clock: number): { name: string; t: number; flip?: boolean } | null {
-  const a = /^act_whale_([a-z]+)_(\d+)$/.exec(key); if (a) return { name: a[1], t: secondsFromOldFrame(a[1], Number(a[2])) };
-  const w = /^walk_whale_(\d+)$/.exec(key); if (w) return { name: 'walk_side', t: secondsFromOldFrame('walk_side', Number(w[1])), flip: true };
-  if (/^whale_(big_)?(idle|blink)$/.test(key)) return { name: 'idle', t: clock };
-  if (/^whale_(big_)?wave$/.test(key)) return { name: 'wave', t: clock };
-  if (/^whale_(big_)?point$/.test(key)) return { name: 'point', t: 0.75 + Math.max(0, clock) };
+  const a = /^act_bigfish_([a-z]+)_(\d+)$/.exec(key); if (a) return { name: a[1], t: secondsFromOldFrame(a[1], Number(a[2])) };
+  const w = /^walk_bigfish_(\d+)$/.exec(key); if (w) return { name: 'walk_side', t: secondsFromOldFrame('walk_side', Number(w[1])), flip: true };
+  if (/^bigfish_(big_)?(idle|blink)$/.test(key)) return { name: 'idle', t: clock };
+  if (/^bigfish_(big_)?wave$/.test(key)) return { name: 'wave', t: clock };
+  if (/^bigfish_(big_)?point$/.test(key)) return { name: 'point', t: 0.75 + Math.max(0, clock) };
   return null;
 }
 export { poseAt, blend, drawWhale, loadWhale };

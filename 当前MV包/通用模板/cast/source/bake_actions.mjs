@@ -43,8 +43,9 @@ const spr = (k) => { const s = getBakedSprite(k); if (!s) throw new Error(`精�
 // 步骤见仓库根 `封存/旧人物2026-12-24/README.md`）。2026-12-24 新增本鲸扮小克（bigfish）：
 // 本鲸伪装成小克的另一个形态（MV 里装作他时用这个形象），与本鲸本体并存。
 // 2026-12-29 bigfish 拆分：扮小克形态改 id 为 fishcopy（bigfish_* 格子键同步改名 fishcopy_*）；
-// 新增大肥鱼（bigfish）= 第一版本鲸像素造型的完整复制（bigfish_* 格子为 whale_* 的逐项复制，
-// 同走 WHALE_MOTION/WHALE_LINK 与 eat 盖碗），与骨骼版 whale 并存；whale 本体不再用像素格出演。
+// 新登记大肥鱼（bigfish）。归属同日按用户纠正对调：bigfish 走骨骼版（模块在 人物/q版/大肥鱼/），
+// whale 恢复图集版；bigfish_* 像素格仍为 whale_* 的逐项复制（同走 WHALE_MOTION/WHALE_LINK 与 eat 盖碗），
+// 供 wear 叠层与像素回退。
 // 当前在册七位：whale/gpt/claude/doubao/gemini/bigfish(大肥鱼)/fishcopy(本鲸扮小克)。
 const CHARS = {
   whale:  { name: '本鲸', front: 'whale_idle', blink: 'whale_blink', wave: 'whale_wave', point: 'whale_point', side: 'whale_side', ratio: { neck: 0.47, hip: 0.72 } },

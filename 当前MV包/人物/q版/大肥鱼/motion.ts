@@ -1,4 +1,4 @@
-// 本鲸 · 动作库。动作按「秒」定义；头发 / 裙摆 / 尾巴 / 呆毛 / 鳍耳不手 K，由弹簧跟着身体解算。
+// 大肥鱼 · 动作库。动作按「秒」定义；头发 / 裙摆 / 尾巴 / 呆毛 / 鳍耳不手 K，由弹簧跟着身体解算。
 import { REST, type Pose } from './rig';
 
 type Part = Partial<Pose>;
@@ -179,7 +179,7 @@ export const CLIPS: Record<string, Clip> = {
 const RATE = 60;
 const solved = new Map<string, Pose[]>();
 export const clipLength = (n: string) => CLIPS[n].dur + (CLIPS[n].hold ?? 0);
-function get(name: string): Clip { const c = CLIPS[name]; if (!c) throw new Error(`[本鲸] 没有动作「${name}」，可用：${Object.keys(CLIPS).join(' ')}`); return c; }
+function get(name: string): Clip { const c = CLIPS[name]; if (!c) throw new Error(`[大肥鱼] 没有动作「${name}」，可用：${Object.keys(CLIPS).join(' ')}`); return c; }
 
 export function solve(name: string): Pose[] {
   const hit = solved.get(name); if (hit) return hit;

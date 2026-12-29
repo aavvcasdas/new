@@ -1,4 +1,4 @@
-// 本鲸 · 分层骨骼人物。外形逐层取自 Q 版三视图（正 / 侧 / 背），不是重新画的；动作由骨骼和弹簧驱动。
+// 大肥鱼 · 分层骨骼人物。外形逐层取自 Q 版三视图（正 / 侧 / 背），不是重新画的；动作由骨骼和弹簧驱动。
 // 对外坐标：脚底中点为 (0,0)，y 向下，呆毛顶约 y=-1035。L/R 一律指画面左右。
 import { SPRITES } from './sprites';
 import frontUrl from './front.webp';
@@ -69,7 +69,7 @@ function levels(src: HTMLImageElement | HTMLCanvasElement, w: number, h: number)
 /** 载入三张部件图。第一次绘制之前必须等它完成 */
 export function loadWhale(): Promise<void> {
   if (pending) return pending;
-  const load = (url: string) => new Promise<HTMLImageElement>((ok, no) => { const m = new Image(); m.onload = () => ok(m); m.onerror = () => no(new Error('本鲸部件图载入失败')); m.src = url; });
+  const load = (url: string) => new Promise<HTMLImageElement>((ok, no) => { const m = new Image(); m.onload = () => ok(m); m.onerror = () => no(new Error('大肥鱼部件图载入失败')); m.src = url; });
   pending = (async () => {
     const [f, s, b] = await Promise.all([load(frontUrl), load(sideUrl), load(backUrl)]);
     const c = document.createElement('canvas'); c.width = s.naturalWidth; c.height = s.naturalHeight;
