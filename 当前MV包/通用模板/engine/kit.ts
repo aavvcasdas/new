@@ -321,15 +321,6 @@ export function mixLook(a: Look, b: Look, u: number): Look {
 
 
 // ---------- 常用场景件 ----------
-export function tree(h: number, color = 0x4fb85a, seed = 1): THREE.Group {
-  const g = new THREE.Group();
-  g.add(cyl(0.16, 0.26, h * 0.5, 0x7a4a2c, 6));
-  const dark = (color & 0xfefefe) >> 1;
-  put(g, ball(h * 0.3, color, true), 0, h * 0.62, 0);
-  put(g, ball(h * 0.22, dark + 0x203020, true), h * 0.18 * (hash(seed) - 0.3), h * 0.5, h * 0.14);
-  put(g, ball(h * 0.2, color, true), -h * 0.16, h * 0.82 - h * 0.1 * hash(seed + 2), 0);
-  return g;
-}
 export function pine(h: number, color = 0x2f7a55): THREE.Group {
   const g = new THREE.Group();
   g.add(cyl(0.14, 0.22, h * 0.3, 0x5a3a26, 6));

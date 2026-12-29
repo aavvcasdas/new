@@ -5,7 +5,7 @@ import type { Actor } from '@tpl/actors';
 import { FONT } from '@tpl/fonts';
 import {
   backOut, ball, box, canvasTex, clock, cloud, cone, cyl, disc, ease, easeOut, flower, glowMat, hash, lerp, mesh, paperBoat, pine, put, rock,
-  seg, setOp, sprite, toon, toonMap, tree, basic, lantern,
+  seg, setOp, sprite, toon, toonMap, basic, lantern,
 } from '@tpl/kit';
 import { book, buildTown, castle, Fireworks, hill, mushroom, straightRiver, useTown, wheel } from '@tpl/sets';
 import { FPS, type Beat } from '@tpl/timeline';
@@ -13,6 +13,53 @@ import { FPS, type Beat } from '@tpl/timeline';
 export const PI = Math.PI;
 export const many = <T,>(n: number, f: (i: number) => T): T[] => Array.from({ length: n }, (_, i) => f(i));
 export const beatSq = (bt: Beat, amt = 0.07) => bt.pulse * amt * (bt.down ? 1 : 0.6);
+
+/** 按这场戏现搭的树（不用模板 tree()）：弯干 + 分叉枝 + 叶团，逐场换形态 */
+function branchyTree(h: number, seed: number, leaf: number[]): THREE.Group {
+  const g = new THREE.Group();
+  const lean = (hash(seed * 3 + 1) - 0.5) * 0.18;
+  const low = cyl(0.1, 0.22, h * 0.45, 0x7a4a2c, 6); low.position.y = h * 0.22; low.rotation.z = lean; g.add(low);
+  const up = cyl(0.06, 0.11, h * 0.36, 0x7a4a2c, 6); up.position.set(Math.sin(lean) * h * 0.42, h * 0.6, 0); up.rotation.z = lean * 1.7; g.add(up);
+  const nb = 4 + Math.floor(hash(seed * 29) * 2);
+  for (let b = 0; b < nb; b++) {
+    const az = hash(seed * 7 + b) * Math.PI * 2, tilt = 0.5 + hash(seed * 13 + b) * 0.55, len = h * (0.3 + hash(seed * 17 + b) * 0.18);
+    const dir = new THREE.Vector3(Math.cos(az) * Math.sin(tilt), Math.cos(tilt), Math.sin(az) * Math.sin(tilt));
+    const base = new THREE.Vector3(Math.sin(lean) * h * 0.42, h * (0.58 + hash(seed * 19 + b) * 0.2), 0);
+    const bg = new THREE.Group(); bg.position.copy(base);
+    bg.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+    const br = cyl(0.02, 0.045, len, 0x7a4a2c, 5); br.position.y = len / 2; bg.add(br); g.add(bg);
+    const tip = base.clone().addScaledVector(dir, len);
+    const r = h * (0.15 + hash(seed * 23 + b) * 0.13);
+    const puff = ball(r, leaf[b % leaf.length], true); puff.scale.y = 0.72;
+    put(g, puff, tip.x, tip.y + r * 0.3, tip.z);
+  }
+  const top = ball(h * 0.19, leaf[0], true); top.scale.y = 0.8;
+  put(g, top, Math.sin(lean) * h * 0.52, h * 0.92, 0);
+  return g;
+}
+function branchTree(h: number, color: number, seed: number) { return branchyTree(h, seed, [color, (color & 0xfefefe) >> 1]); }
+function blossomTree(h: number, seed: number) { return branchyTree(h, seed, [0xffb3cf, 0xffc9dd, 0xff9fc0]); }
+/** 池塘/河岸的垂柳：干立在岸边，一圈细长叶帘垂向水面 */
+function willowTree(h: number, color: number, seed: number): THREE.Group {
+  const g = new THREE.Group();
+  const lean = (hash(seed * 5 + 2) - 0.5) * 0.14;
+  const trunk = cyl(0.09, 0.2, h * 0.55, 0x6e4a30, 6); trunk.position.y = h * 0.27; trunk.rotation.z = lean; g.add(trunk);
+  const dark = (color & 0xfefefe) >> 1;
+  const crownY = h * 0.72, crownR = h * 0.3;
+  const crown = ball(crownR, color, true); crown.scale.y = 0.68; put(g, crown, Math.sin(lean) * h * 0.3, crownY, 0);
+  for (let i = 0; i < 9; i++) {
+    const a = (i / 9) * Math.PI * 2 + hash(seed * 11 + i) * 0.5;
+    const len = h * (0.34 + hash(seed * 17 + i) * 0.2);
+    const holder = new THREE.Group();
+    holder.position.set(Math.sin(lean) * h * 0.3, crownY, 0); holder.rotation.y = a;
+    const strand = cone(h * 0.055, len, i % 2 ? dark : color, 6);
+    strand.rotation.x = PI;
+    strand.position.set(crownR * 0.85, -len / 2 + h * 0.08, 0);
+    holder.add(strand); g.add(holder);
+  }
+  return g;
+}
+
 
 export function backdrop(k: Kit, c1 = 0x79b98a, c2 = 0x6aa9c9, clouds = true) {
   many(12, (i) => { const a = (i / 12) * PI * 2 + 0.2; k.add(hill(36 + hash(i) * 30, 14 + hash(i + 3) * 20, i % 2 ? c1 : c2), Math.cos(a) * 175, 0, Math.sin(a) * 175); });
@@ -95,7 +142,7 @@ export const SHOTS_A: ShotDef[] = [
       k.add(castle(), -5, 0, -17);
       k.add(box(70, 0.05, 3.2, 0xf0dfb8, 0), 8, 0, 0.2);
       many(9, (i) => {
-        const tr = k.add(tree(3.6 + hash(i) * 1.4, 0x55c060, i), -9 + i * 4.3 + hash(i + 3) * 1.5, 0, -3.8 - hash(i + 7) * 2.5);
+        const tr = k.add(branchTree(3.6 + hash(i) * 1.4, 0x55c060, i), -9 + i * 4.3 + hash(i + 3) * 1.5, 0, -3.8 - hash(i + 7) * 2.5);
         many(4, (j) => put(tr, ball(0.17, 0xe63946, false, 0.02), Math.cos(j * 1.7 + i) * 0.9, 2.1 + hash(i * 4 + j) * 0.9, 0.8 + Math.sin(j * 1.7) * 0.4));
       });
       many(18, (i) => k.add(flower([0xff7aa8, 0xffd166, 0xffffff, 0xb388ff][i % 4], 0.35 + hash(i) * 0.25), -8 + i * 1.5, 0, 2.4 + hash(i + 2) * 1.4));
@@ -184,7 +231,7 @@ export const SHOTS_A: ShotDef[] = [
       k.add(disc(7.4, 0xf3e4b8, 0.03)); k.add(disc(6.8, 0x49b6ee, 0.05)); k.add(disc(4.2, 0x6cc8f5, 0.06), -0.8, 0, 0.4);
       many(7, (i) => { const a = i * 0.9 + 0.4; k.add(disc(0.4, 0x4fb85a, 0.08), Math.cos(a) * 4.4, 0, Math.sin(a) * 3.2 - 1); k.add(ball(0.12, 0xff9fc0, true, 0.02), Math.cos(a) * 4.4, 0.16, Math.sin(a) * 3.2 - 1); });
       many(16, (i) => { const x = -6 + i * 0.8; const r = k.add(cyl(0.03, 0.04, 1.2 + hash(i) * 0.8, 0x4f9a4a, 5, 0), x, 0, -5.4 - hash(i) * 0.8); put(r, cyl(0.07, 0.07, 0.3, 0x7a4a2c, 6, 0.02), 0, 1.2 + hash(i) * 0.8, 0); });
-      k.add(tree(5.5, 0x6fcf6a, 3), -6.5, 0, -6.5); k.add(tree(4.5, 0x55c060, 5), 6.8, 0, -5.5); k.add(rock(0.7, 0x9a94a8, 2), 4.6, 0.2, 2.6);
+      k.add(willowTree(5.5, 0x6fcf6a, 3), -6.5, 0, -6.5); k.add(willowTree(4.5, 0x55c060, 5), 6.8, 0, -5.5); k.add(rock(0.7, 0x9a94a8, 2), 4.6, 0.2, 2.6);
       const duck = new THREE.Group(); k.add(duck);
       const db = put(duck, ball(0.34, 0x8f8a80), 0, 0.22, 0); db.scale.set(1.25, 0.8, 0.9);
       put(duck, ball(0.21, 0x9a958c), 0.32, 0.52, 0); put(duck, cone(0.07, 0.2, 0xe9a23c, 6), 0.5, 0.48, 0).rotation.z = -PI / 2;
@@ -324,7 +371,7 @@ export const SHOTS_A: ShotDef[] = [
     build: (k) => {
       k.add(disc(320, 0x7fcf66)); backdrop(k);
       const rv = straightRiver(120, 7.5, 1, -1); k.add(box(120, 0.05, 9.8, 0xf3e4b8, 0), 0, 0, -1); k.add(rv.mesh);
-      many(14, (i) => k.add(i % 3 ? tree(4 + hash(i) * 2, 0x55c060, i) : pine(6), -28 + i * 4.2, 0, -10.5 - hash(i) * 5));
+      many(14, (i) => k.add(i % 3 ? willowTree(4 + hash(i) * 2, 0x55c060, i) : pine(6), -28 + i * 4.2, 0, -10.5 - hash(i) * 5));
       many(14, (i) => k.add(cyl(0.03, 0.04, 1 + hash(i) * 0.7, 0x4f9a4a, 5, 0), -9 + i * 1.5, 0, -5.9 - hash(i + 1) * 0.5));
       k.add(rock(0.8, 0x9a94a8, 1), 5.4, 0.15, -6.3); k.add(rock(0.4, 0x8a8498, 3), 7.4, 0.1, 3.4); k.add(lantern(0xffe08a, 0.12), 6.2, 1.5, -6.2);
       const boat = k.add(paperBoat()), whale = k.actor('whale'), kimi = k.actor('kimi').wear('tiara');
@@ -351,7 +398,7 @@ export const SHOTS_A: ShotDef[] = [
       k.add(box(3.4, 0.05, 20, 0xf0dfb8, 0), 0, 0, -4);
       many(8, (i) => { if (i === 3 || i === 4) return; k.add(box(2.2, 1.0, 1.0, 0x3f9f5a), -7.7 + i * 2.2, 0, -1.4); });
       many(26, (i) => k.add(flower([0xff7aa8, 0xffd166, 0xffffff, 0xb388ff, 0xff9f43][i % 5], 0.35 + hash(i) * 0.3), -7 + hash(i) * 14, 0, 0.2 + hash(i + 5) * 3.6));
-      k.add(tree(4.6, 0xffb3cf, 2), -6.4, 0, -4); k.add(tree(5.2, 0x55c060, 4), 6.6, 0, -4.4);
+      k.add(blossomTree(4.6, 2), -6.4, 0, -4); k.add(branchTree(5.2, 0x55c060, 4), 6.6, 0, -4.4);
       const claude = k.actor('claude').wear('crown'), whale = k.actor('whale');
       const bf = many(4, () => k.add(sprite('butterfly', 0.42)));
       const notes = many(3, () => k.add(sprite('note', 0.4)));
@@ -483,7 +530,7 @@ export const SHOTS_A: ShotDef[] = [
       k.add(rb(3.6, toon(0xf3e4b8), 0.03)); k.add(rb(2.7, wm, 0.08));
       k.add(cyl(0.3, 0.45, 2.4, 0x7a4a2c, 7), 0, 0, -1.2);
       many(7, (i) => k.add(ball(1.0 + hash(i) * 0.6, i % 2 ? 0xffb3cf : 0xff9fc0, true), Math.cos(i * 0.9) * 1.3, 3.0 + hash(i + 2) * 0.9, -1.2 + Math.sin(i * 0.9) * 1.0));
-      many(18, (i) => { const a = hash(i) * PI * 2, r = 14 + hash(i + 1) * 12; k.add(tree(3.5 + hash(i + 2) * 2, 0x6fcf6a, i), Math.cos(a) * r, 0, Math.sin(a) * r + 1); });
+      many(18, (i) => { const a = hash(i) * PI * 2, r = 14 + hash(i + 1) * 12; k.add(i % 4 === 0 ? blossomTree(3.5 + hash(i + 2) * 2, i) : i % 4 === 2 ? willowTree(3.5 + hash(i + 2) * 2, 0x6fcf6a, i) : branchTree(3.5 + hash(i + 2) * 2, 0x6fcf6a, i), Math.cos(a) * r, 0, Math.sin(a) * r + 1); });
       const boats = many(3, () => k.add(paperBoat(), 0, 0, 0, 0, 0.55));
       const claude = k.actor('claude').wear('crown'), whale = k.actor('whale');
       const hearts = many(7, () => k.add(sprite('heart', 0.5)));
@@ -508,7 +555,7 @@ export const SHOTS_A: ShotDef[] = [
       many(6, (i) => k.add(rock(0.45 + hash(i) * 0.4, 0x8f8a9c, i), -9 + i * 3.6, 0.1, -2.2 + hash(i + 2) * 4.2));
       const mill = k.add(new THREE.Group(), 3.4, 0, -7.6); put(mill, box(4, 3.6, 3.4, 0xf2d6b3)); put(mill, cone(3.4, 2.6, 0xb5473c, 4), 0, 3.6, 0);
       const wh = k.add(wheel(2.0), 3.4, 1.7, -5.3);
-      many(12, (i) => k.add(i % 2 ? tree(4 + hash(i) * 2, 0x55c060, i) : pine(6), -26 + i * 4.6, 0, -10 - hash(i) * 5));
+      many(12, (i) => k.add(i % 2 ? branchTree(4 + hash(i) * 2, 0x4c8055, i) : pine(6), -26 + i * 4.6, 0, -10 - hash(i) * 5));
       many(10, (i) => k.add(flower([0xff7aa8, 0xffd166, 0xffffff][i % 3], 0.4), -9 + i * 2, 0, 5.6 + hash(i) * 0.6));
       const boat = k.add(paperBoat()), whale = k.actor('whale');
       const drops = many(36, (i) => k.add(sprite('drop', 0.16 + hash(i) * 0.22)));
@@ -561,7 +608,7 @@ export const SHOTS_A: ShotDef[] = [
       const pm = new THREE.MeshBasicMaterial({ map: pt, side: THREE.DoubleSide });
       const pages = many(22, () => k.add(new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.4), pm)));
       const stars = many(12, () => k.add(sprite('star', 0.5, 0xfff2a8, true)));
-      many(10, (i) => k.add(tree(4 + hash(i) * 2, 0x6fcf6a, i), -24 + i * 5.2, 0, -15 - hash(i) * 4));
+      many(10, (i) => k.add(branchTree(4 + hash(i) * 2, 0x6fcf6a, i), -24 + i * 5.2, 0, -15 - hash(i) * 4));
       const whale = k.actor('whale'), gem = k.actor('gemini').wear('bow');
       const A = cam([0, 2.0, 9.8], [0, 1.5, 0.5], 40), B = cam([0, 3.2, 12.5], [0, 2.3, -1], 42);
       return ({ u, T, bt }) => {

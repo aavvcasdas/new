@@ -12,28 +12,6 @@ import { ball, basic, box, canvasTex, clamp01, cone, cyl, faceted, glowMat, hash
 
 const PI = Math.PI;
 
-// ---------- 房间 ----------
-export interface RoomOpts { w?: number; d?: number; h?: number; wall?: number; floor?: number; trim?: number; rug?: number | null }
-/** 房间：地板 + 后墙 + 两侧墙 + 踢脚线（朝相机的一面敞开）。原点在地板中心，后墙在 z = −d/2 */
-export function room(o: RoomOpts = {}): THREE.Group {
-  const w = o.w ?? 12, d = o.d ?? 9, h = o.h ?? 5.2;
-  const wall = o.wall ?? 0xf3e2c6, floor = o.floor ?? 0xc79a6b, trim = o.trim ?? 0x8a5a3c;
-  const g = new THREE.Group();
-  put(g, box(w + 0.6, 0.2, d + 0.6, floor, 0), 0, -0.2, 0);
-  for (let i = 0; i < 7; i++) put(g, box(w, 0.012, 0.03, trim, 0), 0, 0, -d / 2 + ((i + 0.5) * d) / 7); // 地板缝
-  put(g, box(w + 0.6, h, 0.3, wall, 0), 0, 0, -d / 2 - 0.15);
-  put(g, box(0.3, h, d + 0.6, wall, 0), -w / 2 - 0.15, 0, 0);
-  put(g, box(0.3, h, d + 0.6, wall, 0), w / 2 + 0.15, 0, 0);
-  put(g, box(w, 0.28, 0.08, trim, 0), 0, 0, -d / 2 + 0.04);
-  put(g, box(0.08, 0.28, d, trim, 0), -w / 2 + 0.04, 0, 0);
-  put(g, box(0.08, 0.28, d, trim, 0), w / 2 - 0.04, 0, 0);
-  if (o.rug !== null) {
-    const rug = new THREE.Mesh(new THREE.CircleGeometry(1, 40).rotateX(-PI / 2), toon(o.rug ?? 0xe9a6a0));
-    rug.scale.set(3.2, 1, 2.1); put(g, rug, 0, 0.012, 0.4);
-  }
-  return g;
-}
-
 export interface Door { g: THREE.Group; set: (open: number) => void }
 /** 门：门框 + 门外的亮光 + 可开合的门扇 + 落在地上的一束光。原点在门槛中心，门朝 +z；set(0–1) 设置开合 */
 export function door(w = 1.5, h = 2.7, color = 0x8a5a3c): Door {

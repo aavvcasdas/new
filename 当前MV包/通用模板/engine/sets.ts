@@ -2,9 +2,33 @@
 import * as THREE from 'three';
 import {
   ball, box, clamp01, cloud, cone, cyl, disc, easeOut, glowMat, hash, house, lantern, mesh, mulberry, pine, put, ribbon,
-  sprite, toon, tree, waterMat, setOp,
+  sprite, toon, waterMat, setOp,
 } from './kit';
 import type { Kit } from './core';
+
+/** 小镇的树按这座镇现搭（弯干 + 分叉枝 + 叶团，576 棵逐棵不同），不再用模板 tree() */
+function townTree(h: number, color: number, seed: number): THREE.Group {
+  const g = new THREE.Group();
+  const lean = (hash(seed * 3 + 1) - 0.5) * 0.18;
+  const low = cyl(0.1, 0.22, h * 0.45, 0x7a4a2c, 6); low.position.y = h * 0.22; low.rotation.z = lean; g.add(low);
+  const up = cyl(0.06, 0.11, h * 0.36, 0x7a4a2c, 6); up.position.set(Math.sin(lean) * h * 0.42, h * 0.6, 0); up.rotation.z = lean * 1.7; g.add(up);
+  const dark = (color & 0xfefefe) >> 1;
+  for (let b = 0; b < 4; b++) {
+    const az = hash(seed * 7 + b) * Math.PI * 2, tilt = 0.5 + hash(seed * 13 + b) * 0.55, len = h * (0.3 + hash(seed * 17 + b) * 0.18);
+    const dir = new THREE.Vector3(Math.cos(az) * Math.sin(tilt), Math.cos(tilt), Math.sin(az) * Math.sin(tilt));
+    const base = new THREE.Vector3(Math.sin(lean) * h * 0.42, h * (0.58 + hash(seed * 19 + b) * 0.2), 0);
+    const bg = new THREE.Group(); bg.position.copy(base);
+    bg.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+    const br = cyl(0.02, 0.045, len, 0x7a4a2c, 5); br.position.y = len / 2; bg.add(br); g.add(bg);
+    const tip = base.clone().addScaledVector(dir, len);
+    const r = h * (0.15 + hash(seed * 23 + b) * 0.13);
+    const leaf = ball(r, b % 2 ? color : dark, true); leaf.scale.y = 0.72;
+    put(g, leaf, tip.x, tip.y + r * 0.3, tip.z);
+  }
+  const top = ball(h * 0.19, color, true); top.scale.y = 0.8;
+  put(g, top, Math.sin(lean) * h * 0.52, h * 0.92, 0);
+  return g;
+}
 
 export function hill(r: number, h: number, color: number): THREE.Mesh {
   const m = new THREE.Mesh(new THREE.SphereGeometry(1, 22, 12), toon(color));
@@ -77,7 +101,7 @@ export function buildTown(): Town {
     if (Math.abs(xx - 8) < 6.5) continue;
     if (side > 0 && xx > 13 && xx < 55) continue;
     if (side < 0 && xx > 22 && xx < 62 && row === 1) continue;
-    if (kind < 0.18) { put(g, tree(4 + rnd() * 2, 0x4fb85a, x), xx, 0, zz); continue; }
+    if (kind < 0.18) { put(g, townTree(4 + rnd() * 2, 0x4fb85a, x), xx, 0, zz); continue; }
     put(g, house(w, h, d, wc, rc, chim), xx, 0, zz, ry);
     put(lamps, lantern(0xffc85a, 0.2), xx, h * 0.5, zz - side * (d / 2 + 0.6));
   }
@@ -90,7 +114,7 @@ export function buildTown(): Town {
   for (let i = 0; i < 100; i++) {
     const x = -135 + rnd() * 280, side = rnd() > 0.5 ? 1 : -1, z = zAt(x) + side * (32 + rnd() * 75), kind = rnd(), hh = rnd();
     if (Math.hypot(x - 42, z + 46) < 31 || Math.hypot(x - 33, z - 17) < 17) continue;
-    put(g, kind > 0.5 ? tree(4 + hh * 3, 0x4fb85a, i) : pine(5 + hh * 3), x, 0, z);
+    put(g, kind > 0.5 ? townTree(4 + hh * 3, 0x4fb85a, i) : pine(5 + hh * 3), x, 0, z);
   }
   for (let i = 0; i < 16; i++) {
     const a = (i / 16) * Math.PI * 2 + rnd() * 0.3, r = 200 + rnd() * 90;

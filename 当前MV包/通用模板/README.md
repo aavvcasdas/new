@@ -44,7 +44,7 @@ npm test && npm run typecheck                      # 改了引擎之后跑
 │   ├─ tachie.ts      长大版立绘：把 `立绘/art/tachie/*.png` 沿脊柱切成横带逐帧形变（默认不用，见 设定/立绘.md）
 │   ├─ kit.ts         卡通材质、墨线、基础体块、光照预设、特效贴图
 │   ├─ sets.ts        户外大布景：小镇、城堡、拱桥、彩虹河、烟花…
-│   ├─ props.ts       室内布景与道具：房间、门、桌子、饭碗、沙漏、账本、伞、雨…
+│   ├─ props.ts       室内布景与道具：门、桌子、饭碗、沙漏、账本、伞、雨…（房间按每场戏现搭，不套通用房间模板）
 │   ├─ subtitles.tsx  歌词条（逐字染色）/ 对话条（头像 + 名牌）
 │   ├─ fonts.ts       模板字体：随合成加载（失败即报错）、字体栈 FONT
 │   ├─ glyphs.ts      读字体文件的字符表：这个字体里到底有没有这个字
@@ -268,7 +268,8 @@ export default defineProject({
   note: '两人隔着桌子对谈，谁在说话谁就轻轻一颠一颠。',      // 给人看的分镜说明，会进总览图和预览台
   fx: { flash: [0.5] },                                      // 可选：闪白 / 渐白 / 渐黑 / 片名卡
   build: (k) => {
-    k.add(room()); k.add(table(), 0.6, 0, 0.2);
+    k.add(box(14, 0.2, 10, 0xc79a6b), 0, -0.1, 0); k.add(box(14, 5, 0.3, 0xf3e2c6), 0, 2.5, -5); // 室内布景按这场戏现搭（地板/后墙/道具逐件摆）
+    k.add(table(), 0.6, 0, 0.2);
     const whale = k.actor('whale'), gpt = k.actor('gpt');
     const A = cam([-0.6, 1.7, 7.2], [0.7, 1.05, 0], 36), B = cam([0.9, 1.6, 6.6], [0.7, 1.1, 0], 34);
     return ({ u, T, line }) => {
@@ -418,9 +419,9 @@ track([[0, A], [0.5, B], [1, C]], u) // 多段运镜；每段起止机位要不�
 
 ### 积木
 
-- **kit.ts**：`box` `cyl` `cone` `ball` `disc` `roof`（体块，自带墨线）；`tree` `pine` `cloud` `rock` `house` `lantern` `flower` `paperBoat` `clock`；`sprite('star' | 'glow' | 'heart' | 'note' | 'bubble' | 'butterfly' | 'zzz' | 'petal' | 'smoke' | 'ring' | 'drop' | 'leaf' …)` 特效贴片；`canvasTex` 画贴图；缓动 `ease` `easeOut` `backOut` `seg` `lerp`。
+- **kit.ts**：`box` `cyl` `cone` `ball` `disc` `roof`（体块，自带墨线）；`pine` `cloud` `rock` `house` `lantern` `flower` `paperBoat` `clock`；树与室内布景按每场戏现搭，不套模板件；`sprite('star' | 'glow' | 'heart' | 'note' | 'bubble' | 'butterfly' | 'zzz' | 'petal' | 'smoke' | 'ring' | 'drop' | 'leaf' …)` 特效贴片；`canvasTex` 画贴图；缓动 `ease` `easeOut` `backOut` `seg` `lerp`。
 - **sets.ts**：`hill` `castle` `bridge` `buildTown / useTown`（整座小镇，多个镜头共用一份）`book` `straightRiver` `Fireworks` `mushroom` `wheel`。
-- **props.ts**：`room` `door`（可开合、带光束）`windowPane` `table` `riceBowl` `hourglass`（`set(漏下去的比例, T)` 沙量守恒；`flip(e, 翻之前漏了多少, T)` 整只倒过来）`sheet + writeLine`（纸上写字）`standing`（把纸立起来当桌牌 / 价签）`paperStack` `notebook`（可翻页）`umbrella` `rain` `cameraProp` `plant` `tv`（放一串帧的旧电视：`tv({sheet, cols, rows, count, w, h})`，`set(i)` 换帧）`photo`（立起来的一张照片 / 截屏）`preloadImage` / `imageOf`（图片预载与取用，配 `project.preloads`）。
+- **props.ts**：`door`（可开合、带光束）`windowPane` `table` `riceBowl` `hourglass`（`set(漏下去的比例, T)` 沙量守恒；`flip(e, 翻之前漏了多少, T)` 整只倒过来）`sheet + writeLine`（纸上写字）`standing`（把纸立起来当桌牌 / 价签）`paperStack` `notebook`（可翻页）`umbrella` `rain` `cameraProp` `plant` `tv`（放一串帧的旧电视：`tv({sheet, cols, rows, count, w, h})`，`set(i)` 换帧）`photo`（立起来的一张照片 / 截屏）`preloadImage` / `imageOf`（图片预载与取用，配 `project.preloads`）。
 
 会动的道具都是 `{ g, set(进度) }`：`set` 只吃当前进度，不存状态。
 
