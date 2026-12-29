@@ -5,8 +5,8 @@ Defaults come from tools/render_defaults.json: lossless PNG frames, CRF 16 and a
 12000k cap. The script still accepts legacy `f%05d.jpg` sequences.
 
 Usage:
-  python3 tools/encode_frames.py --frames /tmp/frames --audio 封存/番外MV/情歌_opus5.5max/素材/情歌.mp3 \
-      --out 封存/番外MV/情歌_opus5.5max/成片/情歌_opus5.5max.mp4
+  python3 tools/encode_frames.py --frames /tmp/frames --audio 番外MV/情歌_opus5.5max/素材/情歌.mp3 \
+      --out 番外MV/情歌_opus5.5max/成片/情歌_opus5.5max.mp4
 
 --fps defaults to 30; --width/--height scale at encode time (negative preserves size).
 """

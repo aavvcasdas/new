@@ -12,7 +12,7 @@
 
 用法：
   python3 tools/cover.py --still <剧照.jpg> --title 把回忆拼好给你 \
-      --out 封存/番外MV/xxx/封面 --name 把回忆拼好_opus5.5max
+      --out 番外MV/xxx/封面 --name 把回忆拼好_opus5.5max
 产物：<out>/<name>_3比4.png、<out>/<name>_4比3.png
 """
 import argparse

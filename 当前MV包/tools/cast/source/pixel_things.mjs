@@ -1,6 +1,6 @@
 // pixel_things.mjs —— 道具（prop_*）与表情贴（fx_*）的像素格。
 // 全部用几何笔画 + 自动描墨线画出来，颜色只取 px.js 调色板里的现成色（H('#rrggbb') 查不到就报错）。
-// 设定出处：封存/番外MV/人物设定.md 第 2 节每张卡的「道具」一格。
+// 设定出处：番外MV/人物设定.md 第 2 节每张卡的「道具」一格。
 import { T, blank } from './motion_core.mjs';
 
 export function makeThings(H) {
