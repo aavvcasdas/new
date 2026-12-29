@@ -4,6 +4,24 @@
 
 **封装要点：写法与图集角色完全一致。** 镜头代码里用 `k.actor('bigfish')` 取角色，之后 `act / idle / walk / backWalk / transition / wear / emote` 等方法的签名、动作名、链式习惯与本鲸（图集版）、小克、龙娘等逐字相同——从图集角色改成大肥鱼只需换 id。差别只有两处：贴图来自骨骼部件而非图集帧；多一个骨骼独有的 `play(name, t)`。
 
+## 〇、项目侧直接替换动作（推荐入口）：`动作替换.ts`
+
+本文件夹下另放了项目侧封装文件 **`动作替换.ts`**，拷贝进作品工程（或直接相对引用本路径）即可用，目的就是让项目代码**直接替换动作**，而不是先写个呼吸待机站在那里不动：
+
+```ts
+import { bigfishAct } from '.../人物/q版/大肥鱼/动作替换';
+
+const a = k.actor('bigfish');
+return ({ t }) => {
+  bigfishAct(a, null, t).at(0, 0, 0).size(1.7);      // 缺省：呼吸待机（默认动作）
+  bigfishAct(a, 'wave', t).at(0, 0, 0).size(1.7);    // 直接替换成挥手
+  bigfishAct(a, 'dance', t, t0).at(0, 0, 0);         // 骨骼独有动作自动走 play()
+  return cam;
+};
+```
+
+路由规则：缺省（`null` / 空 / `'idle'`）走呼吸待机；图集表同名动作走 `act()`；`walk_side / run_side / look / think / laugh / dance` 自动走骨骼 `play(name, 秒数)`。返回值仍是 Actor，`.at().size()` 链式写法不受影响。下面两节是这层封装背后的完整接口，需要更细控制（距离驱动、过渡、叠层）时再看。
+
 ## 一、同款写法（直接照抄）
 
 与任意图集角色相同的镜头骨架（取自样板 `通用模板/样板/all_actions`、`backwalk`）：
