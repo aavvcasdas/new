@@ -10,26 +10,25 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { mvScaffoldFiles } from '../cli/scaffold.mjs';
+import { mvScaffoldFiles, dayScaffoldFiles } from '../cli/scaffold.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const TPL = path.resolve(HERE, '..');
 const FILM = path.join(TPL, 'cli/film.mjs');
 
-/** 建一个临时工程：day 复制样板（不带成片），mv 由脚手架生成（仓库无 MV 样板工程），返回 { dir, work, run } */
+/** 建一个临时工程：day/mv 都由脚手架生成（仓库无口播/MV 样板工程），返回 { dir, work, run } */
 function sandbox(kind) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'newday-test-'));
   const dir = path.join(root, 'proj'), work = path.join(root, 'work');
-  if (kind === 'mv') {
-    for (const [rel, content] of Object.entries(mvScaffoldFiles({ id: 'mv-test', title: 'MV测试' }))) {
-      const f = path.join(dir, rel);
-      fs.mkdirSync(path.dirname(f), { recursive: true });
-      fs.writeFileSync(f, content);
-    }
-    fs.mkdirSync(path.join(dir, '素材'), { recursive: true });
-  } else {
-    fs.cpSync(path.join(TPL, '样板', kind), dir, { recursive: true, filter: (src) => path.basename(src) !== '成片' });
+  const files = kind === 'mv'
+    ? mvScaffoldFiles({ id: 'mv-test', title: 'MV测试' })
+    : dayScaffoldFiles({ id: 'day-test', title: '口播测试' });
+  for (const [rel, content] of Object.entries(files)) {
+    const f = path.join(dir, rel);
+    fs.mkdirSync(path.dirname(f), { recursive: true });
+    fs.writeFileSync(f, content);
   }
+  fs.mkdirSync(path.join(dir, '素材'), { recursive: true });
   const run = (...args) => {
     const r = spawnSync(process.execPath, [FILM, ...args, '--work', work], { encoding: 'utf8' });
     return { code: r.status, text: `${r.stdout}\n${r.stderr}` };

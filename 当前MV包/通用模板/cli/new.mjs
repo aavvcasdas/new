@@ -6,14 +6,14 @@
 //   npm run template:new -- day Day/Day15 "两只沙漏"
 //   npm run template:new -- mv 番外MV/某首歌 "某首歌"
 //
-// 做的事：day 把 通用模板/样板/day/ 抄到目标目录；mv 由脚手架（cli/scaffold.mjs）现场生成一套空白骨架
-// （仓库不存放任何 MV 样板工程）。两者都改好 film.json 的 id / title / output，然后告诉你接下来改哪几个文件。
+// 做的事：day 与 mv 都由脚手架（cli/scaffold.mjs）现场生成一套空白骨架
+// （仓库不存放任何口播/MV 样板工程），film.json 的 id / title / output 直接写好，然后告诉你接下来改哪几个文件。
 // 目标目录已经有东西时拒绝执行，不覆盖任何已有文件。
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { mvScaffoldFiles } from './scaffold.mjs';
+import { mvScaffoldFiles, dayScaffoldFiles } from './scaffold.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const TPL = path.resolve(HERE, '..');
@@ -35,28 +35,12 @@ const title = titleArg || base;
 const ascii = base.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase();
 const id = ascii ? (/^[a-z]/.test(ascii) ? ascii : `${kind}-${ascii}`) : `${kind}-${crypto.createHash('sha1').update(base).digest('hex').slice(0, 6)}`;
 
-const src = path.join(TPL, '样板', 'day');
-const copy = (from, to) => {
-  fs.mkdirSync(to, { recursive: true });
-  for (const e of fs.readdirSync(from, { withFileTypes: true })) {
-    if (e.name === '成片') continue;
-    const a = path.join(from, e.name), b = path.join(to, e.name);
-    if (e.isDirectory()) copy(a, b); else fs.copyFileSync(a, b);
-  }
-};
-if (kind === 'day') {
-  copy(src, dest);
-  const filmFile = path.join(dest, 'film.json');
-  const film = JSON.parse(fs.readFileSync(filmFile, 'utf8'));
-  film.id = id; film.title = title; film.output = `成片/${title}`;
-  fs.writeFileSync(filmFile, JSON.stringify(film, null, 2) + '\n');
-} else {
-  // MV：脚手架现场生成，仓库里没有 MV 样板工程
-  for (const [rel, content] of Object.entries(mvScaffoldFiles({ id, title }))) {
-    const f = path.join(dest, rel);
-    fs.mkdirSync(path.dirname(f), { recursive: true });
-    fs.writeFileSync(f, content);
-  }
+// day 与 mv 同规：脚手架现场生成，仓库里没有口播/MV 样板工程
+const scaffoldFiles = kind === 'day' ? dayScaffoldFiles({ id, title }) : mvScaffoldFiles({ id, title });
+for (const [rel, content] of Object.entries(scaffoldFiles)) {
+  const f = path.join(dest, rel);
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f, content);
 }
 fs.mkdirSync(path.join(dest, '素材'), { recursive: true });
 

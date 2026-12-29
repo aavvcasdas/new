@@ -60,7 +60,7 @@ npm test && npm run typecheck                      # 改了引擎之后跑
 │   ├─ audio_mix.py   音轨按采样对位、淡出、配乐压低
 │   └─ qa.py          逐帧 / 卡点 / 成片自检，分镜总览图
 ├─ cast/          图集的源数据与重建脚本（npm run atlas:check 校验逐字节一致）
-├─ 样板/          动作能力目录与口播骨架（不整套复制为新作）：all_actions、backwalk、windwalk 是动作能力目录；样板/day 只剩工程契约与占位台词。MV 工程不在仓库存样板——`template:new -- mv` 由 `cli/scaffold.mjs` 现场生成空白骨架（历史示例样板/tachie、rigid、whale_clarity 已删，原项目保留）
+├─ 样板/          动作能力目录（不整套复制为新作）：all_actions、backwalk、windwalk。MV 与口播工程都不在仓库存样板——`template:new -- mv|day` 由 `cli/scaffold.mjs` 现场生成空白骨架（历史示例样板/tachie、rigid、whale_clarity、day 已删，原项目保留）
 ├─ preview/       预览台
 ├─ tests/         node --test + python unittest
 └─ 来源/          来源压缩包与原页面的诊断报告（只读）
@@ -443,7 +443,7 @@ track([[0, A], [0.5, B], [1, C]], u) // 多段运镜；每段起止机位要不�
 
 ### Day 口播
 
-1. `npm run template:new -- day 通用模板/样板/day "标题"`（本分支不出 Day 片，这一节只为说清引擎的用法）。
+1. `npm run template:new -- day <目录> "标题"`（由 `cli/scaffold.mjs` 现场生成空白骨架，仓库不存口播样板；本分支不出 Day 片，这一节只为说清引擎的用法）。
 2. 写 `台词.txt`：一行一句 = 一屏字幕；行首可写 `gpt:` 或 `whale/p_whale_think:`。一句别超过 22 个字；数字写成汉字。
 3. `plan`：按语速估一份规划轴（`measured=false`）。
 4. 写镜头、排镜。时机挂在句子上（`lineU` / `said` / `when`，见第五节）；每写完一个镜头 `sheet --shot <id>` 看六格。全片 `sheet` 过一遍，`full` 出**无声样片**（`成片/<标题>_无声样片.mp4`）给人过分镜。
