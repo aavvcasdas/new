@@ -25,12 +25,12 @@
 | `媒体说明.md` | 4, 22, 165 | 改写 | 限定 MP4 入库例外，旧参数只适用于原片。 |
 | `.gitignore` | 21-26 | 精简 | 修正视频入库注释，不改忽略模式。 |
 | `docs/prompts/本鲸_图片生成提示词与资产对应.md` | 3, 7-10 | 精简 | 把失效的实验链接改成历史来源，指向现行原文。 |
-| `通用模板/README.md` | 63, 378, 464, 529-542 | 改写 | 将历史样板、已清理的骨架与现行用法分开。 |
-| `通用模板/角色骨架.md` | 3-5 | 改写 | 标明刚性预览的前提已移除，保留原始设计。 |
+| `原模板README` | 63, 378, 464, 529-542 | 改写 | 将历史样板、已清理的骨架与现行用法分开。 |
+| `原模板角色骨架` | 3-5 | 改写 | 标明刚性预览的前提已移除，保留原始设计。 |
 | `tools/capture_contract.md` | 54-62 | 改写 | 保留捕获接口与人工验收，修正旧签收路径。 |
 | `tools/check_asset_hashes.mjs` | 2-3, 14-15 | 精简 | 移除哈希刷新后直接提交的隐含要求。 |
-| `通用模板/cast/source/bake_actions.mjs` | 10 | 精简 | 把失效的全局禁令引用改为脚本局部说明。 |
-| `通用模板/tests/docs.test.mjs` | 19-25, 49 | 改写 | 同时检查两个 Skill 入口和共享文档。 |
+| `tools/cast/source/bake_actions.mjs` | 10 | 精简 | 把失效的全局禁令引用改为脚本局部说明。 |
+| `原模板测试/docs.test.mjs` | 19-25, 49 | 改写 | 同时检查两个 Skill 入口和共享文档。 |
 
 **删除口径**：删去旧 SKILL.md 的 4 处重复规则表述，逐处如下。它们的有效含义已归并，独有业务或安全约束删除 0 项。另将 2 处旧步骤（模板里先读形象指引、哈希刷新后直接提交）改为按需或须授权，不重复计数。Git 删除行数不等同于规则条数。
 
@@ -49,7 +49,7 @@
 
 按任务查阅，不把全量 QA 作为起点。根规则本来就没有预读、哈希证明或全量测试门槛。旧骨架与形象指引按具体任务定位。改链接查链接，改人物查索引。CI 仍在 push / pull_request 运行 qa:all，本地只有获准的综合维护才运行。
 
-位置：`通用模板/README.md`、`docs/mv/制作入口.md`、`.github/workflows/ci.yml`
+位置：`原模板README`、`docs/mv/制作入口.md`、`.github/workflows/ci.yml`
 
 ### 2. 过度停工 · 改写
 
@@ -61,7 +61,7 @@
 
 保留可复现的技术契约，移出日常工作路径。历史工具里的逐帧采集、真实节拍、缺字检查和临时编码是生产需要。把固定的 5511 帧标明为原片参数，不替其他工程规定片长、班次、镜头和演法。
 
-位置：`媒体说明.md`、`通用模板/README.md`、`tools/capture_contract.md`
+位置：`媒体说明.md`、`原模板README`、`tools/capture_contract.md`
 
 ### 4. Skill 触发范围 · 改写
 
@@ -73,7 +73,7 @@
 
 区分模型理解、精确测量和最终出片。未发现必须先转录或抽帧才能分析的全局要求。客户端支持时可以直接理解音视频；需要精确时间码、确定性输出、复现问题或客户端不支持时继续使用工具。人类完整观看和试听不由模型代签。
 
-位置：`tools/render_defaults.json`、`通用模板/cli/align_beats.py`、`tools/capture_contract.md`
+位置：`tools/render_defaults.json`、`原模板CLI/align_beats.py`、`tools/capture_contract.md`
 
 ### 6. 冲突与重复 · 精简
 
@@ -106,7 +106,7 @@
 | 提示词.txt:1-2 | 需求与旧补偿混写 | 保留人物范围、歌词对应、调研和不生背景；清理感叹号与重复句，补明授权。 |
 | 提示词.txt:3-67 | 原始输入 | BGM 链接及歌词含原有空格、遮字、CRLF、末行均未变。 |
 | 人物/提示词/本鲸_形象提示词.md:7, 11, 15-24 | 真实偏好与待确认边界 | 约三头身、比例服饰、真人设来源、差分和溯源保持原文；两处适用范围见待确认。 |
-| 通用模板/README.md:283-288, 457-466 | 局部技术与视觉要求 | 保留既有项目的确定性、字幕、零水印、不加片尾卡等要求，不迁移为新片必读链。 |
+| 原模板README:283-288, 457-466 | 局部技术与视觉要求 | 保留既有项目的确定性、字幕、零水印、不加片尾卡等要求，不迁移为新片必读链。 |
 | .github/workflows/ci.yml:3-5, 24-25 | 自动化契约 | CI 在推送和拉取请求时全检，不能当成 Agent 每次修改都要跑的测试。 |
 | tools/capture_contract.md + render_defaults.json | 下游契约 | ready()、duration、fps、render(t)、PNG、CRF、码率、像素采样与签收都保留。 |
 
@@ -114,11 +114,11 @@
 
 基准树仅 1 份根 `AGENTS.md` 和 1 份 `.claude/skills/film-template/SKILL.md`。未发现项目内 AGENTS.override.md、嵌套 AGENTS.md、CLAUDE.md、GEMINI.md、.cursorrules、.cursor/rules、.codex、.agents、独立 MCP 配置、Agent hooks、MEMORY.md 或 Copilot 指令。历史脚本中引用的 agent.md 与旧 skills 路径并不存在。
 
-原技能直接链接 `AGENTS.md`、`README.md`、`人物/角色索引.json`、`docs/mv/制作入口.md`，另提及 `通用模板/` 与 `人物/代码/笨鱼/benyu.ts`；没有独立 references 目录。两份新路由只定位根权限与共享子文档，角色、原图、捕获和引擎资料按用途链接。直接和下游文档按路径列在下面与附录中。
+原技能直接链接 `AGENTS.md`、`README.md`、`人物/角色索引.json`、`docs/mv/制作入口.md`，另提及 `原模板/` 与 `人物/代码/笨鱼/benyu.ts`；没有独立 references 目录。两份新路由只定位根权限与共享子文档，角色、原图、捕获和引擎资料按用途链接。直接和下游文档按路径列在下面与附录中。
 
 脚本中的词分三类：历史影片的 POSE_PROMPTS 用于下载；素材清单中的 prompt 用于追溯；研究与署名中的模型和 MCP 只是资料。未发现将调用模板发给 LLM 的执行链。项目有捕获 hooks、React hooks 和歌曲 hook，它们不是 Agent 生命周期钩子。旧质量对照与测试已随上游清理。人物.zip 内另有旧提示词副本，未解包写入、删除或恢复。
 
-**遗留风险**：旧骨架预览虽有脚本，`通用模板/engine/tachie-assets.ts` 已不注册 `whale_cutout`，`通用模板/preview/src/rig-inspector.ts` 仍尝试加载它。`通用模板/engine/tachie.ts` 还引用已移除的锚点。仅修正指路，不擅自恢复资产或改渲染器。不能把文档检查通过当成引擎构建通过。
+**遗留风险**：旧骨架预览虽有脚本，`原模板引擎/tachie-assets.ts` 已不注册 `whale_cutout`，`原模板预览/src/rig-inspector.ts` 仍尝试加载它。`原模板引擎/tachie.ts` 还引用已移除的锚点。仅修正指路，不擅自恢复资产或改渲染器。不能把文档检查通过当成引擎构建通过。
 
 | 重点保留文件 | 类型 | 原因 |
 | --- | --- | --- |
@@ -152,13 +152,13 @@
 | `设定/立绘.md` | 素材规范 | 已有造型和比例差异需核实，过去镜头数与时长限制已撤销。 |
 | `参考资料/项目调研/Agent-Reach研究/ai-girls-memes-and-remotion.md` | 历史资料 | 模板引用的人设调研；MCP、gpt-6.1-sol、gpt-6-astra 是工具和价格举例。 |
 | `参考资料/项目调研/Agent-Reach研究/ai-girls-reference-audit.md` | 历史资料 | 旧型号、额度及 MCP 为引用证据，不是运行配置。 |
-| `通用模板/cast/source/whale_redraw_refs/README.md` | 素材规范 | 保留现存像素稿和调色板说明；从旧版本取回素材是可选维护，不是开工要求。 |
-| `通用模板/engine/tachie-assets.ts` | 业务源码 | 实际只注册八位单层立绘；保留上游清理结果，不恢复 whale_cutout。 |
-| `通用模板/tests/tachie-layers.test.mjs` | 自动化 | 记录刚性素材被移除后的预期行为，与代理模型配置无关。 |
-| `通用模板/cli/film.mjs` | 交付契约 | 实测音轨、字幕缺字与编码前置校验保障工程可复现。 |
-| `通用模板/cli/align_beats.py` | 交付契约 | 计算真实拍点，不是为了弥补语音理解能力。 |
-| `通用模板/cli/align_voice.py` | 交付契约 | 旧 Day 分支的配音切句工具，不是每次分析前必做的转写。 |
-| `通用模板/来源/remotion-engine-fix.patch` | 历史资料 | 历史引擎补丁不是自动化入口，本次不套用。 |
+| `tools/cast/source/whale_redraw_refs/README.md` | 素材规范 | 保留现存像素稿和调色板说明；从旧版本取回素材是可选维护，不是开工要求。 |
+| `原模板引擎/tachie-assets.ts` | 业务源码 | 实际只注册八位单层立绘；保留上游清理结果，不恢复 whale_cutout。 |
+| `原模板测试/tachie-layers.test.mjs` | 自动化 | 记录刚性素材被移除后的预期行为，与代理模型配置无关。 |
+| `原模板CLI/film.mjs` | 交付契约 | 实测音轨、字幕缺字与编码前置校验保障工程可复现。 |
+| `原模板CLI/align_beats.py` | 交付契约 | 计算真实拍点，不是为了弥补语音理解能力。 |
+| `原模板CLI/align_voice.py` | 交付契约 | 旧 Day 分支的配音切句工具，不是每次分析前必做的转写。 |
+| `原模板/来源/remotion-engine-fix.patch` | 历史资料 | 历史引擎补丁不是自动化入口，本次不套用。 |
 | `番外MV/《人是猫》_gpt6.3_3D/文案.md` | 历史资料 | gpt-6.3-astra-max 是历史作品署名，不是模型 ID 配置。 |
 | `番外MV/《人是猫》_gpt6.3分层/文案.md` | 历史资料 | 保留既有署名，不能把文案中的型号当成 API 请求。 |
 | `番外MV/达拉崩吧/make_covers.mjs` | 自动化 | 注释引用已不存在的 agent.md，仅用于旧封面复现，不恢复口号门槛。 |
@@ -254,7 +254,7 @@ index 585a3981c1bb77d46f7601b3aaae9eea8c0af4c4..d184369a7fbb1c9c0c8b72f7e5fed375
 -
 -- 边界只有一页：[AGENTS.md](../../../AGENTS.md)（授权、历史作品只读、生图范围）。
 -- 素材与目录：[README.md](../../../README.md)；角色和实际文件：[人物/角色索引.json](../../../人物/角色索引.json)；常用命令：[工具速查](../../../docs/mv/制作入口.md)。
--- `通用模板/` 是可参考的引擎代码，用不用、怎么改随意；没有必读链、没有哈希确认、没有制作计划表。
+-- `原模板/` 是可参考的引擎代码，用不用、怎么改随意；没有必读链、没有哈希确认、没有制作计划表。
 -- 涉及角色时直接看源码和图，例如 `人物/代码/笨鱼/benyu.ts` 是可编辑的 Canvas 角色，不是静态 PNG。
 -
 -先按本轮用户要求判断是查阅、改文档、写源码、做分镜还是渲染；没授权渲染/导出/提交就到相应范围为止。
@@ -281,8 +281,8 @@ index 26a3222532f9b8b96992325e2058d402d2dda68a..3cee91ef276badfd33a0423f4b05d8b0
  
 -# 本鲸重画的上游生图原稿（每张 1.5–2 MB，共 30 MB，只是历史留档；
 -# 构建只读 *_clean.png / *_ref.png，原稿见 docs/quality_comparison/whale_redraw 说明）
-+# 本鲸重画的上游原稿只作历史留档，见通用模板/cast/source/whale_redraw_refs/README.md。
- 通用模板/cast/source/whale_redraw_refs/whale_*_raw*.png
++# 本鲸重画的上游原稿只作历史留档，见tools/cast/source/whale_redraw_refs/README.md。
+ tools/cast/source/whale_redraw_refs/whale_*_raw*.png
  
  # 《人是猫》gpt6.3 单文件构建产物（约 815KB，内联字体/音轨）
 diff --git a/AGENTS.md b/AGENTS.md
@@ -311,7 +311,7 @@ index 5f81d30c0d3e983d128feaf2ab24b953a14d1444..b8ac74ec4ddba35715f7900f64efbb5e
  
 -## 创作完全自由
 -
--故事、选角、表演、镜头、字幕、字体、画幅、技术栈、目录结构、用什么工具，全由这支片自己决定。`通用模板/` 只是一份可参考的引擎代码：借用、改造、整段照抄、完全不用，都行。
+-故事、选角、表演、镜头、字幕、字体、画幅、技术栈、目录结构、用什么工具，全由这支片自己决定。`原模板/` 只是一份可参考的引擎代码：借用、改造、整段照抄、完全不用，都行。
 -
 -**没有必读链，没有哈希确认，没有制作计划表，没有全员选角声明，没有"开工前先跑某条命令"。** 也不需要为了合规写一段"我没有套模板"的自证。写得少、做得多就行。
 -
@@ -321,7 +321,7 @@ index 5f81d30c0d3e983d128feaf2ab24b953a14d1444..b8ac74ec4ddba35715f7900f64efbb5e
 -| --- | --- |
 -| 有哪些角色、素材文件在哪 | `人物/角色索引.json`、[人物资源入口](人物/README.md) |
 -| 人物气质、说话倾向、关系出处 | [设定/README.md](设定/README.md)（参考，不是剧本） |
--| 现成引擎、样板、CLI | `通用模板/` |
+-| 现成引擎、样板、CLI | `原模板/` |
 -| 逐帧截图、编码、画质默认值 | `tools/`、[工具速查](docs/mv/制作入口.md) |
 -| 字体/图片/音乐的来源与许可 | [素材许可与来源.md](素材许可与来源.md)、[媒体说明.md](媒体说明.md) |
 -| 模板某次改动的工程记录 | `remade.md`（历史档案，不是现行规范） |
@@ -334,7 +334,7 @@ index 5f81d30c0d3e983d128feaf2ab24b953a14d1444..b8ac74ec4ddba35715f7900f64efbb5e
 -- 根 `.gitignore` 忽略 `*.mp4`。确需入库用 `git add -f`，并把 blob 记进 [媒体说明.md](媒体说明.md)；单文件低于 100 MB。
 -- 报告如实：改了什么、哪些没动、验证了什么、还差什么。类型检查、抽帧、脚本跑通都不等于好看；观感要人从头看过听过才算。
 -- 只在当前分支工作，不自动提交、推送或合并。
-+- 一支片一个独立工程。选角、表演、镜头、字幕、画幅和技术按作品设计；新网页 MV 通常用 Three.js，`通用模板/` 可选。找角色、接口或命令时查[制作入口](docs/mv/制作入口.md)对应部分。
++- 一支片一个独立工程。选角、表演、镜头、字幕、画幅和技术按作品设计；新网页 MV 通常用 Three.js，`原模板/` 可选。找角色、接口或命令时查[制作入口](docs/mv/制作入口.md)对应部分。
 +- 在授权内完成约定交付，按改动验证；遇到阻塞先完成不受影响的部分，只就未决事项提问。保留目标工程的命名、格式、设计和下游接口。
 +- 成片放本片 `成片/`，中间帧、临时音轨和缓存放系统临时目录。`*.mp4` 默认忽略；获准入库时单文件低于 100 MB，用 `git add -f -- <具体文件>`，将 blob 记入[媒体说明](媒体说明.md)。
 +- 简报改动、未动范围、验证与缺口。机器检查不能替代人工从头看完、听完的观感验收。
@@ -362,9 +362,9 @@ index 64a1d57111d0bcfe4680239b9ac5a561ecc03ba0..c5bd0f8e2b6c8e2846f98adcf1258fa4
 @@ -25,7 +33,7 @@
  - **人物名单**：[角色索引](人物/角色索引.json) 列 11 位候选及各自实际文件。图集里的八位、历史九人汇总都不是演员上限，也不是每片必到名单。哈吉米的技术 key 仍是 `gemini`。
  - **笨鱼不是静态图**：[代码角色说明](人物/代码/笨鱼/README.md) 与 `人物/代码/笨鱼/benyu.ts` 是可持续修改的矢量绘制，已有摆尾、眨眼、8 种表情、朝向与饭碗参数；PNG 不是能力上限。
- - **图集**：`人物/atlas.png`（2048×3126 / 682 帧 / 八位），拆好的分组图在 `人物/q版/`、`人物/行走/`、`人物/头像/`、`人物/变体/`、`人物/道具/`、`人物/特效/`，逐帧坐标在 `人物/index.json`，母版行表在 `通用模板/engine/assets/cast_atlas.json`。走路帧名是 `walk_whale_0..7`，不带 `act_` 前缀。两套坐标别混用。
+ - **图集**：`人物/atlas.png`（2048×3126 / 682 帧 / 八位），拆好的分组图在 `人物/q版/`、`人物/行走/`、`人物/头像/`、`人物/变体/`、`人物/道具/`、`人物/特效/`，逐帧坐标在 `人物/index.json`，母版行表在 `tools/cast/assets/cast_atlas.json`。走路帧名是 `walk_whale_0..7`，不带 `act_` 前缀。两套坐标别混用。
 -- **画质**：单帧约 84×90，近景放大后像素块是设计如此。统一渲染默认值在 `tools/render_defaults.json`，逐帧契约见 `tools/capture_contract.md`，本鲸重画的对照记录在 `docs/quality_comparison/`。
-+- **画质**：单帧约 84×90，近景放大后像素块是设计如此。统一渲染默认值在 `tools/render_defaults.json`，逐帧契约见 `tools/capture_contract.md`。旧质量对照已归档，本鲸现有素材见[重画留存说明](通用模板/cast/source/whale_redraw_refs/README.md)。
++- **画质**：单帧约 84×90，近景放大后像素块是设计如此。统一渲染默认值在 `tools/render_defaults.json`，逐帧契约见 `tools/capture_contract.md`。旧质量对照已归档，本鲸现有素材见[重画留存说明](tools/cast/source/whale_redraw_refs/README.md)。
  - **字体与许可**：字体随包附带 OFL 许可；像素造型上游再分发许可、各片原曲录音授权都**尚未核**，公开发布前自己确认，见 [素材许可与来源.md](素材许可与来源.md)。视频/音频入没入库、怎么取回见 [媒体说明.md](媒体说明.md)。
  
  ## 常用命令
@@ -396,7 +396,7 @@ index f87c9b987e0eff45494749ea29878c939ed6023f..b29415dcc8eb8b88b6fa343e9587f7e4
 +新项目可用 Three.js 代码布景，现有项目沿用自己的接口与脚本。交付可预览源码时，说明目标目录、启动方式和实际验证范围。预览宿主需要外部访问时，Vite 绑定 `0.0.0.0`，浏览器使用相对路径，不请求沙盒 localhost。
  
 -用目标工程自己的 npm 脚本。Vite 类工程绑定 `0.0.0.0` 才能在预览宿主打开，浏览器代码用相对路径，别请求沙盒 localhost。
-+维护[历史引擎](../../通用模板/README.md)时可用 `npm run template:preview`。根 `new`、`film`、`preview` 只提示入口。旧 `rig:preview` 依赖的 `whale_cutout` 已移除注册，不是可用素材入口。
++维护[历史引擎](../../原模板README)时可用 `npm run template:preview`。根 `new`、`film`、`preview` 只提示入口。旧 `rig:preview` 依赖的 `whale_cutout` 已移除注册，不是可用素材入口。
  
 -历史模板预览台是 `npm run template:preview`，骨架定格台是 `npm run rig:preview`。
 +## 逐帧接口与编码
@@ -426,7 +426,7 @@ index f87c9b987e0eff45494749ea29878c939ed6023f..b29415dcc8eb8b88b6fa343e9587f7e4
 +## 验证范围
  
 -`npm run qa:all` 含写入式演示和历史资产检查，会生成 QA 图，不是每支新片的必经步骤。`npm run readonly:check` 核对 `番外MV/` 冻结基线，是可选检查，不阻塞做片子。
-+- 文档或 skill 路由：`node --test 通用模板/tests/docs.test.mjs` 查链接和脚本名。角色索引：`npm run mv:test`。
++- 文档或 skill 路由：`node --test 原模板测试/docs.test.mjs` 查链接和脚本名。角色索引：`npm run mv:test`。
 +- 共享引擎：按改动选 `npm run typecheck` 或 `npm test`。`npm run qa:all` 含写入式演示和历史资产检查，供 CI 或获授权的综合维护使用。
 +- 排查历史目录差异才用 `npm run readonly:check`。报告基线差异，不自行更新清单或更改权限。
 diff --git a/docs/prompts/本鲸_图片生成提示词与资产对应.md b/docs/prompts/本鲸_图片生成提示词与资产对应.md
@@ -492,7 +492,7 @@ index 6a32319a07d2fdf709bc3e6c52835ec6fa831863..e622ae1fddfd2bde037281ded49f0cb4
  import path from 'node:path';
  import crypto from 'node:crypto';
 @@ -11,8 +11,7 @@ const MANIFEST = path.join(ROOT, 'assets.manifest.json');
- const MASTER = '通用模板/engine/assets/cast_atlas.png';
+ const MASTER = 'tools/cast/assets/cast_atlas.png';
  
  // Mirrors must be byte-identical to the master atlas. Variants are deliberately
 -// repacked atlases with their own recorded hash. Generated assets are checked by
@@ -500,7 +500,7 @@ index 6a32319a07d2fdf709bc3e6c52835ec6fa831863..e622ae1fddfd2bde037281ded49f0cb4
 +// repacked atlases with their own recorded hash.
  const SPEC = [
    { path: MASTER, role: 'canonical-atlas', source: MASTER },
-   { path: '通用模板/engine/assets/cast_atlas.json', role: 'canonical-rects' },
+   { path: 'tools/cast/assets/cast_atlas.json', role: 'canonical-rects' },
 diff --git a/媒体说明.md b/媒体说明.md
 index b766180a8d4778cba32537f4a9e469c6dcb35536..ef6429bc2387b929978366a02bb6d59183b339f3 100644
 --- a/媒体说明.md
@@ -584,10 +584,10 @@ index f0e79153a00b96d21e2eba8130bd3db1a06e8bc1..f550f60444c84d03bf6c9af330dc2f91
  仅本轮用户明确要求“根据参考图和提示词重新生成”，随后要求改为 Cutout / Live2D 类路线重新制作的本鲸试片；不修改其他角色，不覆盖现行像素图集，不接入正式 MV。该授权不扩大其他素材的许可或用途。
  
  | 项目 | 来源 / 许可 | 当前范围 |
-diff --git a/通用模板/README.md b/通用模板/README.md
+diff --git a/原模板README b/原模板README
 index 0aad8a253125eab88cea3add66fe1e29d44a2659..ac1ba28bf8cba4a201cab7d5f5709e3acbb4fd15 100644
---- a/通用模板/README.md
-+++ b/通用模板/README.md
+--- a/原模板README
++++ b/原模板README
 @@ -60,7 +60,7 @@ npm test && npm run typecheck                      # 改了引擎之后跑
  │   ├─ audio_mix.py   音轨按采样对位、淡出、配乐压低
  │   └─ qa.py          逐帧 / 卡点 / 成片自检，分镜总览图
@@ -624,7 +624,7 @@ index 0aad8a253125eab88cea3add66fe1e29d44a2659..ac1ba28bf8cba4a201cab7d5f5709e3a
 +
 +> 下文描述清理前的实现，相关素材和 `paperdoll/` 不在当前分支。现在只注册八位单层立绘，见[立绘注册](engine/tachie-assets.ts)和[对应测试](tests/tachie-layers.test.mjs)。旧命令、分层示例和当时的授权不适用于新任务。
  
- `whale_cutout` 是追加的本鲸分层 key，原有 8 位立绘与像素图集不变。尺寸 / 骨架 / 源路径在 `通用模板/engine/assets/tachie_anchors.json`；浏览器的底图与图层 URL 在 `通用模板/engine/tachie-assets.ts` 注册。仅改 JSON 不会自动得到动画。
+ `whale_cutout` 是追加的本鲸分层 key，原有 8 位立绘与像素图集不变。尺寸 / 骨架 / 源路径在 `tools/cast/assets/tachie_anchors.json`；浏览器的底图与图层 URL 在 `原模板引擎/tachie-assets.ts` 注册。仅改 JSON 不会自动得到动画。
  
 @@ -537,9 +539,9 @@ track([[0, A], [0.5, B], [1, C]], u) // 多段运镜；每段起止机位要不
  哈希默认用于版本记录：有意替换 / 新增注册素材只提示版本变动，不再作为禁止生图的开关；需要审计记录版本可运行 node tools/check_asset_hashes.mjs --strict，刷新用 npm run assets:write。缺文件与当前母版 / 镜像不一致仍会报错。历史模板示例按句子 / 实测拍点挂接；没有“解除美术限制”的全局授权。当前素材与生图边界以根 AGENTS 为准，不能绕过字体、音源或确定性检查。
@@ -633,15 +633,15 @@ index 0aad8a253125eab88cea3add66fe1e29d44a2659..ac1ba28bf8cba4a201cab7d5f5709e3a
 -### 当前角色工作入口：固定骨架与表情
 +### 旧实验：固定骨架与表情
  
--上节基于单张 hands 层的控制只是早期接口说明，不能用于本鲸刚性关节。whale_cutout 现在由 rig 声明强制进入固定骨长渲染器；身体不切横带，每肢为上段 / 下段 / 手掌或鞋，面部每帧独立求值。缺骨架不会回退到旧变形。查看 `通用模板/角色骨架.md`；运行 npm run rig:preview 可暂停、逐帧、直臂定格和切换喜怒哀乐。当前只做模板 / 通用角色改造与临时静帧回归，不再导出新样片。
+-上节基于单张 hands 层的控制只是早期接口说明，不能用于本鲸刚性关节。whale_cutout 现在由 rig 声明强制进入固定骨长渲染器；身体不切横带，每肢为上段 / 下段 / 手掌或鞋，面部每帧独立求值。缺骨架不会回退到旧变形。查看 `原模板角色骨架`；运行 npm run rig:preview 可暂停、逐帧、直臂定格和切换喜怒哀乐。当前只做模板 / 通用角色改造与临时静帧回归，不再导出新样片。
 +上节的单张 hands 层不适用于刚性关节。当时的 `whale_cutout` 使用固定骨长渲染器，不把身体切成横带。每肢为上段、下段与手掌或鞋，面部每帧独立求值，缺骨架不回退到旧变形。[骨架记录](角色骨架.md)保留原设计；现有预览命令不代表绑定素材仍可用。该次修订未授权继续导出样片。
  
  
  ## 可寻址动态与可选视觉语言（本轮工程修订）
-diff --git a/通用模板/cast/source/bake_actions.mjs b/通用模板/cast/source/bake_actions.mjs
+diff --git a/tools/cast/source/bake_actions.mjs b/tools/cast/source/bake_actions.mjs
 index e96f61a75b2b63cdea81adcc79d18be7896effc5..3dd18a266143d1cbbc9412ad5af23d0039bf4d69 100644
---- a/通用模板/cast/source/bake_actions.mjs
-+++ b/通用模板/cast/source/bake_actions.mjs
+--- a/tools/cast/source/bake_actions.mjs
++++ b/tools/cast/source/bake_actions.mjs
 @@ -7,7 +7,7 @@
  //   npm run actions -- --gif <目录>     → 另外把每个动作出一张 GIF 预览（×3 放大，带表情贴）+ manifest.json
  //   之后 npm run atlas 重烘 cast_atlas.png。
@@ -651,21 +651,21 @@ index e96f61a75b2b63cdea81adcc79d18be7896effc5..3dd18a266143d1cbbc9412ad5af23d00
  //   动作 = 对原格做形变（motion_core.mjs，只搬像素、不新增颜色）；
  //   道具 / 表情贴 = 几何笔画 + 自动墨线（pixel_things.mjs），颜色只取 px.js 调色板。
  // 动作名与道具清单取自 番外MV/人物设定.md 第 2 节（习性 / 道具 / MV 用法）。
-diff --git a/通用模板/tests/docs.test.mjs b/通用模板/tests/docs.test.mjs
+diff --git a/原模板测试/docs.test.mjs b/原模板测试/docs.test.mjs
 index 07da9974b8c37cd8062d19ab0372479f0e70b4fb..50009aa8275b4b27deb6306e807a45690637c861 100644
---- a/通用模板/tests/docs.test.mjs
-+++ b/通用模板/tests/docs.test.mjs
+--- a/原模板测试/docs.test.mjs
++++ b/原模板测试/docs.test.mjs
 @@ -16,12 +16,20 @@ const exists = (...p) => fs.existsSync(path.join(REPO, ...p));
  
  /** 现行文档：根目录、模板、每部作品的说明、MV 样板的说明、给 AI 助手的 skill */
  function currentDocs() {
--  const docs = ['README.md', 'AGENTS.md', '通用模板/README.md', '媒体说明.md', '素材许可与来源.md'];
+-  const docs = ['README.md', 'AGENTS.md', '原模板README', '媒体说明.md', '素材许可与来源.md'];
 +  const docs = [
-+    'README.md', 'AGENTS.md', '通用模板/README.md', '媒体说明.md', '素材许可与来源.md',
++    'README.md', 'AGENTS.md', '原模板README', '媒体说明.md', '素材许可与来源.md',
 +    'docs/mv/制作入口.md', 'docs/prompts/本鲸_图片生成提示词与资产对应.md',
-+    '通用模板/角色骨架.md', 'tools/capture_contract.md',
++    '原模板角色骨架', 'tools/capture_contract.md',
 +  ];
-   for (const base of ['番外MV', '通用模板/样板']) {
+   for (const base of ['番外MV', '原样板']) {
      for (const name of fs.readdirSync(path.join(REPO, base))) if (exists(base, name, 'README.md')) docs.push(`${base}/${name}/README.md`);
    }
 -  const skills = '.claude/skills';
@@ -683,18 +683,18 @@ index 07da9974b8c37cd8062d19ab0372479f0e70b4fb..50009aa8275b4b27deb6306e807a4569
  }
  
  test('现行文档找得全：根目录、模板、作品、skill', () => {
--  for (const d of ['README.md', 'AGENTS.md', '通用模板/README.md', '.claude/skills/film-template/SKILL.md']) {
+-  for (const d of ['README.md', 'AGENTS.md', '原模板README', '.claude/skills/film-template/SKILL.md']) {
 +  for (const d of [
-+    'README.md', 'AGENTS.md', 'docs/mv/制作入口.md', '通用模板/README.md',
++    'README.md', 'AGENTS.md', 'docs/mv/制作入口.md', '原模板README',
 +    '.agents/skills/film-template/SKILL.md', '.claude/skills/film-template/SKILL.md',
 +  ]) {
      assert.ok(DOCS.includes(d), `应该查到 ${d}`);
    }
  });
-diff --git a/通用模板/角色骨架.md b/通用模板/角色骨架.md
+diff --git a/原模板角色骨架 b/原模板角色骨架
 index 80f009f20161f451d0748896bc63dc2c7e214207..2dc57d7bdaf217f3d1f51142c0970d01c0b7c6d2 100644
---- a/通用模板/角色骨架.md
-+++ b/通用模板/角色骨架.md
+--- a/原模板角色骨架
++++ b/原模板角色骨架
 @@ -1,6 +1,8 @@
  # 通用角色：固定骨长、走路与表情
  
@@ -724,12 +724,12 @@ index 80f009f20161f451d0748896bc63dc2c7e214207..2dc57d7bdaf217f3d1f51142c0970d01
 | 改写 | `媒体说明.md` | 项目说明 | 限定 MP4 入库例外，旧参数只适用于原片。 |
 | 精简 | `.gitignore` | 工具配置 | 修正视频入库注释，不改忽略模式。 |
 | 精简 | `docs/prompts/本鲸_图片生成提示词与资产对应.md` | 提示词 | 把失效的实验链接改成历史来源，指向现行原文。 |
-| 改写 | `通用模板/README.md` | 项目说明 | 将历史样板、已清理的骨架与现行用法分开。 |
-| 改写 | `通用模板/角色骨架.md` | 项目说明 | 标明刚性预览的前提已移除，保留原始设计。 |
+| 改写 | `原模板README` | 项目说明 | 将历史样板、已清理的骨架与现行用法分开。 |
+| 改写 | `原模板角色骨架` | 项目说明 | 标明刚性预览的前提已移除，保留原始设计。 |
 | 改写 | `tools/capture_contract.md` | 交付契约 | 保留捕获接口与人工验收，修正旧签收路径。 |
 | 精简 | `tools/check_asset_hashes.mjs` | 自动化 | 移除哈希刷新后直接提交的隐含要求。 |
-| 精简 | `通用模板/cast/source/bake_actions.mjs` | 自动化 | 把失效的全局禁令引用改为脚本局部说明。 |
-| 改写 | `通用模板/tests/docs.test.mjs` | 自动化 | 同时检查两个 Skill 入口和共享文档。 |
+| 精简 | `tools/cast/source/bake_actions.mjs` | 自动化 | 把失效的全局禁令引用改为脚本局部说明。 |
+| 改写 | `原模板测试/docs.test.mjs` | 自动化 | 同时检查两个 Skill 入口和共享文档。 |
 | 保留 | `.github/workflows/ci.yml` | 自动化 | 全量 QA 是 push 和 pull_request 的 CI 契约，不是逐次编辑的必经步骤。 |
 | 保留 | `package.json` | 工具配置 | 保留根脚本与 Three.js 依赖；new、film、preview 仅提示改用目标工程。 |
 | 保留 | `tools/mv-context.mjs` | 自动化 | 只读打印角色索引或提示历史入口，无前置计划、授权或模型请求。 |
@@ -760,13 +760,13 @@ index 80f009f20161f451d0748896bc63dc2c7e214207..2dc57d7bdaf217f3d1f51142c0970d01
 | 保留 | `设定/立绘.md` | 素材规范 | 已有造型和比例差异需核实，过去镜头数与时长限制已撤销。 |
 | 保留 | `参考资料/项目调研/Agent-Reach研究/ai-girls-memes-and-remotion.md` | 历史资料 | 模板引用的人设调研；MCP、gpt-6.1-sol、gpt-6-astra 是工具和价格举例。 |
 | 保留 | `参考资料/项目调研/Agent-Reach研究/ai-girls-reference-audit.md` | 历史资料 | 旧型号、额度及 MCP 为引用证据，不是运行配置。 |
-| 保留 | `通用模板/cast/source/whale_redraw_refs/README.md` | 素材规范 | 保留现存像素稿和调色板说明；从旧版本取回素材是可选维护，不是开工要求。 |
-| 保留 | `通用模板/engine/tachie-assets.ts` | 业务源码 | 实际只注册八位单层立绘；保留上游清理结果，不恢复 whale_cutout。 |
-| 保留 | `通用模板/tests/tachie-layers.test.mjs` | 自动化 | 记录刚性素材被移除后的预期行为，与代理模型配置无关。 |
-| 保留 | `通用模板/cli/film.mjs` | 交付契约 | 实测音轨、字幕缺字与编码前置校验保障工程可复现。 |
-| 保留 | `通用模板/cli/align_beats.py` | 交付契约 | 计算真实拍点，不是为了弥补语音理解能力。 |
-| 保留 | `通用模板/cli/align_voice.py` | 交付契约 | 旧 Day 分支的配音切句工具，不是每次分析前必做的转写。 |
-| 保留 | `通用模板/来源/remotion-engine-fix.patch` | 历史资料 | 历史引擎补丁不是自动化入口，本次不套用。 |
+| 保留 | `tools/cast/source/whale_redraw_refs/README.md` | 素材规范 | 保留现存像素稿和调色板说明；从旧版本取回素材是可选维护，不是开工要求。 |
+| 保留 | `原模板引擎/tachie-assets.ts` | 业务源码 | 实际只注册八位单层立绘；保留上游清理结果，不恢复 whale_cutout。 |
+| 保留 | `原模板测试/tachie-layers.test.mjs` | 自动化 | 记录刚性素材被移除后的预期行为，与代理模型配置无关。 |
+| 保留 | `原模板CLI/film.mjs` | 交付契约 | 实测音轨、字幕缺字与编码前置校验保障工程可复现。 |
+| 保留 | `原模板CLI/align_beats.py` | 交付契约 | 计算真实拍点，不是为了弥补语音理解能力。 |
+| 保留 | `原模板CLI/align_voice.py` | 交付契约 | 旧 Day 分支的配音切句工具，不是每次分析前必做的转写。 |
+| 保留 | `原模板/来源/remotion-engine-fix.patch` | 历史资料 | 历史引擎补丁不是自动化入口，本次不套用。 |
 | 保留 | `番外MV/《人是猫》_gpt6.3_3D/文案.md` | 历史资料 | gpt-6.3-astra-max 是历史作品署名，不是模型 ID 配置。 |
 | 保留 | `番外MV/《人是猫》_gpt6.3分层/文案.md` | 历史资料 | 保留既有署名，不能把文案中的型号当成 API 请求。 |
 | 保留 | `番外MV/达拉崩吧/make_covers.mjs` | 自动化 | 注释引用已不存在的 agent.md，仅用于旧封面复现，不恢复口号门槛。 |
@@ -2159,131 +2159,131 @@ index 80f009f20161f451d0748896bc63dc2c7e214207..2dc57d7bdaf217f3d1f51142c0970d01
 | 保留 | `设定/备选池.md` | 素材规范 | 人物设定、关系或可选表现素材，保留创作依据，不转化为固定步骤。 |
 | 保留 | `超级棒棒糖.WAV` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
 | 保留 | `逃离童话镇 (2).mp3` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
-| 保留 | `通用模板/actions_preview/README.md` | 项目说明 | 仅对应模板 API、样例、测试或维护操作，不强制新作品采用。 |
-| 保留 | `通用模板/actions_preview/app.js` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/actions_preview/film_compare/README.md` | 项目说明 | 仅对应模板 API、样例、测试或维护操作，不强制新作品采用。 |
-| 保留 | `通用模板/actions_preview/film_compare/cast_actions.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
-| 保留 | `通用模板/actions_preview/film_compare/cast_atlas.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
-| 保留 | `通用模板/actions_preview/film_compare/contact.png` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
-| 保留 | `通用模板/actions_preview/film_compare/film.js` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/actions_preview/film_compare/index.html` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/actions_preview/film_compare/original.png` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
-| 保留 | `通用模板/actions_preview/film_compare/v1.png` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
-| 保留 | `通用模板/actions_preview/film_compare/v2.png` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
-| 保留 | `通用模板/actions_preview/film_compare/v2_similarity.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
-| 保留 | `通用模板/actions_preview/fonts/ZCOOLKuaiLe-Regular.ttf` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
-| 保留 | `通用模板/actions_preview/index.html` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/actions_preview/server.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
-| 保留 | `通用模板/actions_preview/styles.css` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/cast/bake_atlas.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
-| 保留 | `通用模板/cast/check_walk_frames.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
-| 保留 | `通用模板/cast/source/actions_data.js` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/cast/source/gif.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
-| 保留 | `通用模板/cast/source/motion_core.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
-| 保留 | `通用模板/cast/source/pixel_things.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
-| 保留 | `通用模板/cast/source/px.js` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/cast/source/sprites_data.js` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/cast/source/walk_cycle_data.js` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/cast/source/whale_redraw_refs/walk_legacy.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
-| 保留 | `通用模板/cast/source/whale_redraw_refs/whale_point_clean.png` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
-| 保留 | `通用模板/cast/source/whale_redraw_refs/whale_point_ref.png` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
-| 保留 | `通用模板/cast/source/whale_redraw_refs/whale_side_clean.png` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
-| 保留 | `通用模板/cast/source/whale_redraw_refs/whale_sprites.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
-| 保留 | `通用模板/cast/source/whale_redraw_refs/whale_wave_clean.png` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
-| 保留 | `通用模板/cast/source/whale_redraw_refs/whale_wave_ref.png` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
-| 保留 | `通用模板/cli/audio_mix.py` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
-| 保留 | `通用模板/cli/mouth_envelope.py` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
-| 保留 | `通用模板/cli/new.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
-| 保留 | `通用模板/cli/qa.py` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
-| 保留 | `通用模板/engine/Film.tsx` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/engine/actors.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/engine/assets.d.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/engine/assets/cast_actions.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
-| 保留 | `通用模板/engine/assets/cast_atlas.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
-| 保留 | `通用模板/engine/assets/cast_atlas.png` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
-| 保留 | `通用模板/engine/assets/fonts/OFL-ZCOOLKuaiLe.txt` | 素材规范 | 上游许可和署名原文需保留，不能当作可精简的行为规则。 |
-| 保留 | `通用模板/engine/assets/fonts/OFL-ZCOOLXiaoWei.txt` | 素材规范 | 上游许可和署名原文需保留，不能当作可精简的行为规则。 |
-| 保留 | `通用模板/engine/assets/fonts/ZCOOLKuaiLe-Regular.ttf` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
-| 保留 | `通用模板/engine/assets/fonts/ZCOOLXiaoWei-Regular.ttf` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
-| 保留 | `通用模板/engine/assets/tachie_anchors.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
-| 保留 | `通用模板/engine/core.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/engine/engine.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/engine/fonts.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/engine/glyphs.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/engine/kit.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/engine/motion.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/engine/post.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/engine/project.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/engine/props.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/engine/register.tsx` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/engine/rigid-character.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/engine/sets.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/engine/subtitle-layout.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/engine/subtitles.tsx` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/engine/tachie.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/engine/text.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/engine/timeline.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/preview/index.html` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/preview/rig.html` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/preview/src/App.tsx` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/preview/src/index.css` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/preview/src/main.tsx` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/preview/src/rig-inspector.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/preview/src/vite-env.d.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/preview/vite.config.ts` | 工具配置 | 构建、预览、目录或版本控制配置，与模型调用参数无关。 |
-| 保留 | `通用模板/tests/asset-policy.test.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
-| 保留 | `通用模板/tests/browser-expressive.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
-| 保留 | `通用模板/tests/cast.test.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
-| 保留 | `通用模板/tests/cli.test.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
-| 保留 | `通用模板/tests/core.test.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
-| 保留 | `通用模板/tests/expressive.test.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
-| 保留 | `通用模板/tests/fixtures/day14_planning.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
-| 保留 | `通用模板/tests/fixtures/day14_台词.txt` | 项目说明 | 仅对应模板 API、样例、测试或维护操作，不强制新作品采用。 |
-| 保留 | `通用模板/tests/fixtures/expressive-browser.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/tests/fixtures/expressive.html` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/tests/test_cli.py` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
-| 保留 | `通用模板/tests/test_mouth_envelope.py` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
-| 保留 | `通用模板/tests/text.test.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
-| 保留 | `通用模板/tests/timeline.test.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
-| 保留 | `通用模板/tests/tpl-loader.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
-| 保留 | `通用模板/来源/report.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/样板/day/cues.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
-| 保留 | `通用模板/样板/day/film.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
-| 保留 | `通用模板/样板/day/project.tsx` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/样板/day/shots/shots.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/样板/day/台词.txt` | 项目说明 | 仅对应模板 API、样例、测试或维护操作，不强制新作品采用。 |
-| 保留 | `通用模板/样板/day/成片/.gitkeep` | 工具配置 | 构建、预览、目录或版本控制配置，与模型调用参数无关。 |
-| 保留 | `通用模板/样板/day/成片/qa.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
-| 保留 | `通用模板/样板/day/成片/口播样板_分镜总览.jpg` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
-| 保留 | `通用模板/样板/day/成片/口播样板_无声样片.srt` | 项目说明 | 仅对应模板 API、样例、测试或维护操作，不强制新作品采用。 |
-| 保留 | `通用模板/样板/mv/cues.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
-| 保留 | `通用模板/样板/mv/film.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
-| 保留 | `通用模板/样板/mv/project.tsx` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/样板/mv/shots/expressive.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/样板/mv/shots/shots.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/样板/mv/成片/.gitkeep` | 工具配置 | 构建、预览、目录或版本控制配置，与模型调用参数无关。 |
-| 保留 | `通用模板/样板/mv/成片/MV样板_分镜总览.jpg` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
-| 保留 | `通用模板/样板/mv/成片/MV样板_无声样片.srt` | 项目说明 | 仅对应模板 API、样例、测试或维护操作，不强制新作品采用。 |
-| 保留 | `通用模板/样板/mv/成片/qa.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
-| 保留 | `通用模板/样板/mv/歌词.srt` | 项目说明 | 仅对应模板 API、样例、测试或维护操作，不强制新作品采用。 |
-| 保留 | `通用模板/样板/rigid/cues.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
-| 保留 | `通用模板/样板/rigid/film.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
-| 保留 | `通用模板/样板/rigid/project.tsx` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/样板/rigid/台词.txt` | 项目说明 | 仅对应模板 API、样例、测试或维护操作，不强制新作品采用。 |
-| 保留 | `通用模板/样板/tachie/cues.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
-| 保留 | `通用模板/样板/tachie/film.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
-| 保留 | `通用模板/样板/tachie/project.tsx` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/样板/tachie/shots/shots.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/样板/tachie/成片/qa.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
-| 保留 | `通用模板/样板/tachie/成片/长大样板_分镜总览.jpg` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
-| 保留 | `通用模板/样板/tachie/成片/长大样板_无声样片.srt` | 项目说明 | 仅对应模板 API、样例、测试或维护操作，不强制新作品采用。 |
-| 保留 | `通用模板/样板/tachie/成片/长大样板_长大段.gif` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
-| 保留 | `通用模板/样板/tachie/歌词.srt` | 项目说明 | 仅对应模板 API、样例、测试或维护操作，不强制新作品采用。 |
-| 保留 | `通用模板/样板/whale_clarity/cues.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
-| 保留 | `通用模板/样板/whale_clarity/film.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
-| 保留 | `通用模板/样板/whale_clarity/project.tsx` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/样板/whale_clarity/shots/shots.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
-| 保留 | `通用模板/样板/whale_clarity/台词.txt` | 项目说明 | 仅对应模板 API、样例、测试或维护操作，不强制新作品采用。 |
+| 保留 | `原动作预览/README.md` | 项目说明 | 仅对应模板 API、样例、测试或维护操作，不强制新作品采用。 |
+| 保留 | `原动作预览/app.js` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原动作预览/film_compare/README.md` | 项目说明 | 仅对应模板 API、样例、测试或维护操作，不强制新作品采用。 |
+| 保留 | `原动作预览/film_compare/cast_actions.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
+| 保留 | `原动作预览/film_compare/cast_atlas.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
+| 保留 | `原动作预览/film_compare/contact.png` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
+| 保留 | `原动作预览/film_compare/film.js` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原动作预览/film_compare/index.html` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原动作预览/film_compare/original.png` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
+| 保留 | `原动作预览/film_compare/v1.png` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
+| 保留 | `原动作预览/film_compare/v2.png` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
+| 保留 | `原动作预览/film_compare/v2_similarity.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
+| 保留 | `原动作预览/fonts/ZCOOLKuaiLe-Regular.ttf` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
+| 保留 | `原动作预览/index.html` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原动作预览/server.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
+| 保留 | `原动作预览/styles.css` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `tools/cast/bake_atlas.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
+| 保留 | `tools/cast/check_walk_frames.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
+| 保留 | `tools/cast/source/actions_data.js` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `tools/cast/source/gif.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
+| 保留 | `tools/cast/source/motion_core.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
+| 保留 | `tools/cast/source/pixel_things.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
+| 保留 | `tools/cast/source/px.js` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `tools/cast/source/sprites_data.js` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `tools/cast/source/walk_cycle_data.js` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `tools/cast/source/whale_redraw_refs/walk_legacy.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
+| 保留 | `tools/cast/source/whale_redraw_refs/whale_point_clean.png` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
+| 保留 | `tools/cast/source/whale_redraw_refs/whale_point_ref.png` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
+| 保留 | `tools/cast/source/whale_redraw_refs/whale_side_clean.png` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
+| 保留 | `tools/cast/source/whale_redraw_refs/whale_sprites.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
+| 保留 | `tools/cast/source/whale_redraw_refs/whale_wave_clean.png` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
+| 保留 | `tools/cast/source/whale_redraw_refs/whale_wave_ref.png` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
+| 保留 | `原模板CLI/audio_mix.py` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
+| 保留 | `原模板CLI/mouth_envelope.py` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
+| 保留 | `原模板CLI/new.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
+| 保留 | `原模板CLI/qa.py` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
+| 保留 | `原模板引擎/Film.tsx` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原模板引擎/actors.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `tools/cast/assets.d.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `tools/cast/assets/cast_actions.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
+| 保留 | `tools/cast/assets/cast_atlas.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
+| 保留 | `tools/cast/assets/cast_atlas.png` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
+| 保留 | `tools/cast/assets/fonts/OFL-ZCOOLKuaiLe.txt` | 素材规范 | 上游许可和署名原文需保留，不能当作可精简的行为规则。 |
+| 保留 | `tools/cast/assets/fonts/OFL-ZCOOLXiaoWei.txt` | 素材规范 | 上游许可和署名原文需保留，不能当作可精简的行为规则。 |
+| 保留 | `tools/cast/assets/fonts/ZCOOLKuaiLe-Regular.ttf` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
+| 保留 | `tools/cast/assets/fonts/ZCOOLXiaoWei-Regular.ttf` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
+| 保留 | `tools/cast/assets/tachie_anchors.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
+| 保留 | `原模板引擎/core.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原模板引擎/engine.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原模板引擎/fonts.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原模板引擎/glyphs.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原模板引擎/kit.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原模板引擎/motion.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原模板引擎/post.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原模板引擎/project.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原模板引擎/props.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原模板引擎/register.tsx` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原模板引擎/rigid-character.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原模板引擎/sets.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原模板引擎/subtitle-layout.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原模板引擎/subtitles.tsx` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原模板引擎/tachie.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原模板引擎/text.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原模板引擎/timeline.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原模板预览/index.html` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原模板预览/rig.html` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原模板预览/src/App.tsx` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原模板预览/src/index.css` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原模板预览/src/main.tsx` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原模板预览/src/rig-inspector.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原模板预览/src/vite-env.d.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原模板预览/vite.config.ts` | 工具配置 | 构建、预览、目录或版本控制配置，与模型调用参数无关。 |
+| 保留 | `原模板测试/asset-policy.test.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
+| 保留 | `原模板测试/browser-expressive.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
+| 保留 | `原模板测试/cast.test.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
+| 保留 | `原模板测试/cli.test.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
+| 保留 | `原模板测试/core.test.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
+| 保留 | `原模板测试/expressive.test.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
+| 保留 | `原模板测试/fixtures/day14_planning.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
+| 保留 | `原模板测试/fixtures/day14_台词.txt` | 项目说明 | 仅对应模板 API、样例、测试或维护操作，不强制新作品采用。 |
+| 保留 | `原模板测试/fixtures/expressive-browser.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原模板测试/fixtures/expressive.html` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原模板测试/test_cli.py` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
+| 保留 | `原模板测试/test_mouth_envelope.py` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
+| 保留 | `原模板测试/text.test.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
+| 保留 | `原模板测试/timeline.test.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
+| 保留 | `原模板测试/tpl-loader.mjs` | 自动化 | 脚本负责工程工具、测试或交付，无模型调用前置指令，保持原行为。 |
+| 保留 | `原模板/来源/report.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原样板/day/cues.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
+| 保留 | `原样板/day/film.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
+| 保留 | `原样板/day/project.tsx` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原样板/day/shots/shots.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原样板/day/台词.txt` | 项目说明 | 仅对应模板 API、样例、测试或维护操作，不强制新作品采用。 |
+| 保留 | `原样板/day/成片/.gitkeep` | 工具配置 | 构建、预览、目录或版本控制配置，与模型调用参数无关。 |
+| 保留 | `原样板/day/成片/qa.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
+| 保留 | `原样板/day/成片/口播样板_分镜总览.jpg` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
+| 保留 | `原样板/day/成片/口播样板_无声样片.srt` | 项目说明 | 仅对应模板 API、样例、测试或维护操作，不强制新作品采用。 |
+| 保留 | `原样板/mv/cues.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
+| 保留 | `原样板/mv/film.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
+| 保留 | `原样板/mv/project.tsx` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原样板/mv/shots/expressive.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原样板/mv/shots/shots.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原样板/mv/成片/.gitkeep` | 工具配置 | 构建、预览、目录或版本控制配置，与模型调用参数无关。 |
+| 保留 | `原样板/mv/成片/MV样板_分镜总览.jpg` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
+| 保留 | `原样板/mv/成片/MV样板_无声样片.srt` | 项目说明 | 仅对应模板 API、样例、测试或维护操作，不强制新作品采用。 |
+| 保留 | `原样板/mv/成片/qa.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
+| 保留 | `原样板/mv/歌词.srt` | 项目说明 | 仅对应模板 API、样例、测试或维护操作，不强制新作品采用。 |
+| 保留 | `原样板/rigid/cues.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
+| 保留 | `原样板/rigid/film.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
+| 保留 | `原样板/rigid/project.tsx` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原样板/rigid/台词.txt` | 项目说明 | 仅对应模板 API、样例、测试或维护操作，不强制新作品采用。 |
+| 保留 | `原样板/tachie/cues.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
+| 保留 | `原样板/tachie/film.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
+| 保留 | `原样板/tachie/project.tsx` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原样板/tachie/shots/shots.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原样板/tachie/成片/qa.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
+| 保留 | `原样板/tachie/成片/长大样板_分镜总览.jpg` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
+| 保留 | `原样板/tachie/成片/长大样板_无声样片.srt` | 项目说明 | 仅对应模板 API、样例、测试或维护操作，不强制新作品采用。 |
+| 保留 | `原样板/tachie/成片/长大样板_长大段.gif` | 媒体文件 | 二进制资源按 Git 路径、类型和元数据盘点，不重写媒体或分析内容。 |
+| 保留 | `原样板/tachie/歌词.srt` | 项目说明 | 仅对应模板 API、样例、测试或维护操作，不强制新作品采用。 |
+| 保留 | `原样板/whale_clarity/cues.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
+| 保留 | `原样板/whale_clarity/film.json` | 业务数据 | 项目数据、角色模型、时间轴或验证结果，不是 Agent 模型设置。 |
+| 保留 | `原样板/whale_clarity/project.tsx` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原样板/whale_clarity/shots/shots.ts` | 业务源码 | 业务实现或构建产物，未发现影响 Agent 的运行入口，保留行为。 |
+| 保留 | `原样板/whale_clarity/台词.txt` | 项目说明 | 仅对应模板 API、样例、测试或维护操作，不强制新作品采用。 |
 | 保留 | `雨爱司鱼版.zip` | 历史资料 | 独立历史归档，已只读检查条目及文本，不解包执行、不覆盖原包。 |
 | 保留 | `鱼爱opus.zip` | 历史资料 | 独立历史归档，已只读检查条目及文本，不解包执行、不覆盖原包。 |
 

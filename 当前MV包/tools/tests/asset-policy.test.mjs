@@ -22,7 +22,7 @@ test('artwork versions are updateable; missing files and broken live mirrors sti
   assert.equal(run('--write').status,0);assert.equal(run('--strict').status,0);
   const mirror=path.join(temp,'人物/atlas.png');fs.appendFileSync(mirror,'changed mirror');
   assert.notEqual(run().status,0,'a damaged current mirror is not a valid art update');
-  fs.copyFileSync(path.join(temp,'通用模板/engine/assets/cast_atlas.png'),mirror);
+  fs.copyFileSync(path.join(temp,'tools/cast/assets/cast_atlas.png'),mirror);
   fs.unlinkSync(path.join(temp,'tools/render_defaults.json'));
   assert.notEqual(run().status,0,'missing assets/dependencies must still fail');
  } finally {fs.rmSync(temp,{recursive:true,force:true});}

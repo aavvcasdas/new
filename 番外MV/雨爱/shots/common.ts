@@ -2,45 +2,13 @@
 // 全部是几何体 + Canvas 贴图；会动的东西都是 set(进度)，不存状态（同一帧永远画出同一个样子）。
 import * as THREE from 'three';
 import type { Kit } from '@tpl/core';
-import { ball, basic, box, canvasTex, clamp01, cloud, cone, cyl, glowMat, hash, house, lantern, lerp, mesh, put, sprite, toon } from '@tpl/kit';
+import { ball, basic, box, canvasTex, clamp01, cloud, cyl, glowMat, hash, house, lantern, lerp, mesh, put, sprite, toon, tree } from '@tpl/kit';
 import { plant, rain, table, umbrella, type Rain } from '@tpl/props';
 import { hill, straightRiver } from '@tpl/sets';
 import type { Beat } from '@tpl/timeline';
 
 export const PI = Math.PI;
 export const many = <T,>(n: number, f: (i: number) => T): T[] => Array.from({ length: n }, (_, i) => f(i));
-
-/** 雨巷里的树按这条巷子现搭：湿干 + 稀疏分叉枝 + 垂落的深绿叶帘（不用模板 tree()） */
-function rainTree(h: number, color: number, seed: number): THREE.Group {
-  const g = new THREE.Group();
-  const lean = (hash(seed * 3 + 1) - 0.5) * 0.12;
-  const low = cyl(0.09, 0.19, h * 0.5, 0x4a3a30, 6); low.position.y = h * 0.25; low.rotation.z = lean; g.add(low);
-  const up = cyl(0.05, 0.1, h * 0.32, 0x4a3a30, 6); up.position.set(Math.sin(lean) * h * 0.36, h * 0.62, 0); up.rotation.z = lean * 1.6; g.add(up);
-  const dark = (color & 0xfefefe) >> 1;
-  for (let b = 0; b < 3; b++) {
-    const az = hash(seed * 7 + b) * Math.PI * 2, tilt = 0.55 + hash(seed * 13 + b) * 0.5, len = h * (0.26 + hash(seed * 17 + b) * 0.14);
-    const dir = new THREE.Vector3(Math.cos(az) * Math.sin(tilt), Math.cos(tilt), Math.sin(az) * Math.sin(tilt));
-    const base = new THREE.Vector3(Math.sin(lean) * h * 0.36, h * (0.6 + hash(seed * 19 + b) * 0.18), 0);
-    const bg = new THREE.Group(); bg.position.copy(base);
-    bg.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
-    const br = cyl(0.018, 0.04, len, 0x4a3a30, 5); br.position.y = len / 2; bg.add(br); g.add(bg);
-    const tip = base.clone().addScaledVector(dir, len);
-    const puff = ball(h * (0.14 + hash(seed * 23 + b) * 0.1), b % 2 ? color : dark, true); puff.scale.y = 0.7;
-    put(g, puff, tip.x, tip.y, tip.z);
-  }
-  for (let i = 0; i < 7; i++) {
-    const a = (i / 7) * Math.PI * 2 + hash(seed * 11 + i) * 0.6;
-    const len = h * (0.3 + hash(seed * 17 + i) * 0.18);
-    const holder = new THREE.Group();
-    holder.position.set(Math.sin(lean) * h * 0.38, h * 0.8, 0); holder.rotation.y = a;
-    const strand = cone(h * 0.045, len, i % 2 ? dark : color, 6);
-    strand.rotation.x = PI; strand.rotation.z = 0.22;
-    strand.position.set(h * 0.24, -len / 2 + h * 0.06, 0);
-    holder.add(strand); g.add(holder);
-  }
-  return g;
-}
-
 export const frac = (x: number) => x - Math.floor(x);
 export const beatSq = (bt: Beat, amt = 0.05) => bt.pulse * amt * (bt.down ? 1 : 0.6);
 
@@ -121,7 +89,7 @@ export function lane(k: Kit, o: LaneOpts = {}) {
     const w = 3.6 + hash(i * 3 + 1) * 1.4, h = 2.9 + hash(i * 3 + 2) * 1.5;
     k.add(house(w, h, 3.4, WALLS[i % 7], ROOFS[(i * 3) % 7], i % 2 === 0), -21 + i * 5.2, 0, -8.2 - hash(i + 20) * 0.8);
   });
-  many(6, (i) => k.add(rainTree(2.6 + hash(i) * 1.2, i % 2 ? 0x5f9a7a : 0x6fae86, i + 3), -17 + i * 6.8 + 1.4, 0, -5.4));
+  many(6, (i) => k.add(tree(2.6 + hash(i) * 1.2, i % 2 ? 0x5f9a7a : 0x6fae86, i + 3), -17 + i * 6.8 + 1.4, 0, -5.4));
   many(5, (i) => k.add(lampPost(o.lamp ?? 0.3), -12 + i * 6, 0, -2.7));
   const [c1, c2] = o.hills ?? [0x7f9ab8, 0x8faac4];
   many(12, (i) => { const a = (i / 12) * PI * 2 + 0.2; k.add(hill(36 + hash(i) * 30, 12 + hash(i + 3) * 16, i % 2 ? c1 : c2), Math.cos(a) * 150, 0, Math.sin(a) * 150); });
@@ -170,7 +138,7 @@ export function parlor(k: Kit, o: { rug?: number; outside?: number; lamp?: numbe
   // 窗外：地面、对面的小屋、树、一盏路灯
   const out = new THREE.Mesh(new THREE.CircleGeometry(120, 40).rotateX(-PI / 2), toon(o.outside ?? 0x5f7896)); k.add(out, 0, -0.22, -60);
   many(5, (i) => k.add(house(3.6 + hash(i) * 1.2, 2.8 + hash(i + 5) * 1.3, 3.2, WALLS[(i + 2) % 7], ROOFS[(i * 2 + 1) % 7], i % 2 === 0), -9.5 + i * 5.2, -0.2, -17 - hash(i + 9)));
-  many(3, (i) => k.add(rainTree(2.8 + hash(i + 2), i % 2 ? 0x5f9a7a : 0x6fae86, i + 11), -4.2 + i * 4.9, -0.2, -12.5));
+  many(3, (i) => k.add(tree(2.8 + hash(i + 2), i % 2 ? 0x5f9a7a : 0x6fae86, i + 11), -4.2 + i * 4.9, -0.2, -12.5));
   k.add(lampPost(o.lamp ?? 0.6), 2.6, -0.2, -9);
   const r = rain(90, 9, 5, 7, 0xdcecff); k.add(r.g, x, 0, -8.5);
   // 玻璃上的雾气（可以被擦开）与往下滑的水珠

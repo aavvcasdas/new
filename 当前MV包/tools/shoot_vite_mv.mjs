@@ -45,7 +45,7 @@ const still = opt('--still', null);
 const query = opt('--query', '');
 const hide = (opt('--hide', '') || '').split(',').map((x) => x.trim()).filter(Boolean);
 
-// chromium 的 .so 在压缩包里，先解出来再加进 LD_LIBRARY_PATH（和 通用模板/cli/film.mjs 的 prepareBrowser() 同理）
+// chromium 的 .so 在压缩包里，先解出来再加进 LD_LIBRARY_PATH（和 原模板 film.mjs（已删除）的 prepareBrowser() 同理）
 const libRoot = await inflate(path.join(process.cwd(), 'node_modules/@sparticuz/chromium/bin/al2023.tar.br'));
 process.env.LD_LIBRARY_PATH = `${libRoot}/lib:${process.env.LD_LIBRARY_PATH || ''}`;
 

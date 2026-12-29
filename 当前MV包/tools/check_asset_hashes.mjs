@@ -8,37 +8,37 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MANIFEST = path.join(ROOT, 'assets.manifest.json');
-const MASTER = '通用模板/engine/assets/cast_atlas.png';
+const MASTER = 'tools/cast/assets/cast_atlas.png';
 
 // Mirrors must be byte-identical to the master atlas. Variants are deliberately
 // repacked atlases with their own recorded hash. Generated assets are checked by
 // tools/generated_assets/validate_generated.py.
 const SPEC = [
   { path: MASTER, role: 'canonical-atlas', source: MASTER },
-  { path: '通用模板/engine/assets/cast_atlas.json', role: 'canonical-rects' },
-  { path: '通用模板/engine/assets/cast_actions.json', role: 'canonical-actions' },
-  { path: '通用模板/engine/assets/tachie_anchors.json', role: 'canonical-rig-anchors' },
+  { path: 'tools/cast/assets/cast_atlas.json', role: 'canonical-rects' },
+  { path: 'tools/cast/assets/cast_actions.json', role: 'canonical-actions' },
+  { path: 'tools/cast/assets/tachie_anchors.json', role: 'canonical-rig-anchors' },
   { path: '人物/atlas.png', role: 'atlas-mirror', source: MASTER },
   { path: '人物/index.json', role: 'derived-index' },
-  { path: '通用模板/engine/assets/fonts/ZCOOLKuaiLe-Regular.ttf', role: 'canonical-font' },
+  { path: 'tools/cast/assets/fonts/ZCOOLKuaiLe-Regular.ttf', role: 'canonical-font' },
   { path: 'tools/render_defaults.json', role: 'render-quality-defaults' },
   // 立绘底图 2026-12-26 随 人物/立绘 站整体删除迁入引擎 assets（kimi/qwen/zai 已封存，不再登记）
   ...['whale', 'gpt', 'claude', 'doubao', 'gemini'].map((id) => (
-    { path: `通用模板/engine/assets/tachie/${id}.png`, role: 'canonical-tachie' }
+    { path: `tools/cast/assets/tachie/${id}.png`, role: 'canonical-tachie' }
   )),
 ];
 
 // Discover additive characters from the registry instead of fixing the whitelist
-// to eight historical ids. Anchor base/layers paths are relative to engine/assets.
-const anchors=JSON.parse(fs.readFileSync(path.join(ROOT,'通用模板/engine/assets/tachie_anchors.json'),'utf8')).anchors;
+// to eight historical ids. Anchor base/layers paths are relative to tools/cast/assets.
+const anchors=JSON.parse(fs.readFileSync(path.join(ROOT,'tools/cast/assets/tachie_anchors.json'),'utf8')).anchors;
 for(const a of Object.values(anchors)) for(const file of [a.base,...Object.values(a.layers??{})].filter(Boolean)) {
-  const relative=path.relative(ROOT,path.resolve(ROOT,'通用模板/engine/assets',file)).split(path.sep).join('/');
+  const relative=path.relative(ROOT,path.resolve(ROOT,'tools/cast/assets',file)).split(path.sep).join('/');
   if(relative.startsWith('../')) throw new Error('Asset path must stay inside repository: '+file);
   if(!SPEC.some(e=>e.path===relative)) SPEC.push({path:relative,role:'registered-tachie-layer'});
 }
 
 for(const a of Object.values(anchors)) if(a.rig){
-  const bindFile=path.resolve(ROOT,'通用模板/engine/assets',a.rig);
+  const bindFile=path.resolve(ROOT,'tools/cast/assets',a.rig);
   const relative=path.relative(ROOT,bindFile).split(path.sep).join('/');
   if(relative.startsWith('../'))throw new Error('Rig outside repository');
   SPEC.push({path:relative,role:'rigid-bind'});

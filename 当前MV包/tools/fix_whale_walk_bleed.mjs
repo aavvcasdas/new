@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 修本鲸（whale）八帧步态的“多出来的鱼尾”。
 //
-// 通用模板/cast/source/walk_cycle_data.js 由 tools/remotion-engine/bake_tonghuazhen_walk_cycles.py 生成
+// tools/cast/source/walk_cycle_data.js 由 tools/remotion-engine/bake_tonghuazhen_walk_cycles.py 生成
 // （该生成脚本不在本仓库，步态条带是按 90 px 定距切格的），切格时把隔壁实例的边角一起切了进来：
 //   · E1  x ≥ 66, y 60..76 —— 腰侧裙摆右前方一片淡蓝色的“鱼尾尖”，与身体没有连接，
 //         就是观众看到的那条“前面多出的鱼尾”）；
@@ -11,13 +11,13 @@
 //   node tools/fix_whale_walk_bleed.mjs          就地改写 walk_cycle_data.js
 //   node tools/fix_whale_walk_bleed.mjs --check  只检查还有没有残留，不改写
 //
-// 改完记得 npm run atlas 重建 通用模板/engine/assets/cast_atlas.png。
+// 改完记得 npm run atlas 重建 tools/cast/assets/cast_atlas.png。
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const DATA_PATH = path.join(HERE, '../通用模板/cast/source/walk_cycle_data.js');
+const DATA_PATH = path.join(HERE, 'cast/source/walk_cycle_data.js');
 const T = 255;
 
 // 越界区域（含边界）

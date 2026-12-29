@@ -13,12 +13,11 @@
     "noEmit": true,
     "jsx": "react-jsx",
     "baseUrl": ".",
-    "paths": { "@tpl/*": ["通用模板/engine/*"] },
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["通用模板/engine", "通用模板/preview", "通用模板/样板"],
+  "include": ["人物/q版/大肥鱼/**/*.ts", "人物/代码/笨鱼/benyu.ts"],
   "exclude": ["存档", "node_modules"]
 }

@@ -1,4 +1,5 @@
 // 让 TypeScript 认识打包器处理的资源导入（webpack / Vite 都会把它们变成 URL 字符串）
+// 原在模板引擎的 assets.d.ts 里；模板删除后随本模块自带。
 declare module '*.png' { const url: string; export default url; }
 declare module '*.webp' { const url: string; export default url; }
 declare module '*.jpg' { const url: string; export default url; }

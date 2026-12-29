@@ -19,7 +19,7 @@ function main() {
     return;
   }
   if (command === 'legacy-block') {
-    console.error('根目录 new / film / preview 是历史模板入口。做片子请用目标工程自己的脚本；维护模板用 template:* 脚本。');
+    console.error('根目录 new / film / preview 是已删除的模板入口（模板引擎已整删）。做片子请用目标工程自己的脚本。');
     process.exitCode = 2;
     return;
   }

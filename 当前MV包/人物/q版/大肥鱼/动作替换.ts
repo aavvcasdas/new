@@ -19,7 +19,16 @@
 //   - 其余名字                       → act(name, T, t0)，与图集角色同名同语义直接替换
 // 背走 / 侧走距离驱动不在本封装内：照图集写法用 walkBy / backWalkBy / walkX（见 README）。
 
-import type { Actor } from '@tpl/actors';
+/**
+ * 镜头侧 Actor 的最小结构（只声明本封装用到的 idle / act / play，且都返回自身便于链式调用）。
+ * 原先借用模板引擎的 Actor 类型；模板引擎已删除，这里自带结构声明——
+ * 作品工程传入的 Actor 只要有这三个方法即可，链式的 at()/size() 等按调用方自己的 Actor 写。
+ */
+export interface Actor {
+  idle(T: number): Actor;
+  act(name: string, T: number, t0?: number): Actor;
+  play(name: string, t: number): Actor;
+}
 
 /** 与图集 `act()` 同名的 13 个动作（idle 在本封装里走默认呼吸待机）。 */
 export const BIGFISH_ACTS = [

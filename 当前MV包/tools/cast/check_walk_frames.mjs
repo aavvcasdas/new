@@ -70,7 +70,7 @@ async function loadRepo() {
   const { getBakedSprite } = await imp('source/sprites_data.js');
   await imp('source/walk_cycle_data.js');
   await imp('source/actions_data.js');
-  const meta = JSON.parse(fs.readFileSync(path.join(REPO, '通用模板/engine/assets/cast_atlas.json'), 'utf8'));
+  const meta = JSON.parse(fs.readFileSync(path.join(REPO, 'tools/cast/assets/cast_atlas.json'), 'utf8'));
   return { getBakedSprite, keys: Object.keys(meta.s), T };
 }
 

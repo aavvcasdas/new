@@ -6,7 +6,7 @@
 
 按用户要求，只改通用工程及本说明，不重新渲染 MV，不导出新成片、不覆盖旧成片，不同步历史工程引擎副本、不修改人物图集、历史音轨、设定或媒体记录。
 
-修改落在 `通用模板/engine/`、`通用模板/preview/src/App.tsx`、`通用模板/样板/mv/`、`通用模板/tests/`、`通用模板/cli/mouth_envelope.py` 与模板自身 README。根目录新增本文；不把用户写的 `remade.md` 擅自当成 `README.md`。未提交、未推送。
+修改落在 `原模板/engine/`、`原模板/preview/src/App.tsx`、`原模板/样板/mv/`、`原模板/tests/`、`原模板/cli/mouth_envelope.py` 与模板自身 README。根目录新增本文；不把用户写的 `remade.md` 擅自当成 `README.md`。未提交、未推送。
 
 ## 1. 根因校正：不是取消确定性，而是取消错误的“禁物理”解读
 
@@ -23,7 +23,7 @@
 | `breatheCamera(camera, t, options)` | 低幅机位呼吸与手持感 | 时间寻址噪声；不累计相机位置，不覆盖原构图 |
 
 ```ts
-import { bakeMotion, noiseAt, springAt } from '@tpl/motion';
+import { bakeMotion, noiseAt, springAt } from '原模板/motion';
 
 // build 内执行一次。复杂模型应控制长度、采样率与内存，不要每帧重新烘焙。
 const sample = bakeMotion([0, 0], 8, 120, ([x, v], t, dt) => {
@@ -121,7 +121,7 @@ subtitleByShot: {
 ### 新增字体来源
 
 - 上游：https://github.com/google/fonts/tree/main/ofl/zcoolxiaowei
-- 文件：`通用模板/engine/assets/fonts/ZCOOLXiaoWei-Regular.ttf`
+- 文件：`tools/cast/assets/fonts/ZCOOLXiaoWei-Regular.ttf`
 - SHA-256：`a42b620140f493db42f741351dfbf343c0936d58588ee8004b8b2a218d997ff1`
 - GitHub contents API 对应的 blob 内容下载，实际 TTF 6,313,808 B，非 LFS 指针。
 - 许可：同目录 `OFL-ZCOOLXiaoWei.txt`，SIL Open Font License 1.1；保留原版权与许可文本。具体字符覆盖按 cmap 实测，不假定两套字体字符完全相同。
@@ -131,15 +131,15 @@ subtitleByShot: {
 - 新增 `MouthCue { start, end, open }`、`mouthAt(t,cues)` 和 `faceWithSpeech(face,cues)`。
 - 按绝对音轨时间查开合值，区间左闭右开；空档与结尾闭口，倒放 / 跳帧一致，重叠、乱序或非有限数据拒绝。
 - `faceWithSpeech` 直接返回已有独立五官刚性渲染器使用的 `FaceState.mouth`，没有假手、软骨或横带蒙皮回退。
-- 新增 `通用模板/cli/mouth_envelope.py`，标准库读取 PCM16 WAV，每 40ms 取双声道能量并输出开合表。保护原音频、不覆盖已存在输出，记录源音轨哈希，可设置与画面同时间轴的 offset。
+- 新增 `原模板/cli/mouth_envelope.py`，标准库读取 PCM16 WAV，每 40ms 取双声道能量并输出开合表。保护原音频、不覆盖已存在输出，记录源音轨哈希，可设置与画面同时间轴的 offset。
 
 ```bash
 # 仅音频分析，不渲染视频。不要对未经授权的历史作品执行。
-python3 通用模板/cli/mouth_envelope.py input.wav /tmp/mouth-cues.json --offset 0
+python3 原模板/cli/mouth_envelope.py input.wav /tmp/mouth-cues.json --offset 0
 ```
 
 ```ts
-import { faceWithSpeech } from '@tpl/motion';
+import { faceWithSpeech } from '原模板/motion';
 // 传给已有 drawRigidCharacter(..., face) 的 face：
 const face = faceWithSpeech({ emotion: 'happy', strength: 0.5, time: f.T }, mouthCues);
 ```
@@ -152,7 +152,7 @@ const face = faceWithSpeech({ emotion: 'happy', strength: 0.5, time: f.T }, mout
 
 - `npm run typecheck`：通过。
 - 新增 `expressive.test.mjs`：10 项通过，覆盖弹簧分支、连续噪声、带种子的雨点、预烘焙查询、乱序重放、口型区间、造型过渡复位、光照插值、后处理参数复位、布局与真实字体字符检查，以及预检捕获依赖历史的后处理。
-- `node 通用模板/tests/browser-expressive.mjs`：通过。两套字体真实加载；192×108 小尺寸场景取 7 个离散目标帧，正序 / 乱序像素一致，新引擎的抽样帧也一致；景深、辉光、调色、描边、暗角分别确实改变像素，默认参数恢复后像素复原；浏览器 / WebGL 无错误。字幕布局与长句高亮换行对齐也通过浏览器检查。没有完整歌曲渲染，没有写图片或视频。
+- `node 原模板/tests/browser-expressive.mjs`：通过。两套字体真实加载；192×108 小尺寸场景取 7 个离散目标帧，正序 / 乱序像素一致，新引擎的抽样帧也一致；景深、辉光、调色、描边、暗角分别确实改变像素，默认参数恢复后像素复原；浏览器 / WebGL 无错误。字幕布局与长句高亮换行对齐也通过浏览器检查。没有完整歌曲渲染，没有写图片或视频。
 - 新增口型音频分析测试 3 项通过：合成 PCM16 WAV 的静音、双声道反相信号、偏移、输入格式和不覆盖保护。使用当前沙箱已有 `/tmp/gif-tools` 中的 numpy / Pillow 运行 Python 全套，16 项通过（历史测试有资源关闭警告）。
 - Node 全套 76 项中 73 项通过、3 项失败，均为原有文档检查：旧成片已删除但文档仍列路径，独立 Vite 工程参数被按模板 CLI 校验，以及调研 README 缺旧路径补注。这些不属于本轮授权范围，不修改历史文档或削弱检查来刷绿。
 - `npm run readonly:check` 当前不能通过：现有冻结基线与此前已授权接入 / 删除的作品不一致，并有本轮之前的无关工作区改动。不刷新基线，不修改这些作品来消除报错。`npm test` 会先在这里停止；不能因此声称全仓测试全绿。

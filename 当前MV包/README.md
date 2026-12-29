@@ -9,12 +9,9 @@
 | 路径 | 内容 |
 |---|---|
 | `package.json`、`tsconfig*.json` | 根配置与命令脚本（`template:film/preview/new`、`atlas`、`actions`、测试等） |
-| `通用模板/engine/` | 引擎：`actors.ts`（角色与动作调用）、`hd.ts`（高清帧纹理）、`hd-characters/`（补丁图集+帧参数+动作表）、`core/engine/timeline/project/kit/sets/props/motion` 等全部代码 |
-| `通用模板/engine/assets/` | `cast_atlas.png/.json`（旧像素总图集，本鲸等六位在册角色）、`cast_actions.json`（派生动作表）、`tachie/` 立绘与锚点、字体 |
-| `通用模板/cli/` | 出片/开新/对齐/混音命令行 |
-| `通用模板/cast/` | 图集与动作烘焙管线（`bake_atlas.mjs`、`source/bake_actions.mjs`、`source/*.js` 像素与动作数据） |
-| `通用模板/样板/` | 动作能力目录：`all_actions`（全部人物全部动作）、`backwalk`、`windwalk`。**MV 与口播工程都不在仓库存样板**——`npm run template:new -- mv|day` 由 `cli/scaffold.mjs` 现场生成空白骨架（无示例场景、剧情或运镜，镜头全部自己写；历史示例已删除，原项目保留） |
-| `通用模板/tests/`、`actions_preview/`、`preview/`、`来源/` | 测试、动作预览台、预览台、引擎来源补丁 |
+| `tools/cast/assets/` | `cast_atlas.png/.json`（像素总图集，本鲸等在册角色）、`cast_actions.json`（派生动作表）、`tachie/` 立绘与锚点、字体（原在模板引擎 assets 内，模板删除后迁至此处） |
+| `tools/cast/` | 图集与动作烘焙管线（`bake_atlas.mjs`、`source/bake_actions.mjs`、`source/*.js` 像素与动作数据；`hd-characters/` 为 Q 版高清重建数据） |
+| 模板引擎 / 样板 / 预览台 / CLI | 已删除（原 `通用模板/` 整目录于 2026-12-29 删除）——仓库不再提供模板与脚手架，每支工程的引擎与写法自理；`番外MV/` 两部历史作品为封存存档 |
 | `人物/q版/` | Q版全量图集：whale、gpt、claude、gemini、doubao、`本鲸扮小克`、grok、笨鱼（含 `_px` 与来源说明）；大肥鱼骨骼版部件图与代码在 `大肥鱼/` 子目录 |
 | `人物/index.json`、`atlas.png`、`角色索引.json`、`README.md`、`高清素材包说明.md` | Q版帧索引（sheet/atlas 矩形与 actions）、像素母图、角色名册 |
 | `设定/`（含 `动作库.md`、`立绘.md`、`人物/*.md` 全部人物设定） | 人设与动作设计文档 |
@@ -55,7 +52,7 @@ legacy `film/preview`），那些成片工程不在本包内；模板主线（pr
 
 ## 未包含（仍在原项目，需要时回原处取）
 
-- `通用模板/cast/source/*_redraw_refs/`：五位角色的重绘参考图（约 65M），
+- `tools/cast/source/*_redraw_refs/`：五位角色的重绘参考图（约 65M），
   运行时与 `bake_actions` 不读取，仅人工重绘阶段参考；
 - `番外MV/` 各部成片工程、`素材/` 音视频、根目录用户上传文件；
 - `node_modules/`（`npm ci` 生成）、`hd-studio/`（本地未跟踪目录）。

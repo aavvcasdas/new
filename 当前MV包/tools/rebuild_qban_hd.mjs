@@ -43,11 +43,11 @@ await page.goto(base + '/', { waitUntil: 'load', timeout: 60000 });
 
 const result = await page.evaluate(async (baseUrl) => {
   const enc = (p) => baseUrl + p.split('/').map(encodeURIComponent).join('/');
-  const { createHdCharacters, oldFrameScale } = await import(enc('/通用模板/engine/hd-characters/hd-characters.mjs'));
-  const DATA = await (await fetch(enc('/通用模板/engine/hd-characters/hd-characters.json'))).json();
+  const { createHdCharacters, oldFrameScale } = await import(enc('/tools/cast/hd-characters/hd-characters.mjs'));
+  const DATA = await (await fetch(enc('/tools/cast/hd-characters/hd-characters.json'))).json();
   const index = await (await fetch(enc('/人物/index.json'))).json();
   const loadImg = async (p) => { const im = new Image(); im.src = enc(p); await im.decode(); return im; };
-  const hdImg = await loadImg('/通用模板/engine/hd-characters/characters-hd.webp');
+  const hdImg = await loadImg('/tools/cast/hd-characters/characters-hd.webp');
   const hd = createHdCharacters(DATA, hdImg);
 
   // 与 engine/hd.ts 相同的取框数学：把一帧画到临时画布（原生分辨率，含旋转/缩放烘焙），
