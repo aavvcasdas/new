@@ -7,7 +7,7 @@
 //   3. 都没有 → 报错，请先在页面里装钩子
 //
 // 用法：
-//   node tools/shoot_vite_mv.mjs --dist 番外MV/情歌_opus5.5max/源码/dist --out /tmp/frames_qg --dur 261.5
+//   node tools/shoot_vite_mv.mjs --dist 封存/番外MV/情歌_opus5.5max/源码/dist --out /tmp/frames_qg --dur 261.5
 //   node tools/shoot_vite_mv.mjs --dist ... --out ... --from 10 --to 20     只截一段
 //   node tools/shoot_vite_mv.mjs --dist ... --out ... --still 42           只出一张静帧（看构图用）
 //   node tools/shoot_vite_mv.mjs --dist ... --out ... --query clean        给页面加 ?clean（隐藏界面）

@@ -2,12 +2,7 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "noUnusedLocals": false,
-    "noUnusedParameters": false,
-    "paths": {
-      "@/*": [
-        "人物/立绘/src/*"
-      ]
-    }
+    "noUnusedParameters": false
   },
   "include": [
     "人物/代码/笨鱼/benyu.ts",

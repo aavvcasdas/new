@@ -10,7 +10,7 @@
 // 规矩（AGENTS.md「画面红线」）：不新增生图、不换画风。这里没有任何外部图片：
 //   动作 = 对原格做形变（motion_core.mjs，只搬像素、不新增颜色）；
 //   道具 / 表情贴 = 几何笔画 + 自动墨线（pixel_things.mjs），颜色只取 px.js 调色板。
-// 动作名与道具清单取自 番外MV/人物设定.md 第 2 节（习性 / 道具 / MV 用法）。
+// 动作名与道具清单取自 封存/番外MV/人物设定.md 第 2 节（习性 / 道具 / MV 用法）。
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';

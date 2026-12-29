@@ -23,7 +23,6 @@
     "typecheck": "tsc --noEmit -p tsconfig.quality.json",
     "test": "npm run mv:test && node --experimental-transform-types --disable-warning=ExperimentalWarning --test \"tools/tests/*.test.mjs\"",
     "qa:all": "npm test && npm run typecheck && npm run atlas:check && npm run walk:check",
-    "clarity:shoot": "node tools/preview_clarity_shot.mjs",
     "mv:context": "node tools/mv-context.mjs context",
     "mv:test": "node --test tools/tests/mv-context.test.mjs"
   },

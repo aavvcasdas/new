@@ -12,7 +12,7 @@
 
 用法：
   python3 tools/cover.py --still <剧照.jpg> --title 把回忆拼好给你 \
-      --out 番外MV/xxx/封面 --name 把回忆拼好_opus5.5max
+      --out 封存/番外MV/xxx/封面 --name 把回忆拼好_opus5.5max
 产物：<out>/<name>_3比4.png、<out>/<name>_4比3.png
 """
 import argparse
@@ -21,7 +21,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-FONT = ROOT / '通用模板/engine/assets/fonts/ZCOOLKuaiLe-Regular.ttf'
+FONT = ROOT / 'tools/cast/assets/fonts/ZCOOLKuaiLe-Regular.ttf'
 
 
 def cover_crop(img: Image.Image, w: int, h: int) -> Image.Image:
