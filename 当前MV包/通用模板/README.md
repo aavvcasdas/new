@@ -60,7 +60,7 @@ npm test && npm run typecheck                      # 改了引擎之后跑
 │   ├─ audio_mix.py   音轨按采样对位、淡出、配乐压低
 │   └─ qa.py          逐帧 / 卡点 / 成片自检，分镜总览图
 ├─ cast/          图集的源数据与重建脚本（npm run atlas:check 校验逐字节一致）
-├─ 样板/          空白骨架与动作目录（不整套复制为新作）：样板/mv、样板/day 只剩工程契约与占位歌词/台词，无示例场景、剧情或运镜，镜头全部由每部作品自己写；all_actions、backwalk、windwalk 是动作能力目录（历史示例样板/tachie、rigid、whale_clarity 已删，原项目保留）
+├─ 样板/          动作能力目录与口播骨架（不整套复制为新作）：all_actions、backwalk、windwalk 是动作能力目录；样板/day 只剩工程契约与占位台词。MV 工程不在仓库存样板——`template:new -- mv` 由 `cli/scaffold.mjs` 现场生成空白骨架（历史示例样板/tachie、rigid、whale_clarity 已删，原项目保留）
 ├─ preview/       预览台
 ├─ tests/         node --test + python unittest
 └─ 来源/          来源压缩包与原页面的诊断报告（只读）

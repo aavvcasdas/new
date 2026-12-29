@@ -210,7 +210,7 @@ test('仓库里每部作品现有的台词 / 歌词，模板字体里都有（�
       if (fs.existsSync(cues)) works.push([`${base}/${name}`, cues]);
     }
   }
-  assert.ok(works.length >= 3, `应该至少找到三部作品（童话镇 + 两个样板），实际 ${works.length}`);
+  assert.ok(works.length >= 3, `应该至少找到三部作品，实际 ${works.length}（MV 样板已删，脚手架由 cli/scaffold.mjs 现场生成）`);
   for (const [name, cues] of works) {
     const lines = JSON.parse(fs.readFileSync(cues, 'utf8')).lines;
     const bad = glyphProblems(lines.map((l, i) => ({ where: `${name} 第 ${i + 1} 句「${l.text}」`, text: l.text })), ZCOOL, FONT_FILE);
