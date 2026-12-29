@@ -1,0 +1,18 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "paths": {
+      "@tpl/*": ["通用模板/engine/*"],
+      "@/*": ["人物/立绘/src/*"]
+    }
+  },
+  "include": [
+    "通用模板/engine/**/*.ts",
+    "通用模板/preview/**/*.ts",
+    "通用模板/样板/**/*.ts",
+    "人物/代码/笨鱼/benyu.ts"
+  ],
+  "exclude": ["存档", "node_modules"]
+}
