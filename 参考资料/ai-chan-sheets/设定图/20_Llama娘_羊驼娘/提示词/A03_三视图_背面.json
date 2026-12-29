@@ -1,0 +1,20 @@
+{
+  "id": "A03_三视图_背面",
+  "group": "01_三视图",
+  "label": "背面",
+  "model": "gpt-image-2.6-sunburst",
+  "quality": "high",
+  "size": "1536x2560",
+  "route": "direct",
+  "refs": [
+    "local:sha256:5228cdc37ac9547fd96944a5af5b2671ec9e64c61bde6e5e2269a07467f891bf",
+    "@A01_三视图_正面",
+    "@A02_三视图_左侧",
+    "@C03_服装_奶白堆堆袜",
+    "@C04_服装_羊驼毛绒拖鞋"
+  ],
+  "mask": "local:A03-edit-mask",
+  "mask_sha256": "af16d29da045239473d63e2181da7f5152c8fc2ae0131397a34d3e38a079605a",
+  "prompt": "Surgical masked edit of IMAGE ONE. Preserve the straight REAR view of the same anime girl. Only change the lower legs under the skirt. The ruffled skirt hem must remain at the same exact height. Use images 2 (front), 3 (left side), 4 (closed socks) and 5 (empty slippers) as construction references. Correct BOTH visible calves and slippers in this REAR view in two ways:\n1. The first 65 pixels immediately below the skirt on both legs must be a band of BARE PEACH CALF SKIN exactly like image 2. Erase the extra tall ribbed fabric above the cuffs, replace with smooth natural peach skin in soft shade, no vertical lines. Below this visible skin strip, just ONE folded ivory rib-knit cuff on each leg. Two or three soft scrunched sock folds, then smooth cream sock fabric fully covering the foot down to and including the rounded heel. No skin ANYWHERE on the feet.\n2. Correct the shape of the two backless slides under the sock-covered feet. The heels rest ON TOP of flat pale ivory pads over a thin continuous beige outsole, just as in image 3. The padding and sole under each heel have equal thickness left to right. No fuzzy walls up the sides of the sock heels, NO heel counter, NO rim, NO wrapping fabric. Only the soft ivory sock heel touches the flat pad. The plush toe cap is far in front of the ankle, BEHIND the foot from this viewpoint, mostly hidden: allow narrow fluffy slivers peeking out far beyond the foot on the sides at instep height, never touching the lower heel. No infinity marks on heels or backs, no animal faces visible. Keep the existing soles on same baseline at y=2497. No change to pose, placement or scale. Pure white background, same fine warm outline, soft delicate anime shading.",
+  "inferred_details": true
+}

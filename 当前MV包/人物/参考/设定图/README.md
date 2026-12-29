@@ -6,6 +6,8 @@
 
 - 原始形象：ZipZipPipe《大AI和小AI们》AI 娘系列（B 站 UP 主 ZipZipPipe，原帖 Pixiv）。
 - 上游仓库：lmy414/ai-chan-sheets `设定图/<角色>/便于查看/横版完整设定图_01_三视图_查看用.jpg`。
+- **全量上游存档**（含表情/服装/道具板、原图切片、提示词与生成记录 JSON）已整体入库：
+  [`参考资料/ai-chan-sheets/`](../../../参考资料/ai-chan-sheets-存档说明.md)（commit `43df3e79`，1.6GB）。
 - 许可：**CC BY-NC-SA 4.0**（署名—非商业—相同方式共享）。
 - 取回日期：2026-12-29（本分支）。
 
