@@ -13,14 +13,14 @@
     {
       "path": "通用模板/engine/assets/cast_atlas.json",
       "role": "canonical-rects",
-      "sha256": "f653e25c55825b63b1420222c6a3ff184a99a9e02e2ac113db672f2ca5609f7e",
-      "bytes": 26159
+      "sha256": "4eb5abae75ec7efa6a7bf07c27fd25b364c815bcccc88ef6d9ab72b5084d9feb",
+      "bytes": 31313
     },
     {
       "path": "通用模板/engine/assets/cast_actions.json",
       "role": "canonical-actions",
-      "sha256": "8e8aa932d43603f7b4ce1b7277daef1b9f334598495eeffe74d716b0c67d1aad",
-      "bytes": 23087
+      "sha256": "0f11996524abbd02f2719c31863110c7bf945e9c0c6810dbb2fb35c8859a6bfb",
+      "bytes": 27772
     },
     {
       "path": "通用模板/engine/assets/tachie_anchors.json",
@@ -38,8 +38,8 @@
     {
       "path": "人物/index.json",
       "role": "derived-index",
-      "sha256": "29d778bc208529fefe0799daa6c4c96790d0848280e91305e83a30fdc1060497",
-      "bytes": 134587
+      "sha256": "7ea16dde4abdc35ff0bb2a59794f370cd5f1e3377f791438849d7763d5bca6bd",
+      "bytes": 156929
     },
     {
       "path": "通用模板/engine/assets/fonts/ZCOOLKuaiLe-Regular.ttf",

@@ -40,16 +40,20 @@ const spr = (k) => { const s = getBakedSprite(k); if (!s) throw new Error(`精�
 // 2026-12-24 封存：Kimi（kimi）、千问（qwen）、狐狸（zai）的旧造型停用，已移出名册与图集
 // （源像素仍保留在 sprites_data.js / walk_cycle_data.js 中封存，未删；恢复时把三位
 // 加回 CHARS / ROSTER / PROPS_OF 并把其格子加回 cast_atlas.json 再跑 actions/atlas，
-// 步骤见仓库根 `封存/旧人物2026-12-24/README.md`）。2026-12-24 新增大肥鱼（bigfish）：
+// 步骤见仓库根 `封存/旧人物2026-12-24/README.md`）。2026-12-24 新增本鲸扮小克（bigfish）：
 // 本鲸伪装成小克的另一个形态（MV 里装作他时用这个形象），与本鲸本体并存。
-// 当前在册六位：whale/gpt/claude/doubao/gemini/bigfish。
+// 2026-12-29 bigfish 拆分：扮小克形态改 id 为 fishcopy（bigfish_* 格子键同步改名 fishcopy_*）；
+// 新增大肥鱼（bigfish）= 第一版本鲸像素造型的完整复制（bigfish_* 格子为 whale_* 的逐项复制，
+// 同走 WHALE_MOTION/WHALE_LINK 与 eat 盖碗），与骨骼版 whale 并存；whale 本体不再用像素格出演。
+// 当前在册七位：whale/gpt/claude/doubao/gemini/bigfish(大肥鱼)/fishcopy(本鲸扮小克)。
 const CHARS = {
   whale:  { name: '本鲸', front: 'whale_idle', blink: 'whale_blink', wave: 'whale_wave', point: 'whale_point', side: 'whale_side', ratio: { neck: 0.47, hip: 0.72 } },
   gpt:    { name: '龙娘', front: 'gpt_boss_idle', blink: 'gpt_boss_blink', rage: 'gpt_boss_rage', cast: ['gpt_boss_cast0', 'gpt_boss_cast1'], fly: ['gpt_fly_0', 'gpt_fly_1'], ratio: { neck: 0.36, hip: 0.6 } },
   claude: { name: '小克', front: 'claude_front_0', blink: 'claude_front_1', side: 'claude_side_0', petri: 'claude_petri', ratio: { neck: 0.45, hip: 0.7 } },
   doubao: { name: '豆包', front: 'doubao_cage_0', blink: 'doubao_cage_1', ratio: { neck: 0.33, hip: 0.62 } },
   gemini: { name: '猫', front: 'gemini_front_0', blink: 'gemini_front_1', side: 'gemini_side_0', ratio: { neck: 0.44, hip: 0.68 } },
-  bigfish: { name: '本鲸扮小克', front: 'bigfish_idle', blink: 'bigfish_blink', wave: 'bigfish_wave', point: 'bigfish_point', side: 'bigfish_side', ratio: { neck: 0.47, hip: 0.72 } },
+  bigfish: { name: '大肥鱼', front: 'bigfish_idle', blink: 'bigfish_blink', wave: 'bigfish_wave', point: 'bigfish_point', side: 'bigfish_side', ratio: { neck: 0.47, hip: 0.72 } },
+  fishcopy: { name: '本鲸扮小克', front: 'fishcopy_idle', blink: 'fishcopy_blink', wave: 'fishcopy_wave', point: 'fishcopy_point', side: 'fishcopy_side', ratio: { neck: 0.47, hip: 0.72 } },
 };
 
 // ---------------- 动作库 ----------------
@@ -88,7 +92,7 @@ const LIB = {
   spin:     { label: '转圈', fps: 12, loop: true, padX: 2, padTop: 2,
     // 2026-11-24 v2：本鲸只做「正面 → 微收 → 侧面 → 侧面 → 反面 → 侧面 → 微收 → 正面」，
     // 不再把侧面压到 0.78 / 0.72 造成窄肩断身；其他角色的动作保持逐像素不变。
-    frames: (c) => c.side === 'whale_side'
+    frames: (c) => c.side === 'whale_side' || c.side === 'bigfish_side' // bigfish 是 whale 像素造型的复制，转圈同步走本鲸分支
       ? [{ k: c.front }, { k: c.front, sx: 0.88 }, { k: c.side }, { k: c.side, sx: 0.94 }, { k: c.side, sx: 0.94, flip: true }, { k: c.side, flip: true }, { k: c.front, sx: 0.88, flip: true }, { k: c.front }]
       : c.side
         ? [{ k: c.front }, { k: c.front, sx: 0.62 }, { k: c.side }, { k: c.side, sx: 0.72 }, { k: c.side, sx: 0.72, flip: true }, { k: c.side, flip: true }, { k: c.front, sx: 0.62, flip: true }, { k: c.front }]
@@ -184,11 +188,12 @@ const ROSTER = {
   doubao: ['idle', 'step', 'sway', 'hop', 'nod', 'bow', 'tilt', 'surprise', 'spin'],
   gemini: ['idle', 'lookaround', 'choose', 'hop', 'sway', 'spin', 'nod', 'surprise', 'tilt'],
   bigfish: ['idle', 'wave', 'point', 'eat', 'hop', 'nod', 'shake', 'bow', 'sway', 'surprise', 'sad', 'spin', 'shiver'],
+  fishcopy: ['idle', 'wave', 'point', 'eat', 'hop', 'nod', 'shake', 'bow', 'sway', 'surprise', 'sad', 'spin', 'shiver'],
 };
 // 每位的推荐道具（人物设定.md 第 2 节「道具」）
 const PROPS_OF = {
   whale: ['prop_bowl', 'prop_basket'], gpt: ['prop_hourglass'], claude: ['prop_teacup', 'prop_book', 'prop_hourglass'],
-  doubao: ['prop_basket', 'prop_redshoes'], gemini: ['prop_catclock', 'prop_brush'], bigfish: [],
+  doubao: ['prop_basket', 'prop_redshoes'], gemini: ['prop_catclock', 'prop_brush'], bigfish: ['prop_bowl', 'prop_basket'], fishcopy: [],
 
 };
 
@@ -207,7 +212,7 @@ for (const [id, c] of Object.entries(CHARS)) {
   const L0 = landmarks(base, c.ratio);
   for (const name of ROSTER[id]) {
     const A0 = LIB[name];
-    const A = id === 'whale' && WHALE_MOTION[name] ? { ...A0, frames: WHALE_MOTION[name] } : A0;
+    const A = (id === 'whale' || id === 'bigfish') && WHALE_MOTION[name] ? { ...A0, frames: WHALE_MOTION[name] } : A0; // bigfish 是 whale 像素造型的复制，专属动作同步
     const list = A.frames(c);
     const srcs = list.map((f) => spr(f.k));
     const maxW = Math.max(...srcs.map((s) => s.w)), maxH = Math.max(...srcs.map((s) => s.h));
@@ -218,14 +223,14 @@ for (const [id, c] of Object.entries(CHARS)) {
       // 换了原格（侧身、施法…）就重新量一次身体基准点，但脖子 / 胯的高度沿用正面格，免得头一跳一跳
       const L = f.k === c.front ? L0 : { ...landmarks(s, c.ratio), neckY: L0.neckY - (base.h - s.h), hipY: L0.hipY - (base.h - s.h) };
       const cell = { w: CW, h: CH, ox: Math.round(CW / 2 - L.cx), oy: CH - s.h };
-      const pf = id === 'whale' && WHALE_LINK[name] ? { ...f, link: WHALE_LINK[name] } : f;
+      const pf = (id === 'whale' || id === 'bigfish') && WHALE_LINK[name] ? { ...f, link: WHALE_LINK[name] } : f;
       let out = pose(s, L, pf, cell);
       // 2026-11-24 follow-up: 用户要求「不要一直定着」。基础稿已统一为旧版
       // 旧版下身，这里不再锁裙摆；pose() 让头、肩、躯干、裙摆和腿自然联动。
       out = despeckle(out);
       // 2026-11-24 follow-up: 本鲸「干饭」之前只有闭眼咀嚼，画面里没有饭。
       // 把仓库已有的满满一碗 prop_bowl 盖到胸前；颜色只来自 px.js 调色板。
-      if (id === 'whale' && name === 'eat') {
+      if ((id === 'whale' || id === 'bigfish') && name === 'eat') {
         const bowl = THINGS.prop_bowl;
         const bx = Math.round(CW / 2 - bowl.w / 2);
         const by = Math.round(CH * 0.60);

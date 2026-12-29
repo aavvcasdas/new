@@ -11,7 +11,7 @@ const data = readJson("hd-characters.json");
 const actions = readJson("actions.json");
 const ATLAS_WIDTH = 4096;
 const ATLAS_HEIGHT = 3840;
-const CHARACTERS = ["whale", "bigfish", "gpt", "claude", "gemini"];
+const CHARACTERS = ["whale", "bigfish", "fishcopy", "gpt", "claude", "gemini"]; // bigfish(大肥鱼)格子与 whale 共用同一图集矩形（复制别名）
 
 const poseCells = CHARACTERS.flatMap((character) =>
   data.pose[character].map((pose) => `${character}.${pose}`),
@@ -69,8 +69,8 @@ const near = (actual, expected, tolerance, message) =>
     `${message}：得到 ${actual}，应接近 ${expected}`,
   );
 
-test("五个角色共 83 个姿势，每个都有对应格子", () => {
-  assert.equal(poseCells.length, 83);
+test("六个角色共 100 个姿势，每个都有对应格子", () => {
+  assert.equal(poseCells.length, 100);
   for (const name of poseCells) assert.ok(data.cells[name], `缺少格子 ${name}`);
 });
 
@@ -86,7 +86,8 @@ test("格子都在图集范围内，姿势之间不重叠", () => {
     for (const second of poseCells.slice(index + 1)) {
       const [bx, by, bw, bh] = data.cells[second];
       const overlaps = ax < bx + bw && bx < ax + aw && ay < by + bh && by < ay + ah;
-      assert.ok(!overlaps, `${first} 和 ${second} 重叠`);
+      const sameRect = ax === bx && ay === by && aw === bw && ah === bh; // 大肥鱼与本鲸共用矩形的复制别名，不算重叠
+      assert.ok(!overlaps || sameRect, `${first} 和 ${second} 重叠`);
     }
   });
 });

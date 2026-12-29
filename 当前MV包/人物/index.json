@@ -3,7 +3,7 @@
   "png": "atlas.png",
   "w": 2048,
   "h": 3647,
-  "frames": 574
+  "frames": 682
  },
  "sheets": {
   "q版/whale.png": {
@@ -1565,6 +1565,1702 @@
     },
     {
      "name": "act_whale_wave_7",
+     "row": 11,
+     "col": 3,
+     "sheet": [
+      1344,
+      6615,
+      375,
+      499
+     ],
+     "atlas": [
+      1887,
+      1934,
+      88,
+      91
+     ]
+    }
+   ],
+   "actions": {
+    "bow": [
+     "act_whale_bow_0",
+     "act_whale_bow_1",
+     "act_whale_bow_2",
+     "act_whale_bow_3",
+     "act_whale_bow_4",
+     "act_whale_bow_5",
+     "act_whale_bow_6",
+     "act_whale_bow_7"
+    ],
+    "eat": [
+     "act_whale_eat_0",
+     "act_whale_eat_1",
+     "act_whale_eat_2",
+     "act_whale_eat_3",
+     "act_whale_eat_4",
+     "act_whale_eat_5",
+     "act_whale_eat_6",
+     "act_whale_eat_7"
+    ],
+    "hop": [
+     "act_whale_hop_0",
+     "act_whale_hop_1",
+     "act_whale_hop_2",
+     "act_whale_hop_3",
+     "act_whale_hop_4",
+     "act_whale_hop_5",
+     "act_whale_hop_6",
+     "act_whale_hop_7"
+    ],
+    "idle": [
+     "act_whale_idle_0",
+     "act_whale_idle_1",
+     "act_whale_idle_2",
+     "act_whale_idle_3",
+     "act_whale_idle_4",
+     "act_whale_idle_5",
+     "act_whale_idle_6",
+     "act_whale_idle_7"
+    ],
+    "nod": [
+     "act_whale_nod_0",
+     "act_whale_nod_1",
+     "act_whale_nod_2",
+     "act_whale_nod_3",
+     "act_whale_nod_4",
+     "act_whale_nod_5"
+    ],
+    "point": [
+     "act_whale_point_0",
+     "act_whale_point_1",
+     "act_whale_point_2",
+     "act_whale_point_3",
+     "act_whale_point_4",
+     "act_whale_point_5"
+    ],
+    "sad": [
+     "act_whale_sad_0",
+     "act_whale_sad_1",
+     "act_whale_sad_2",
+     "act_whale_sad_3",
+     "act_whale_sad_4",
+     "act_whale_sad_5"
+    ],
+    "shake": [
+     "act_whale_shake_0",
+     "act_whale_shake_1",
+     "act_whale_shake_2",
+     "act_whale_shake_3",
+     "act_whale_shake_4",
+     "act_whale_shake_5",
+     "act_whale_shake_6",
+     "act_whale_shake_7"
+    ],
+    "shiver": [
+     "act_whale_shiver_0",
+     "act_whale_shiver_1",
+     "act_whale_shiver_2",
+     "act_whale_shiver_3"
+    ],
+    "spin": [
+     "act_whale_spin_0",
+     "act_whale_spin_1",
+     "act_whale_spin_2",
+     "act_whale_spin_3",
+     "act_whale_spin_4",
+     "act_whale_spin_5",
+     "act_whale_spin_6",
+     "act_whale_spin_7"
+    ],
+    "surprise": [
+     "act_whale_surprise_0",
+     "act_whale_surprise_1",
+     "act_whale_surprise_2",
+     "act_whale_surprise_3",
+     "act_whale_surprise_4",
+     "act_whale_surprise_5"
+    ],
+    "sway": [
+     "act_whale_sway_0",
+     "act_whale_sway_1",
+     "act_whale_sway_2",
+     "act_whale_sway_3",
+     "act_whale_sway_4",
+     "act_whale_sway_5",
+     "act_whale_sway_6",
+     "act_whale_sway_7"
+    ],
+    "wave": [
+     "act_whale_wave_0",
+     "act_whale_wave_1",
+     "act_whale_wave_2",
+     "act_whale_wave_3",
+     "act_whale_wave_4",
+     "act_whale_wave_5",
+     "act_whale_wave_6",
+     "act_whale_wave_7"
+    ]
+   }
+  },
+  "q版/大肥鱼.png": {
+   "cell": [
+    418,
+    581
+   ],
+   "cols": 8,
+   "rows": 12,
+   "pad": 12,
+   "margin": 12,
+   "frames": [
+    {
+     "name": "act_bigfish_bow_0",
+     "row": 0,
+     "col": 0,
+     "sheet": [
+      58,
+      102,
+      326,
+      480
+     ],
+     "atlas": [
+      1072,
+      2147,
+      84,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_bow_1",
+     "row": 0,
+     "col": 1,
+     "sheet": [
+      490,
+      116,
+      323,
+      466
+     ],
+     "atlas": [
+      1158,
+      2147,
+      84,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_bow_2",
+     "row": 0,
+     "col": 2,
+     "sheet": [
+      905,
+      179,
+      309,
+      404
+     ],
+     "atlas": [
+      1244,
+      2147,
+      84,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_bow_3",
+     "row": 0,
+     "col": 3,
+     "sheet": [
+      1333,
+      189,
+      313,
+      394
+     ],
+     "atlas": [
+      1330,
+      2147,
+      84,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_bow_4",
+     "row": 0,
+     "col": 4,
+     "sheet": [
+      1762,
+      193,
+      314,
+      390
+     ],
+     "atlas": [
+      532,
+      2148,
+      84,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_bow_5",
+     "row": 0,
+     "col": 5,
+     "sheet": [
+      2193,
+      185,
+      311,
+      398
+     ],
+     "atlas": [
+      618,
+      2148,
+      84,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_bow_6",
+     "row": 0,
+     "col": 6,
+     "sheet": [
+      2637,
+      107,
+      317,
+      476
+     ],
+     "atlas": [
+      704,
+      2148,
+      84,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_bow_7",
+     "row": 0,
+     "col": 7,
+     "sheet": [
+      3076,
+      97,
+      302,
+      486
+     ],
+     "atlas": [
+      790,
+      2148,
+      84,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_eat_0",
+     "row": 1,
+     "col": 0,
+     "sheet": [
+      62,
+      690,
+      329,
+      485
+     ],
+     "atlas": [
+      274,
+      2057,
+      84,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_eat_1",
+     "row": 1,
+     "col": 1,
+     "sheet": [
+      490,
+      669,
+      334,
+      506
+     ],
+     "atlas": [
+      360,
+      2057,
+      84,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_eat_2",
+     "row": 1,
+     "col": 2,
+     "sheet": [
+      915,
+      704,
+      345,
+      475
+     ],
+     "atlas": [
+      446,
+      2057,
+      84,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_eat_3",
+     "row": 1,
+     "col": 3,
+     "sheet": [
+      1353,
+      680,
+      327,
+      493
+     ],
+     "atlas": [
+      178,
+      2085,
+      84,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_eat_4",
+     "row": 1,
+     "col": 4,
+     "sheet": [
+      1782,
+      690,
+      329,
+      485
+     ],
+     "atlas": [
+      2,
+      2087,
+      84,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_eat_5",
+     "row": 1,
+     "col": 5,
+     "sheet": [
+      2210,
+      669,
+      334,
+      506
+     ],
+     "atlas": [
+      88,
+      2087,
+      84,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_eat_6",
+     "row": 1,
+     "col": 6,
+     "sheet": [
+      2635,
+      704,
+      345,
+      475
+     ],
+     "atlas": [
+      1606,
+      2119,
+      84,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_eat_7",
+     "row": 1,
+     "col": 7,
+     "sheet": [
+      3073,
+      680,
+      327,
+      493
+     ],
+     "atlas": [
+      1692,
+      2119,
+      84,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_hop_0",
+     "row": 2,
+     "col": 0,
+     "sheet": [
+      50,
+      1420,
+      355,
+      348
+     ],
+     "atlas": [
+      296,
+      1212,
+      88,
+      104
+     ]
+    },
+    {
+     "name": "act_bigfish_hop_1",
+     "row": 2,
+     "col": 1,
+     "sheet": [
+      453,
+      1253,
+      327,
+      467
+     ],
+     "atlas": [
+      386,
+      1212,
+      88,
+      104
+     ]
+    },
+    {
+     "name": "act_bigfish_hop_2",
+     "row": 2,
+     "col": 2,
+     "sheet": [
+      881,
+      1239,
+      329,
+      448
+     ],
+     "atlas": [
+      1898,
+      1246,
+      88,
+      104
+     ]
+    },
+    {
+     "name": "act_bigfish_hop_3",
+     "row": 2,
+     "col": 3,
+     "sheet": [
+      1312,
+      1243,
+      327,
+      426
+     ],
+     "atlas": [
+      476,
+      1282,
+      88,
+      104
+     ]
+    },
+    {
+     "name": "act_bigfish_hop_4",
+     "row": 2,
+     "col": 4,
+     "sheet": [
+      1740,
+      1247,
+      332,
+      440
+     ],
+     "atlas": [
+      566,
+      1282,
+      88,
+      104
+     ]
+    },
+    {
+     "name": "act_bigfish_hop_5",
+     "row": 2,
+     "col": 5,
+     "sheet": [
+      2171,
+      1256,
+      330,
+      459
+     ],
+     "atlas": [
+      656,
+      1282,
+      88,
+      104
+     ]
+    },
+    {
+     "name": "act_bigfish_hop_6",
+     "row": 2,
+     "col": 6,
+     "sheet": [
+      2628,
+      1427,
+      359,
+      341
+     ],
+     "atlas": [
+      746,
+      1282,
+      88,
+      104
+     ]
+    },
+    {
+     "name": "act_bigfish_hop_7",
+     "row": 2,
+     "col": 7,
+     "sheet": [
+      3072,
+      1290,
+      320,
+      479
+     ],
+     "atlas": [
+      836,
+      1282,
+      88,
+      104
+     ]
+    },
+    {
+     "name": "act_bigfish_idle_0",
+     "row": 3,
+     "col": 0,
+     "sheet": [
+      58,
+      1881,
+      326,
+      480
+     ],
+     "atlas": [
+      1118,
+      2055,
+      84,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_idle_1",
+     "row": 3,
+     "col": 1,
+     "sheet": [
+      487,
+      1875,
+      327,
+      488
+     ],
+     "atlas": [
+      1204,
+      2055,
+      84,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_idle_2",
+     "row": 3,
+     "col": 2,
+     "sheet": [
+      917,
+      1870,
+      328,
+      493
+     ],
+     "atlas": [
+      1290,
+      2055,
+      84,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_idle_3",
+     "row": 3,
+     "col": 3,
+     "sheet": [
+      1347,
+      1875,
+      327,
+      488
+     ],
+     "atlas": [
+      1376,
+      2055,
+      84,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_idle_4",
+     "row": 3,
+     "col": 4,
+     "sheet": [
+      1778,
+      1881,
+      326,
+      480
+     ],
+     "atlas": [
+      556,
+      2056,
+      84,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_idle_5",
+     "row": 3,
+     "col": 5,
+     "sheet": [
+      2211,
+      1885,
+      321,
+      477
+     ],
+     "atlas": [
+      642,
+      2056,
+      84,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_idle_6",
+     "row": 3,
+     "col": 6,
+     "sheet": [
+      2634,
+      1887,
+      333,
+      476
+     ],
+     "atlas": [
+      728,
+      2056,
+      84,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_idle_7",
+     "row": 3,
+     "col": 7,
+     "sheet": [
+      3066,
+      1884,
+      330,
+      478
+     ],
+     "atlas": [
+      814,
+      2056,
+      84,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_nod_0",
+     "row": 4,
+     "col": 0,
+     "sheet": [
+      58,
+      2474,
+      326,
+      480
+     ],
+     "atlas": [
+      1778,
+      2119,
+      84,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_nod_1",
+     "row": 4,
+     "col": 1,
+     "sheet": [
+      481,
+      2500,
+      330,
+      456
+     ],
+     "atlas": [
+      1864,
+      2119,
+      84,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_nod_2",
+     "row": 4,
+     "col": 2,
+     "sheet": [
+      907,
+      2513,
+      337,
+      444
+     ],
+     "atlas": [
+      1950,
+      2119,
+      84,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_nod_3",
+     "row": 4,
+     "col": 3,
+     "sheet": [
+      1343,
+      2494,
+      325,
+      461
+     ],
+     "atlas": [
+      1462,
+      2146,
+      84,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_nod_4",
+     "row": 4,
+     "col": 4,
+     "sheet": [
+      1769,
+      2509,
+      334,
+      448
+     ],
+     "atlas": [
+      900,
+      2147,
+      84,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_nod_5",
+     "row": 4,
+     "col": 5,
+     "sheet": [
+      2216,
+      2469,
+      302,
+      485
+     ],
+     "atlas": [
+      986,
+      2147,
+      84,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_point_0",
+     "row": 4,
+     "col": 6,
+     "sheet": [
+      2638,
+      2498,
+      326,
+      457
+     ],
+     "atlas": [
+      1520,
+      1962,
+      94,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_point_1",
+     "row": 4,
+     "col": 7,
+     "sheet": [
+      3040,
+      2495,
+      388,
+      466
+     ],
+     "atlas": [
+      950,
+      1963,
+      94,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_point_2",
+     "row": 5,
+     "col": 0,
+     "sheet": [
+      55,
+      3031,
+      374,
+      520
+     ],
+     "atlas": [
+      1046,
+      1963,
+      94,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_point_3",
+     "row": 5,
+     "col": 1,
+     "sheet": [
+      481,
+      3071,
+      372,
+      480
+     ],
+     "atlas": [
+      1142,
+      1963,
+      94,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_point_4",
+     "row": 5,
+     "col": 2,
+     "sheet": [
+      911,
+      3065,
+      364,
+      484
+     ],
+     "atlas": [
+      1238,
+      1963,
+      94,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_point_5",
+     "row": 5,
+     "col": 3,
+     "sheet": [
+      1340,
+      3068,
+      366,
+      482
+     ],
+     "atlas": [
+      1334,
+      1963,
+      94,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_sad_0",
+     "row": 5,
+     "col": 4,
+     "sheet": [
+      1776,
+      3077,
+      330,
+      471
+     ],
+     "atlas": [
+      1430,
+      1963,
+      86,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_sad_1",
+     "row": 5,
+     "col": 5,
+     "sheet": [
+      2233,
+      3113,
+      287,
+      434
+     ],
+     "atlas": [
+      2,
+      1995,
+      86,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_sad_2",
+     "row": 5,
+     "col": 6,
+     "sheet": [
+      2647,
+      3125,
+      297,
+      422
+     ],
+     "atlas": [
+      90,
+      1995,
+      86,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_sad_3",
+     "row": 5,
+     "col": 7,
+     "sheet": [
+      3076,
+      3130,
+      303,
+      419
+     ],
+     "atlas": [
+      1616,
+      2027,
+      86,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_sad_4",
+     "row": 6,
+     "col": 0,
+     "sheet": [
+      61,
+      3719,
+      301,
+      423
+     ],
+     "atlas": [
+      1704,
+      2027,
+      86,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_sad_5",
+     "row": 6,
+     "col": 1,
+     "sheet": [
+      495,
+      3727,
+      300,
+      414
+     ],
+     "atlas": [
+      1792,
+      2027,
+      86,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_shake_0",
+     "row": 6,
+     "col": 2,
+     "sheet": [
+      931,
+      3654,
+      338,
+      487
+     ],
+     "atlas": [
+      574,
+      1964,
+      90,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_shake_1",
+     "row": 6,
+     "col": 3,
+     "sheet": [
+      1360,
+      3647,
+      359,
+      501
+     ],
+     "atlas": [
+      666,
+      1964,
+      90,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_shake_2",
+     "row": 6,
+     "col": 4,
+     "sheet": [
+      1771,
+      3647,
+      359,
+      501
+     ],
+     "atlas": [
+      758,
+      1964,
+      90,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_shake_3",
+     "row": 6,
+     "col": 5,
+     "sheet": [
+      2221,
+      3649,
+      355,
+      498
+     ],
+     "atlas": [
+      850,
+      1964,
+      90,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_shake_4",
+     "row": 6,
+     "col": 6,
+     "sheet": [
+      2639,
+      3650,
+      350,
+      495
+     ],
+     "atlas": [
+      280,
+      1965,
+      90,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_shake_5",
+     "row": 6,
+     "col": 7,
+     "sheet": [
+      3082,
+      3652,
+      345,
+      491
+     ],
+     "atlas": [
+      372,
+      1965,
+      90,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_shake_6",
+     "row": 7,
+     "col": 0,
+     "sheet": [
+      68,
+      4246,
+      341,
+      488
+     ],
+     "atlas": [
+      464,
+      1965,
+      90,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_shake_7",
+     "row": 7,
+     "col": 1,
+     "sheet": [
+      500,
+      4254,
+      341,
+      479
+     ],
+     "atlas": [
+      182,
+      1993,
+      90,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_shiver_0",
+     "row": 7,
+     "col": 2,
+     "sheet": [
+      936,
+      4284,
+      288,
+      451
+     ],
+     "atlas": [
+      1880,
+      2027,
+      86,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_shiver_1",
+     "row": 7,
+     "col": 3,
+     "sheet": [
+      1377,
+      4293,
+      291,
+      442
+     ],
+     "atlas": [
+      1518,
+      2054,
+      86,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_shiver_2",
+     "row": 7,
+     "col": 4,
+     "sheet": [
+      1798,
+      4285,
+      286,
+      450
+     ],
+     "atlas": [
+      942,
+      2055,
+      86,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_shiver_3",
+     "row": 7,
+     "col": 5,
+     "sheet": [
+      2237,
+      4294,
+      289,
+      441
+     ],
+     "atlas": [
+      1030,
+      2055,
+      86,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_spin_0",
+     "row": 7,
+     "col": 6,
+     "sheet": [
+      2638,
+      4253,
+      326,
+      480
+     ],
+     "atlas": [
+      264,
+      2149,
+      82,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_spin_1",
+     "row": 7,
+     "col": 7,
+     "sheet": [
+      3127,
+      4241,
+      207,
+      490
+     ],
+     "atlas": [
+      348,
+      2149,
+      82,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_spin_2",
+     "row": 8,
+     "col": 0,
+     "sheet": [
+      37,
+      4828,
+      278,
+      493
+     ],
+     "atlas": [
+      432,
+      2149,
+      82,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_spin_3",
+     "row": 8,
+     "col": 1,
+     "sheet": [
+      549,
+      4838,
+      221,
+      485
+     ],
+     "atlas": [
+      174,
+      2177,
+      82,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_spin_4",
+     "row": 8,
+     "col": 2,
+     "sheet": [
+      926,
+      4846,
+      328,
+      480
+     ],
+     "atlas": [
+      2,
+      2179,
+      82,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_spin_5",
+     "row": 8,
+     "col": 3,
+     "sheet": [
+      1409,
+      4838,
+      221,
+      485
+     ],
+     "atlas": [
+      86,
+      2179,
+      82,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_spin_6",
+     "row": 8,
+     "col": 4,
+     "sheet": [
+      1757,
+      4828,
+      278,
+      493
+     ],
+     "atlas": [
+      1548,
+      2211,
+      82,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_spin_7",
+     "row": 8,
+     "col": 5,
+     "sheet": [
+      2267,
+      4834,
+      207,
+      490
+     ],
+     "atlas": [
+      1632,
+      2211,
+      82,
+      90
+     ]
+    },
+    {
+     "name": "act_bigfish_surprise_0",
+     "row": 8,
+     "col": 6,
+     "sheet": [
+      2631,
+      4974,
+      353,
+      352
+     ],
+     "atlas": [
+      1649,
+      1486,
+      86,
+      98
+     ]
+    },
+    {
+     "name": "act_bigfish_surprise_1",
+     "row": 8,
+     "col": 7,
+     "sheet": [
+      3079,
+      4756,
+      308,
+      523
+     ],
+     "atlas": [
+      1737,
+      1486,
+      86,
+      98
+     ]
+    },
+    {
+     "name": "act_bigfish_surprise_2",
+     "row": 9,
+     "col": 0,
+     "sheet": [
+      64,
+      5404,
+      318,
+      495
+     ],
+     "atlas": [
+      379,
+      1490,
+      86,
+      98
+     ]
+    },
+    {
+     "name": "act_bigfish_surprise_3",
+     "row": 9,
+     "col": 1,
+     "sheet": [
+      487,
+      5467,
+      334,
+      452
+     ],
+     "atlas": [
+      467,
+      1490,
+      86,
+      98
+     ]
+    },
+    {
+     "name": "act_bigfish_surprise_4",
+     "row": 9,
+     "col": 2,
+     "sheet": [
+      915,
+      5432,
+      329,
+      490
+     ],
+     "atlas": [
+      555,
+      1490,
+      86,
+      98
+     ]
+    },
+    {
+     "name": "act_bigfish_surprise_5",
+     "row": 9,
+     "col": 3,
+     "sheet": [
+      1353,
+      5438,
+      328,
+      484
+     ],
+     "atlas": [
+      643,
+      1490,
+      86,
+      98
+     ]
+    },
+    {
+     "name": "act_bigfish_sway_0",
+     "row": 9,
+     "col": 4,
+     "sheet": [
+      1732,
+      5398,
+      361,
+      531
+     ],
+     "atlas": [
+      950,
+      1870,
+      94,
+      91
+     ]
+    },
+    {
+     "name": "act_bigfish_sway_1",
+     "row": 9,
+     "col": 5,
+     "sheet": [
+      2172,
+      5376,
+      342,
+      537
+     ],
+     "atlas": [
+      1046,
+      1870,
+      94,
+      91
+     ]
+    },
+    {
+     "name": "act_bigfish_sway_2",
+     "row": 9,
+     "col": 6,
+     "sheet": [
+      2602,
+      5421,
+      342,
+      501
+     ],
+     "atlas": [
+      1142,
+      1870,
+      94,
+      91
+     ]
+    },
+    {
+     "name": "act_bigfish_sway_3",
+     "row": 9,
+     "col": 7,
+     "sheet": [
+      3066,
+      5472,
+      332,
+      447
+     ],
+     "atlas": [
+      1238,
+      1870,
+      94,
+      91
+     ]
+    },
+    {
+     "name": "act_bigfish_sway_4",
+     "row": 10,
+     "col": 0,
+     "sheet": [
+      12,
+      5991,
+      361,
+      531
+     ],
+     "atlas": [
+      1334,
+      1870,
+      94,
+      91
+     ]
+    },
+    {
+     "name": "act_bigfish_sway_5",
+     "row": 10,
+     "col": 1,
+     "sheet": [
+      452,
+      5969,
+      342,
+      537
+     ],
+     "atlas": [
+      286,
+      1872,
+      94,
+      91
+     ]
+    },
+    {
+     "name": "act_bigfish_sway_6",
+     "row": 10,
+     "col": 2,
+     "sheet": [
+      882,
+      6014,
+      342,
+      501
+     ],
+     "atlas": [
+      382,
+      1872,
+      94,
+      91
+     ]
+    },
+    {
+     "name": "act_bigfish_sway_7",
+     "row": 10,
+     "col": 3,
+     "sheet": [
+      1346,
+      6065,
+      332,
+      447
+     ],
+     "atlas": [
+      478,
+      1872,
+      94,
+      91
+     ]
+    },
+    {
+     "name": "act_bigfish_wave_0",
+     "row": 10,
+     "col": 4,
+     "sheet": [
+      1762,
+      6013,
+      346,
+      501
+     ],
+     "atlas": [
+      1430,
+      1870,
+      88,
+      91
+     ]
+    },
+    {
+     "name": "act_bigfish_wave_1",
+     "row": 10,
+     "col": 5,
+     "sheet": [
+      2196,
+      5999,
+      346,
+      516
+     ],
+     "atlas": [
+      190,
+      1900,
+      88,
+      91
+     ]
+    },
+    {
+     "name": "act_bigfish_wave_2",
+     "row": 10,
+     "col": 6,
+     "sheet": [
+      2628,
+      6010,
+      341,
+      505
+     ],
+     "atlas": [
+      2,
+      1902,
+      88,
+      91
+     ]
+    },
+    {
+     "name": "act_bigfish_wave_3",
+     "row": 10,
+     "col": 7,
+     "sheet": [
+      3067,
+      6017,
+      368,
+      503
+     ],
+     "atlas": [
+      92,
+      1902,
+      88,
+      91
+     ]
+    },
+    {
+     "name": "act_bigfish_wave_4",
+     "row": 11,
+     "col": 0,
+     "sheet": [
+      42,
+      6606,
+      346,
+      501
+     ],
+     "atlas": [
+      1617,
+      1934,
+      88,
+      91
+     ]
+    },
+    {
+     "name": "act_bigfish_wave_5",
+     "row": 11,
+     "col": 1,
+     "sheet": [
+      476,
+      6592,
+      346,
+      516
+     ],
+     "atlas": [
+      1707,
+      1934,
+      88,
+      91
+     ]
+    },
+    {
+     "name": "act_bigfish_wave_6",
+     "row": 11,
+     "col": 2,
+     "sheet": [
+      920,
+      6610,
+      364,
+      499
+     ],
+     "atlas": [
+      1797,
+      1934,
+      88,
+      91
+     ]
+    },
+    {
+     "name": "act_bigfish_wave_7",
      "row": 11,
      "col": 3,
      "sheet": [
@@ -6667,7 +8363,7 @@
    "margin": 12,
    "frames": [
     {
-     "name": "act_bigfish_bow_0",
+     "name": "act_fishcopy_bow_0",
      "row": 0,
      "col": 0,
      "sheet": [
@@ -6684,7 +8380,7 @@
      ]
     },
     {
-     "name": "act_bigfish_bow_1",
+     "name": "act_fishcopy_bow_1",
      "row": 0,
      "col": 1,
      "sheet": [
@@ -6701,7 +8397,7 @@
      ]
     },
     {
-     "name": "act_bigfish_bow_2",
+     "name": "act_fishcopy_bow_2",
      "row": 0,
      "col": 2,
      "sheet": [
@@ -6718,7 +8414,7 @@
      ]
     },
     {
-     "name": "act_bigfish_bow_3",
+     "name": "act_fishcopy_bow_3",
      "row": 0,
      "col": 3,
      "sheet": [
@@ -6735,7 +8431,7 @@
      ]
     },
     {
-     "name": "act_bigfish_bow_4",
+     "name": "act_fishcopy_bow_4",
      "row": 0,
      "col": 4,
      "sheet": [
@@ -6752,7 +8448,7 @@
      ]
     },
     {
-     "name": "act_bigfish_bow_5",
+     "name": "act_fishcopy_bow_5",
      "row": 0,
      "col": 5,
      "sheet": [
@@ -6769,7 +8465,7 @@
      ]
     },
     {
-     "name": "act_bigfish_bow_6",
+     "name": "act_fishcopy_bow_6",
      "row": 0,
      "col": 6,
      "sheet": [
@@ -6786,7 +8482,7 @@
      ]
     },
     {
-     "name": "act_bigfish_bow_7",
+     "name": "act_fishcopy_bow_7",
      "row": 0,
      "col": 7,
      "sheet": [
@@ -6803,7 +8499,7 @@
      ]
     },
     {
-     "name": "act_bigfish_eat_0",
+     "name": "act_fishcopy_eat_0",
      "row": 1,
      "col": 0,
      "sheet": [
@@ -6820,7 +8516,7 @@
      ]
     },
     {
-     "name": "act_bigfish_eat_1",
+     "name": "act_fishcopy_eat_1",
      "row": 1,
      "col": 1,
      "sheet": [
@@ -6837,7 +8533,7 @@
      ]
     },
     {
-     "name": "act_bigfish_eat_2",
+     "name": "act_fishcopy_eat_2",
      "row": 1,
      "col": 2,
      "sheet": [
@@ -6854,7 +8550,7 @@
      ]
     },
     {
-     "name": "act_bigfish_eat_3",
+     "name": "act_fishcopy_eat_3",
      "row": 1,
      "col": 3,
      "sheet": [
@@ -6871,7 +8567,7 @@
      ]
     },
     {
-     "name": "act_bigfish_eat_4",
+     "name": "act_fishcopy_eat_4",
      "row": 1,
      "col": 4,
      "sheet": [
@@ -6888,7 +8584,7 @@
      ]
     },
     {
-     "name": "act_bigfish_eat_5",
+     "name": "act_fishcopy_eat_5",
      "row": 1,
      "col": 5,
      "sheet": [
@@ -6905,7 +8601,7 @@
      ]
     },
     {
-     "name": "act_bigfish_eat_6",
+     "name": "act_fishcopy_eat_6",
      "row": 1,
      "col": 6,
      "sheet": [
@@ -6922,7 +8618,7 @@
      ]
     },
     {
-     "name": "act_bigfish_eat_7",
+     "name": "act_fishcopy_eat_7",
      "row": 1,
      "col": 7,
      "sheet": [
@@ -6939,7 +8635,7 @@
      ]
     },
     {
-     "name": "act_bigfish_hop_0",
+     "name": "act_fishcopy_hop_0",
      "row": 2,
      "col": 0,
      "sheet": [
@@ -6956,7 +8652,7 @@
      ]
     },
     {
-     "name": "act_bigfish_hop_1",
+     "name": "act_fishcopy_hop_1",
      "row": 2,
      "col": 1,
      "sheet": [
@@ -6973,7 +8669,7 @@
      ]
     },
     {
-     "name": "act_bigfish_hop_2",
+     "name": "act_fishcopy_hop_2",
      "row": 2,
      "col": 2,
      "sheet": [
@@ -6990,7 +8686,7 @@
      ]
     },
     {
-     "name": "act_bigfish_hop_3",
+     "name": "act_fishcopy_hop_3",
      "row": 2,
      "col": 3,
      "sheet": [
@@ -7007,7 +8703,7 @@
      ]
     },
     {
-     "name": "act_bigfish_hop_4",
+     "name": "act_fishcopy_hop_4",
      "row": 2,
      "col": 4,
      "sheet": [
@@ -7024,7 +8720,7 @@
      ]
     },
     {
-     "name": "act_bigfish_hop_5",
+     "name": "act_fishcopy_hop_5",
      "row": 2,
      "col": 5,
      "sheet": [
@@ -7041,7 +8737,7 @@
      ]
     },
     {
-     "name": "act_bigfish_hop_6",
+     "name": "act_fishcopy_hop_6",
      "row": 2,
      "col": 6,
      "sheet": [
@@ -7058,7 +8754,7 @@
      ]
     },
     {
-     "name": "act_bigfish_hop_7",
+     "name": "act_fishcopy_hop_7",
      "row": 2,
      "col": 7,
      "sheet": [
@@ -7075,7 +8771,7 @@
      ]
     },
     {
-     "name": "act_bigfish_idle_0",
+     "name": "act_fishcopy_idle_0",
      "row": 3,
      "col": 0,
      "sheet": [
@@ -7092,7 +8788,7 @@
      ]
     },
     {
-     "name": "act_bigfish_idle_1",
+     "name": "act_fishcopy_idle_1",
      "row": 3,
      "col": 1,
      "sheet": [
@@ -7109,7 +8805,7 @@
      ]
     },
     {
-     "name": "act_bigfish_idle_2",
+     "name": "act_fishcopy_idle_2",
      "row": 3,
      "col": 2,
      "sheet": [
@@ -7126,7 +8822,7 @@
      ]
     },
     {
-     "name": "act_bigfish_idle_3",
+     "name": "act_fishcopy_idle_3",
      "row": 3,
      "col": 3,
      "sheet": [
@@ -7143,7 +8839,7 @@
      ]
     },
     {
-     "name": "act_bigfish_idle_4",
+     "name": "act_fishcopy_idle_4",
      "row": 3,
      "col": 4,
      "sheet": [
@@ -7160,7 +8856,7 @@
      ]
     },
     {
-     "name": "act_bigfish_idle_5",
+     "name": "act_fishcopy_idle_5",
      "row": 3,
      "col": 5,
      "sheet": [
@@ -7177,7 +8873,7 @@
      ]
     },
     {
-     "name": "act_bigfish_idle_6",
+     "name": "act_fishcopy_idle_6",
      "row": 3,
      "col": 6,
      "sheet": [
@@ -7194,7 +8890,7 @@
      ]
     },
     {
-     "name": "act_bigfish_idle_7",
+     "name": "act_fishcopy_idle_7",
      "row": 3,
      "col": 7,
      "sheet": [
@@ -7211,7 +8907,7 @@
      ]
     },
     {
-     "name": "act_bigfish_nod_0",
+     "name": "act_fishcopy_nod_0",
      "row": 4,
      "col": 0,
      "sheet": [
@@ -7228,7 +8924,7 @@
      ]
     },
     {
-     "name": "act_bigfish_nod_1",
+     "name": "act_fishcopy_nod_1",
      "row": 4,
      "col": 1,
      "sheet": [
@@ -7245,7 +8941,7 @@
      ]
     },
     {
-     "name": "act_bigfish_nod_2",
+     "name": "act_fishcopy_nod_2",
      "row": 4,
      "col": 2,
      "sheet": [
@@ -7262,7 +8958,7 @@
      ]
     },
     {
-     "name": "act_bigfish_nod_3",
+     "name": "act_fishcopy_nod_3",
      "row": 4,
      "col": 3,
      "sheet": [
@@ -7279,7 +8975,7 @@
      ]
     },
     {
-     "name": "act_bigfish_nod_4",
+     "name": "act_fishcopy_nod_4",
      "row": 4,
      "col": 4,
      "sheet": [
@@ -7296,7 +8992,7 @@
      ]
     },
     {
-     "name": "act_bigfish_nod_5",
+     "name": "act_fishcopy_nod_5",
      "row": 4,
      "col": 5,
      "sheet": [
@@ -7313,7 +9009,7 @@
      ]
     },
     {
-     "name": "act_bigfish_point_0",
+     "name": "act_fishcopy_point_0",
      "row": 4,
      "col": 6,
      "sheet": [
@@ -7330,7 +9026,7 @@
      ]
     },
     {
-     "name": "act_bigfish_point_1",
+     "name": "act_fishcopy_point_1",
      "row": 4,
      "col": 7,
      "sheet": [
@@ -7347,7 +9043,7 @@
      ]
     },
     {
-     "name": "act_bigfish_point_2",
+     "name": "act_fishcopy_point_2",
      "row": 5,
      "col": 0,
      "sheet": [
@@ -7364,7 +9060,7 @@
      ]
     },
     {
-     "name": "act_bigfish_point_3",
+     "name": "act_fishcopy_point_3",
      "row": 5,
      "col": 1,
      "sheet": [
@@ -7381,7 +9077,7 @@
      ]
     },
     {
-     "name": "act_bigfish_point_4",
+     "name": "act_fishcopy_point_4",
      "row": 5,
      "col": 2,
      "sheet": [
@@ -7398,7 +9094,7 @@
      ]
     },
     {
-     "name": "act_bigfish_point_5",
+     "name": "act_fishcopy_point_5",
      "row": 5,
      "col": 3,
      "sheet": [
@@ -7415,7 +9111,7 @@
      ]
     },
     {
-     "name": "act_bigfish_sad_0",
+     "name": "act_fishcopy_sad_0",
      "row": 5,
      "col": 4,
      "sheet": [
@@ -7432,7 +9128,7 @@
      ]
     },
     {
-     "name": "act_bigfish_sad_1",
+     "name": "act_fishcopy_sad_1",
      "row": 5,
      "col": 5,
      "sheet": [
@@ -7449,7 +9145,7 @@
      ]
     },
     {
-     "name": "act_bigfish_sad_2",
+     "name": "act_fishcopy_sad_2",
      "row": 5,
      "col": 6,
      "sheet": [
@@ -7466,7 +9162,7 @@
      ]
     },
     {
-     "name": "act_bigfish_sad_3",
+     "name": "act_fishcopy_sad_3",
      "row": 5,
      "col": 7,
      "sheet": [
@@ -7483,7 +9179,7 @@
      ]
     },
     {
-     "name": "act_bigfish_sad_4",
+     "name": "act_fishcopy_sad_4",
      "row": 6,
      "col": 0,
      "sheet": [
@@ -7500,7 +9196,7 @@
      ]
     },
     {
-     "name": "act_bigfish_sad_5",
+     "name": "act_fishcopy_sad_5",
      "row": 6,
      "col": 1,
      "sheet": [
@@ -7517,7 +9213,7 @@
      ]
     },
     {
-     "name": "act_bigfish_shake_0",
+     "name": "act_fishcopy_shake_0",
      "row": 6,
      "col": 2,
      "sheet": [
@@ -7534,7 +9230,7 @@
      ]
     },
     {
-     "name": "act_bigfish_shake_1",
+     "name": "act_fishcopy_shake_1",
      "row": 6,
      "col": 3,
      "sheet": [
@@ -7551,7 +9247,7 @@
      ]
     },
     {
-     "name": "act_bigfish_shake_2",
+     "name": "act_fishcopy_shake_2",
      "row": 6,
      "col": 4,
      "sheet": [
@@ -7568,7 +9264,7 @@
      ]
     },
     {
-     "name": "act_bigfish_shake_3",
+     "name": "act_fishcopy_shake_3",
      "row": 6,
      "col": 5,
      "sheet": [
@@ -7585,7 +9281,7 @@
      ]
     },
     {
-     "name": "act_bigfish_shake_4",
+     "name": "act_fishcopy_shake_4",
      "row": 6,
      "col": 6,
      "sheet": [
@@ -7602,7 +9298,7 @@
      ]
     },
     {
-     "name": "act_bigfish_shake_5",
+     "name": "act_fishcopy_shake_5",
      "row": 6,
      "col": 7,
      "sheet": [
@@ -7619,7 +9315,7 @@
      ]
     },
     {
-     "name": "act_bigfish_shake_6",
+     "name": "act_fishcopy_shake_6",
      "row": 7,
      "col": 0,
      "sheet": [
@@ -7636,7 +9332,7 @@
      ]
     },
     {
-     "name": "act_bigfish_shake_7",
+     "name": "act_fishcopy_shake_7",
      "row": 7,
      "col": 1,
      "sheet": [
@@ -7653,7 +9349,7 @@
      ]
     },
     {
-     "name": "act_bigfish_shiver_0",
+     "name": "act_fishcopy_shiver_0",
      "row": 7,
      "col": 2,
      "sheet": [
@@ -7670,7 +9366,7 @@
      ]
     },
     {
-     "name": "act_bigfish_shiver_1",
+     "name": "act_fishcopy_shiver_1",
      "row": 7,
      "col": 3,
      "sheet": [
@@ -7687,7 +9383,7 @@
      ]
     },
     {
-     "name": "act_bigfish_shiver_2",
+     "name": "act_fishcopy_shiver_2",
      "row": 7,
      "col": 4,
      "sheet": [
@@ -7704,7 +9400,7 @@
      ]
     },
     {
-     "name": "act_bigfish_shiver_3",
+     "name": "act_fishcopy_shiver_3",
      "row": 7,
      "col": 5,
      "sheet": [
@@ -7721,7 +9417,7 @@
      ]
     },
     {
-     "name": "act_bigfish_spin_0",
+     "name": "act_fishcopy_spin_0",
      "row": 7,
      "col": 6,
      "sheet": [
@@ -7738,7 +9434,7 @@
      ]
     },
     {
-     "name": "act_bigfish_spin_1",
+     "name": "act_fishcopy_spin_1",
      "row": 7,
      "col": 7,
      "sheet": [
@@ -7755,7 +9451,7 @@
      ]
     },
     {
-     "name": "act_bigfish_spin_2",
+     "name": "act_fishcopy_spin_2",
      "row": 8,
      "col": 0,
      "sheet": [
@@ -7772,7 +9468,7 @@
      ]
     },
     {
-     "name": "act_bigfish_spin_3",
+     "name": "act_fishcopy_spin_3",
      "row": 8,
      "col": 1,
      "sheet": [
@@ -7789,7 +9485,7 @@
      ]
     },
     {
-     "name": "act_bigfish_spin_4",
+     "name": "act_fishcopy_spin_4",
      "row": 8,
      "col": 2,
      "sheet": [
@@ -7806,7 +9502,7 @@
      ]
     },
     {
-     "name": "act_bigfish_spin_5",
+     "name": "act_fishcopy_spin_5",
      "row": 8,
      "col": 3,
      "sheet": [
@@ -7823,7 +9519,7 @@
      ]
     },
     {
-     "name": "act_bigfish_spin_6",
+     "name": "act_fishcopy_spin_6",
      "row": 8,
      "col": 4,
      "sheet": [
@@ -7840,7 +9536,7 @@
      ]
     },
     {
-     "name": "act_bigfish_spin_7",
+     "name": "act_fishcopy_spin_7",
      "row": 8,
      "col": 5,
      "sheet": [
@@ -7857,7 +9553,7 @@
      ]
     },
     {
-     "name": "act_bigfish_surprise_0",
+     "name": "act_fishcopy_surprise_0",
      "row": 8,
      "col": 6,
      "sheet": [
@@ -7874,7 +9570,7 @@
      ]
     },
     {
-     "name": "act_bigfish_surprise_1",
+     "name": "act_fishcopy_surprise_1",
      "row": 8,
      "col": 7,
      "sheet": [
@@ -7891,7 +9587,7 @@
      ]
     },
     {
-     "name": "act_bigfish_surprise_2",
+     "name": "act_fishcopy_surprise_2",
      "row": 9,
      "col": 0,
      "sheet": [
@@ -7908,7 +9604,7 @@
      ]
     },
     {
-     "name": "act_bigfish_surprise_3",
+     "name": "act_fishcopy_surprise_3",
      "row": 9,
      "col": 1,
      "sheet": [
@@ -7925,7 +9621,7 @@
      ]
     },
     {
-     "name": "act_bigfish_surprise_4",
+     "name": "act_fishcopy_surprise_4",
      "row": 9,
      "col": 2,
      "sheet": [
@@ -7942,7 +9638,7 @@
      ]
     },
     {
-     "name": "act_bigfish_surprise_5",
+     "name": "act_fishcopy_surprise_5",
      "row": 9,
      "col": 3,
      "sheet": [
@@ -7959,7 +9655,7 @@
      ]
     },
     {
-     "name": "act_bigfish_sway_0",
+     "name": "act_fishcopy_sway_0",
      "row": 9,
      "col": 4,
      "sheet": [
@@ -7976,7 +9672,7 @@
      ]
     },
     {
-     "name": "act_bigfish_sway_1",
+     "name": "act_fishcopy_sway_1",
      "row": 9,
      "col": 5,
      "sheet": [
@@ -7993,7 +9689,7 @@
      ]
     },
     {
-     "name": "act_bigfish_sway_2",
+     "name": "act_fishcopy_sway_2",
      "row": 9,
      "col": 6,
      "sheet": [
@@ -8010,7 +9706,7 @@
      ]
     },
     {
-     "name": "act_bigfish_sway_3",
+     "name": "act_fishcopy_sway_3",
      "row": 9,
      "col": 7,
      "sheet": [
@@ -8027,7 +9723,7 @@
      ]
     },
     {
-     "name": "act_bigfish_sway_4",
+     "name": "act_fishcopy_sway_4",
      "row": 10,
      "col": 0,
      "sheet": [
@@ -8044,7 +9740,7 @@
      ]
     },
     {
-     "name": "act_bigfish_sway_5",
+     "name": "act_fishcopy_sway_5",
      "row": 10,
      "col": 1,
      "sheet": [
@@ -8061,7 +9757,7 @@
      ]
     },
     {
-     "name": "act_bigfish_sway_6",
+     "name": "act_fishcopy_sway_6",
      "row": 10,
      "col": 2,
      "sheet": [
@@ -8078,7 +9774,7 @@
      ]
     },
     {
-     "name": "act_bigfish_sway_7",
+     "name": "act_fishcopy_sway_7",
      "row": 10,
      "col": 3,
      "sheet": [
@@ -8095,7 +9791,7 @@
      ]
     },
     {
-     "name": "act_bigfish_wave_0",
+     "name": "act_fishcopy_wave_0",
      "row": 10,
      "col": 4,
      "sheet": [
@@ -8112,7 +9808,7 @@
      ]
     },
     {
-     "name": "act_bigfish_wave_1",
+     "name": "act_fishcopy_wave_1",
      "row": 10,
      "col": 5,
      "sheet": [
@@ -8129,7 +9825,7 @@
      ]
     },
     {
-     "name": "act_bigfish_wave_2",
+     "name": "act_fishcopy_wave_2",
      "row": 10,
      "col": 6,
      "sheet": [
@@ -8146,7 +9842,7 @@
      ]
     },
     {
-     "name": "act_bigfish_wave_3",
+     "name": "act_fishcopy_wave_3",
      "row": 10,
      "col": 7,
      "sheet": [
@@ -8163,7 +9859,7 @@
      ]
     },
     {
-     "name": "act_bigfish_wave_4",
+     "name": "act_fishcopy_wave_4",
      "row": 11,
      "col": 0,
      "sheet": [
@@ -8180,7 +9876,7 @@
      ]
     },
     {
-     "name": "act_bigfish_wave_5",
+     "name": "act_fishcopy_wave_5",
      "row": 11,
      "col": 1,
      "sheet": [
@@ -8197,7 +9893,7 @@
      ]
     },
     {
-     "name": "act_bigfish_wave_6",
+     "name": "act_fishcopy_wave_6",
      "row": 11,
      "col": 2,
      "sheet": [
@@ -8214,7 +9910,7 @@
      ]
     },
     {
-     "name": "act_bigfish_wave_7",
+     "name": "act_fishcopy_wave_7",
      "row": 11,
      "col": 3,
      "sheet": [
@@ -8773,7 +10469,7 @@
      ]
     },
     {
-     "name": "walk_bigfish_0",
+     "name": "walk_fishcopy_0",
      "row": 3,
      "col": 0,
      "sheet": [
@@ -8790,7 +10486,7 @@
      ]
     },
     {
-     "name": "walk_bigfish_1",
+     "name": "walk_fishcopy_1",
      "row": 3,
      "col": 1,
      "sheet": [
@@ -8807,7 +10503,7 @@
      ]
     },
     {
-     "name": "walk_bigfish_2",
+     "name": "walk_fishcopy_2",
      "row": 3,
      "col": 2,
      "sheet": [
@@ -8824,7 +10520,7 @@
      ]
     },
     {
-     "name": "walk_bigfish_3",
+     "name": "walk_fishcopy_3",
      "row": 3,
      "col": 3,
      "sheet": [
@@ -8841,7 +10537,7 @@
      ]
     },
     {
-     "name": "walk_bigfish_4",
+     "name": "walk_fishcopy_4",
      "row": 3,
      "col": 4,
      "sheet": [
@@ -8858,7 +10554,7 @@
      ]
     },
     {
-     "name": "walk_bigfish_5",
+     "name": "walk_fishcopy_5",
      "row": 3,
      "col": 5,
      "sheet": [
@@ -8875,7 +10571,7 @@
      ]
     },
     {
-     "name": "walk_bigfish_6",
+     "name": "walk_fishcopy_6",
      "row": 3,
      "col": 6,
      "sheet": [
@@ -8892,7 +10588,7 @@
      ]
     },
     {
-     "name": "walk_bigfish_7",
+     "name": "walk_fishcopy_7",
      "row": 3,
      "col": 7,
      "sheet": [
@@ -9057,7 +10753,7 @@
    "margin": 2,
    "frames": [
     {
-     "name": "p_bigfish",
+     "name": "p_fishcopy",
      "row": 0,
      "col": 0,
      "sheet": [
@@ -9290,7 +10986,7 @@
    "margin": 2,
    "frames": [
     {
-     "name": "bigfish_big_blink",
+     "name": "fishcopy_big_blink",
      "row": 0,
      "col": 0,
      "sheet": [
@@ -9307,7 +11003,7 @@
      ]
     },
     {
-     "name": "bigfish_big_idle",
+     "name": "fishcopy_big_idle",
      "row": 0,
      "col": 1,
      "sheet": [
@@ -9324,7 +11020,7 @@
      ]
     },
     {
-     "name": "bigfish_big_point",
+     "name": "fishcopy_big_point",
      "row": 0,
      "col": 2,
      "sheet": [
@@ -9341,7 +11037,7 @@
      ]
     },
     {
-     "name": "bigfish_big_wave",
+     "name": "fishcopy_big_wave",
      "row": 0,
      "col": 3,
      "sheet": [

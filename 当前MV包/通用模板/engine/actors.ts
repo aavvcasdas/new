@@ -18,8 +18,10 @@ import actionsJson from './assets/cast_actions.json';
 import { FPS } from './timeline';
 import { rgb } from './kit';
 import { hdFrameTexture, hdPoseTexture } from './hd'; // 高清图集（补丁 hd-characters）：有帧走 drawFrame 离屏纹理，没有的走旧图集
+import { BOX, WhaleLive, blend as blendPose, fromSpriteKey, loadWhale, poseAt } from './whale/live'; // 本鲸：骨骼实时绘制
+import { CLIPS } from './whale/motion';
 
-export type CharId = 'whale' | 'gpt' | 'claude' | 'doubao' | 'gemini' | 'bigfish'; // 2026-12-24 封存 kimi/qwen/zai；bigfish 是本鲸伪装小克的形态「本鲸扮小克」（归入本鲸名下、仅扮演小克时登场，内部 id 仍为 bigfish，见 cast/source/bake_actions.mjs 名册注释）
+export type CharId = 'whale' | 'gpt' | 'claude' | 'doubao' | 'gemini' | 'bigfish' | 'fishcopy'; // 2026-12-24 封存 kimi/qwen/zai；2026-12-29 拆分：bigfish 是第一版本鲸像素/高清造型的复制「大肥鱼」（独立出演），fishcopy 是本鲸伪装小克的形态「本鲸扮小克」（仅扮演小克时登场，由旧 bigfish 改名，见 cast/source/bake_actions.mjs 名册注释）；whale 本体走骨骼版（engine/whale/）
 export type Wear = 'crown' | 'hood' | 'tophat' | 'bow' | 'tiara' | 'ears' | 'tail';
 type Rect = [number, number, number, number];
 interface Anchor { cx: number; top: number; hw: number }
@@ -113,7 +115,8 @@ export function loadAtlas(): Promise<AtlasData> {
       img.src = atlasUrl;
     });
   }
-  return atlasPromise;
+  const base = atlasPromise;
+  return loadWhale().then(() => base); // 本鲸部件图必须先于第一帧就绪
 }
 
 // 抗锯齿像素采样：任意缩放下像素边缘保持锐利且不闪烁（纹理本身用线性过滤）
@@ -284,6 +287,7 @@ export const CAST_SETS: Record<CharId, { walk: string; front: [string, string] }
   doubao: { walk: 'walk_doubao_big_', front: ['doubao_cage_0', 'doubao_cage_1'] },
   gpt: { walk: 'gpt_fly_', front: ['gpt_boss_idle', 'gpt_boss_blink'] },
   bigfish: { walk: 'walk_bigfish_', front: ['bigfish_idle', 'bigfish_blink'] },
+  fishcopy: { walk: 'walk_fishcopy_', front: ['fishcopy_idle', 'fishcopy_blink'] },
 };
 const SETS = CAST_SETS;
 /** 每个角色的步态格数：模块加载时照着图集数一次 */
@@ -294,15 +298,16 @@ const SETS = CAST_SETS;
  * 豆包无实测值（全 0 且 hairInner 设大）——飘发对它天然无效，正面走路步态会直接报错。
  */
 const RIG: Record<CharId, { seed: number; legTop: number; legSplit: number; headCy: number; headRx: number; headRy: number; hairBot: number; hairTop: number; hairInner: number; tipDrop: number }> = {
-  whale: { seed: 3.7, legTop: 0.21, legSplit: -0.01, headCy: 0.72, headRx: 0.185, headRy: 0.19, hairBot: 0.2, hairTop: 0.59, hairInner: 0.14, tipDrop: 0.45 },
+  whale: { seed: 3.7, legTop: 0.21, legSplit: 0, headCy: 0.69, headRx: 0.235, headRy: 0.235, hairBot: 0.24, hairTop: 0.56, hairInner: 0.2, tipDrop: 0.45 },
   claude: { seed: 1.1, legTop: 0.2, legSplit: 0.005, headCy: 0.79, headRx: 0.185, headRy: 0.19, hairBot: 0.2, hairTop: 0.67, hairInner: 0.145, tipDrop: 0.45 },
   gemini: { seed: 5.2, legTop: 0.22, legSplit: 0.0, headCy: 0.71, headRx: 0.195, headRy: 0.21, hairBot: 0.18, hairTop: 0.6, hairInner: 0.15, tipDrop: 0.4 },
   gpt: { seed: 7.4, legTop: 0.19, legSplit: 0.0, headCy: 0.71, headRx: 0.19, headRy: 0.2, hairBot: 0.18, hairTop: 0.6, hairInner: 0.145, tipDrop: 0.4 },
-  bigfish: { seed: 9.1, legTop: 0.23, legSplit: -0.025, headCy: 0.74, headRx: 0.18, headRy: 0.19, hairBot: 0.22, hairTop: 0.61, hairInner: 0.145, tipDrop: 0.42 },
+  bigfish: { seed: 3.7, legTop: 0.21, legSplit: -0.01, headCy: 0.72, headRx: 0.185, headRy: 0.19, hairBot: 0.2, hairTop: 0.59, hairInner: 0.14, tipDrop: 0.45 }, // 大肥鱼：第一版本鲸像素造型的复制，骨架参数同旧 whale
+  fishcopy: { seed: 9.1, legTop: 0.23, legSplit: -0.025, headCy: 0.74, headRx: 0.18, headRy: 0.19, hairBot: 0.22, hairTop: 0.61, hairInner: 0.145, tipDrop: 0.42 },
   doubao: { seed: 0, legTop: 0, legSplit: 0, headCy: 0, headRx: 1, headRy: 1, hairBot: 0, hairTop: 0, hairInner: 10, tipDrop: 0 },
 };
 /** 刚体歪头支点 yn（原工程 RIG 的 neckY，按各角色实测；豆包无值、歪头不可用） */
-const NECK_Y: Record<CharId, number> = { whale: 0.53, claude: 0.6, gemini: 0.52, gpt: 0.53, bigfish: 0.57, doubao: 0 };
+const NECK_Y: Record<CharId, number> = { whale: 0.53, claude: 0.6, gemini: 0.52, gpt: 0.53, bigfish: 0.53, fishcopy: 0.57, doubao: 0 };
 const WALK_N = Object.fromEntries(Object.entries(SETS).map(([id, s]) => [id, framesIn(s.walk)])) as Record<CharId, number>;
 
 /** 角色表与坐标表对不对得上（只看坐标表，不用解码图片）：编号序列必须从 0 连着编；每个角色的步态与正面两格都得在 */
@@ -451,9 +456,11 @@ export class Actor {
   private _head = 0; private _lean = 0; private _breathAmp = 0; private rigSeed = 0; // 歪头/前倾/呼吸（head/lean/breath 写，begin() 复位；rigSeed 为构造时角色种子）
   private _emote = ''; private emoteCard: THREE.Mesh | null = null; private emoteMat: THREE.ShaderMaterial | null = null;
   height = 1.6;
+  private live: WhaleLive | null = null;
+  private liveClip: { name: string; t: number; flip?: boolean } | null = null; // 本次造型的连续时间；set() 用完即清
 
   constructor(private atlas: AtlasData, public id: CharId, private baseSize = 1) {
-    this.mat = pixelMat(atlas.tex, atlas.w, atlas.h, id === 'whale' ? WHALE_PIXEL_SMOOTHING : 0);
+    this.mat = pixelMat(atlas.tex, atlas.w, atlas.h, id === 'whale' || id === 'bigfish' ? WHALE_PIXEL_SMOOTHING : 0); // bigfish 与 whale 同源像素，一并平滑
     { // 本角色的归一化骨架参数（走路/飘发顶点变形用，常量只在构造时写一次）
       const rig = RIG[id], mu = this.mat.uniforms;
       (mu.uRigA.value as THREE.Vector4).set(rig.legTop, rig.legSplit, rig.hairInner, rig.tipDrop);
@@ -475,7 +482,7 @@ export class Actor {
     this._hdLock = true; // 服饰叠层按旧图集 rect 坐标绘制，基底强制走旧路径对齐
     this.layoutCard(this.key, this.atlas.rects[this.key]);
     const tex = overlayTex(this.atlas, w, this.key);
-    const mat = pixelMat(tex, tex.image.width, tex.image.height, this.id === 'whale' ? WHALE_PIXEL_SMOOTHING : 0);
+    const mat = pixelMat(tex, tex.image.width, tex.image.height, this.id === 'whale' || this.id === 'bigfish' ? WHALE_PIXEL_SMOOTHING : 0);
     const mesh = new THREE.Mesh(cardGeo, mat);
     mesh.position.z = WEAR[w].back ? -0.012 : 0.012;
     this.inner.add(mesh);
@@ -486,8 +493,11 @@ export class Actor {
 
   /** 按当前 key 布置卡片：高清图集有这帧就整幅显示 drawFrame 离屏画布（rect=整画布，高度与旧格一致）；没有（如豆包）或被锁定时走旧图集 rect。 */
   private layoutCard(key: string, r: Rect): void {
-    const hdTex = this._hdLock ? null : hdFrameTexture(key, this.k);
     const u = this.mat.uniforms;
+    this.card.position.y = 0;
+    const lc = this.id === 'whale' && !this._hdLock && typeof document !== 'undefined' ? this.liveClip ?? fromSpriteKey(key, this._time) : null;
+    if (lc) { this.layoutLive(lc, key.startsWith('whale_big') ? 148 : 90); return; }
+    const hdTex = this._hdLock ? null : hdFrameTexture(key, this.k);
     this._hdOn = !!hdTex;
     if (hdTex) {
       u.map.value = hdTex.tex;
@@ -505,6 +515,23 @@ export class Actor {
     }
     this.height = r[3] * PX * this.k * this.baseSize;
   }
+  /** 本鲸骨骼卡：按动作名 + 连续秒数取姿势，画布在 commit() 时才真正绘制。只由时间决定，跳帧渲染结果一致。 */
+  private layoutLive(c: { name: string; t: number; flip?: boolean }, oldH: number): void {
+    const L = (this.live ??= new WhaleLive()), u = this.mat.uniforms, p = poseAt(c.name, c.t);
+    L.pose(c.flip ? { ...p, flip: 1 } : p);
+    this._hdOn = true; u.map.value = L.tex;
+    (u.texSize.value as THREE.Vector2).set(L.w, L.h); (u.rect.value as THREE.Vector4).set(0, 0, L.w, L.h);
+    const wpp = (oldH * PX * this.k) / BOX.stand;
+    this.card.scale.set(BOX.w * wpp, BOX.h * wpp, 1); this.card.position.y = -BOX.foot * wpp;
+    (u.uNorm.value as THREE.Vector4).set(0.5, BOX.foot / BOX.h, BOX.w / BOX.stand, BOX.h / BOX.stand);
+    this.height = oldH * PX * this.k * this.baseSize;
+  }
+  /** 直接播本鲸骨骼动作（含模板旧表里没有的 walk_side / run_side / look / think / laugh / dance），t 为动作内秒数 */
+  play(name: string, t: number): this {
+    if (this.id !== 'whale' || !CLIPS[name]) throw new Error(`[cast] ${this.id} 没有骨骼动作「${name}」（本鲸可用：${Object.keys(CLIPS).join('、')}）`);
+    this._time = t; return this.setLive({ name, t, flip: name.endsWith('_side') }, SETS.whale.front[0]);
+  }
+  private setLive(c: { name: string; t: number; flip?: boolean }, key: string): this { this.liveClip = c; this.set(key); this.liveClip = null; return this; }
   /** 背姿势卡：高清图集 back 姿势整幅纹理，高度按正面首帧旧格钉住（与背姿势站高一致）；key 仍停在正面帧，begin() 每帧先复位回正面卡。 */
   private layoutPose(pose: string): void {
     if (this.layers.length) throw new Error(`[cast] ${this.id} 的背走/背姿势不能与 wear 叠层混用（叠层按正面旧图坐标绘制）`);
@@ -512,8 +539,9 @@ export class Actor {
     const r = this.atlas.rects[refKey];
     const k = scaleFor(refKey);
     const poseTex = hdPoseTexture(this.id, pose, k);
-    if (!poseTex) throw new Error(`[cast] 角色 ${this.id} 在高清图集里没有「${pose}」姿势——背走只支持有 back 姿势的角色（本鲸/本鲸扮小克，哈吉米也有）`);
+    if (!poseTex) throw new Error(`[cast] 角色 ${this.id} 在高清图集里没有「${pose}」姿势——背走只支持有 back 姿势的角色（本鲸/大肥鱼/本鲸扮小克，哈吉米也有）`);
     const u = this.mat.uniforms;
+    this.card.position.y = 0;
     this._hdOn = true;
     u.map.value = poseTex.tex;
     (u.texSize.value as THREE.Vector2).set(poseTex.w, poseTex.h);
@@ -539,6 +567,13 @@ export class Actor {
   transition(from: string, to: string, progress: number): this {
     if (!Number.isFinite(progress)) throw new Error('[cast] invalid transition progress');
     if (this.layers.length) throw new Error('[cast] wear layers require authored transitions');
+    if (this.id === 'whale') { // 骨骼之间过渡：没有重影，也不回旧像素图
+      const a = fromSpriteKey(from, this._time), b = fromSpriteKey(to, this._time), p = Math.max(0, Math.min(1, progress));
+      if (a && b && typeof document !== 'undefined') {
+        this.setLive(b, to); const pa = poseAt(a.name, a.t), pb = poseAt(b.name, b.t);
+        this.live!.pose(blendPose(a.flip ? { ...pa, flip: 1 } : pa, b.flip ? { ...pb, flip: 1 } : pb, p)); this.transitionState = `${from},${to},${p}`; return this;
+      }
+    }
     const wasLock = this._hdLock; this._hdLock = true; // transition 双格混合只认旧图集坐标
     const a = this.atlas.rects[from], b = this.atlas.rects[to];
     if (!a || !b) throw new Error('[cast] missing transition sprite');
@@ -573,6 +608,7 @@ export class Actor {
     const s = SETS[this.id], n = WALK_N[this.id];
     const step = n === 2 ? 6 : 3;
     const f = cycleIndex((Math.round(T * FPS) * rate) / step, n, `${this.id}.walk(${T}, ${rate})`);
+    if (this.id === 'whale') return this.setLive({ name: 'walk_side', t: T * rate, flip: true }, `${s.walk}${f}`);
     return this.set(`${s.walk}${f}`);
   }
   /**
@@ -589,6 +625,7 @@ export class Actor {
     const L = cycle * sz;
     const ph = (((dist % L) + L) % L) / L;
     const f = cycleIndex(ph * n, n, `${this.id}.walkBy(${dist}, ${cycle})`);
+    if (this.id === 'whale') return this.setLive({ name: 'walk_side', t: ph * CLIPS.walk_side.dur, flip: true }, `${s.walk}${f}`); // 起伏已在骨骼里
     this._lift += Math.abs(Math.sin(ph * Math.PI * 2)) * 0.035 * sz;
     return this.set(`${s.walk}${f}`);
   }
@@ -606,6 +643,7 @@ export class Actor {
    * ph 与该工程的 walkPh 同约定（sin(ph*π)）；amp 为步幅 0.35–1.15（步行 0.65、奔跑 1）。背走期间不要 flip。
    */
   backWalk(ph: number, amp = 0.65): this {
+    if (this.id === 'whale' && !this.layers.length) return this.setLive({ name: 'walk_back', t: (ph / 2) * CLIPS.walk_back.dur }, SETS.whale.front[0]);
     this.layoutPose('back');
     const sz = this.baseSize * this._size;
     const a = Math.min(1.15, Math.max(0.35, amp));
@@ -634,6 +672,7 @@ export class Actor {
   /** 背向站立（无步态）：back 姿势 + 缓慢呼吸浮动/摇摆 */
   back(T: number): this {
     this._time = T;
+    if (this.id === 'whale' && !this.layers.length) return this.setLive({ name: 'idle_back', t: T }, SETS.whale.front[0]);
     this.layoutPose('back');
     const sz = this.baseSize * this._size;
     this._lift += Math.sin(T * 2.4) * 0.01 * sz;
@@ -658,7 +697,8 @@ export class Actor {
    * 再链式 `.wind(…)` 可覆盖。只支持有实测骨架的角色（豆包无骨架参数，直接报错）。与 wear 混用时只有底卡变形。
    */
   frontWalk(phase: number, dir = 0, brisk = false): this {
-    if (RIG[this.id].legTop <= 0) throw new Error(`[cast] 角色 ${this.id} 没有实测走路骨架参数，正面小步走只支持本鲸/本鲸扮小克/龙娘/小克/哈吉米`);
+    if (RIG[this.id].legTop <= 0) throw new Error(`[cast] 角色 ${this.id} 没有实测走路骨架参数，正面小步走只支持本鲸/大肥鱼/本鲸扮小克/龙娘/小克/哈吉米`);
+    if (this.id === 'whale' && !this.layers.length) { this._lean += dir * 0.02; return this.setLive({ name: 'walk', t: phase * CLIPS.walk.dur }, SETS.whale.front[0]); }
     this.set(SETS[this.id].front[0]);
     const sz = this.baseSize * this._size;
     const stride = phase * Math.PI * 2;
@@ -680,7 +720,7 @@ export class Actor {
   }
   /** 刚体颈部歪头（弧度，支点在颈部；原工程 §4）：头部像玩偶一样圆润转动、身体不动。豆包无支点参数，直接报错。 */
   head(rad: number): this {
-    if (NECK_Y[this.id] <= 0) throw new Error(`[cast] 角色 ${this.id} 没有颈部支点参数，歪头只支持本鲸/本鲸扮小克/龙娘/小克/哈吉米`);
+    if (NECK_Y[this.id] <= 0) throw new Error(`[cast] 角色 ${this.id} 没有颈部支点参数，歪头只支持本鲸/大肥鱼/本鲸扮小克/龙娘/小克/哈吉米`);
     this._head = rad;
     return this;
   }
@@ -706,7 +746,9 @@ export class Actor {
     this._time = T;
     const m = ACTIONS[this.id]?.[name];
     if (!m) throw new Error(`[cast] 角色 ${this.id} 没有派生动作「${name}」（可用：${Object.keys(ACTIONS[this.id] ?? {}).join('、')}）`);
-    return this.set(m.frames[actionFrame(m, T - t0, `${this.id}.act('${name}')`)]);
+    const key = m.frames[actionFrame(m, T - t0, `${this.id}.act('${name}')`)];
+    if (this.id === 'whale' && CLIPS[name]) return this.setLive({ name, t: Math.max(0, T - t0) }, key);
+    return this.set(key);
   }
   /** 呼吸待机：front() 的替代品（会呼吸、会眨眼）；龙娘是悬浮待机 */
   idle(T: number): this {
@@ -802,6 +844,7 @@ export class Actor {
     const vis = this._alpha > 0.02;
     this.holder.visible = vis;
     if (!vis) return;
+    if (this.live && this._hdOn && this.mat.uniforms.map.value === this.live.tex) this.live.flush();
     this.bill.quaternion.copy(cam.quaternion);
     this.bill.position.set(this._shiftX, this._lift, 0);
     this.commitEmote();

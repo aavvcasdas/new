@@ -1,356 +1,509 @@
 {
  "measured": false,
- "method": "全人物动作样片规划轴：每个动作一段（循环动作两轮、非循环一轮+停留，走路横穿），无配音，只出无声样片。",
+ "method": "规划轴：按 3.36 字/秒估算（每个分句不少于 0.8 秒，每个标点 0.15 秒，句间 0.18 秒）。没有对齐任何音频，只能出无声样片",
+ "source": {
+  "script": "台词.txt",
+  "script_sha256": "8b66975ae371be3800b06e63d9a444e414c68cad67f125e300ea38796ad8f148"
+ },
  "beat": null,
  "lines": [
   {
    "text": "本鲸 · idle 呼吸待机",
-   "start": 0.0,
-   "end": 2.0
+   "start": 0.25,
+   "end": 2.929,
+   "who": "whale"
   },
   {
    "text": "本鲸 · wave 挥手打招呼",
-   "start": 2.0,
-   "end": 4.0
+   "start": 3.109,
+   "end": 6.085,
+   "who": "whale"
   },
   {
    "text": "本鲸 · point 递出去（让位）",
-   "start": 4.0,
-   "end": 5.25
+   "start": 6.265,
+   "end": 9.985,
+   "who": "whale"
   },
   {
    "text": "本鲸 · eat 干饭",
-   "start": 5.25,
-   "end": 6.583
+   "start": 10.165,
+   "end": 12.1,
+   "who": "whale"
   },
   {
    "text": "本鲸 · hop 开心跳",
-   "start": 6.583,
-   "end": 7.916
+   "start": 12.28,
+   "end": 14.512,
+   "who": "whale"
   },
   {
    "text": "本鲸 · nod 点头",
-   "start": 7.916,
-   "end": 9.116
+   "start": 14.692,
+   "end": 16.627,
+   "who": "whale"
   },
   {
    "text": "本鲸 · shake 摇头",
-   "start": 9.116,
-   "end": 10.316
+   "start": 16.807,
+   "end": 19.039,
+   "who": "whale"
   },
   {
    "text": "本鲸 · bow 鞠躬",
-   "start": 10.316,
-   "end": 11.616
+   "start": 19.219,
+   "end": 21.154,
+   "who": "whale"
   },
   {
    "text": "本鲸 · sway 摇摆舞",
-   "start": 11.616,
-   "end": 13.616
+   "start": 21.334,
+   "end": 23.715,
+   "who": "whale"
   },
   {
    "text": "本鲸 · surprise 吃惊",
-   "start": 13.616,
-   "end": 14.816
+   "start": 23.895,
+   "end": 26.574,
+   "who": "whale"
   },
   {
    "text": "本鲸 · sad 低落",
-   "start": 14.816,
-   "end": 16.316
+   "start": 26.754,
+   "end": 28.689,
+   "who": "whale"
   },
   {
    "text": "本鲸 · spin 转圈",
-   "start": 16.316,
-   "end": 17.649
+   "start": 28.869,
+   "end": 30.952,
+   "who": "whale"
   },
   {
    "text": "本鲸 · shiver 发抖",
-   "start": 17.649,
-   "end": 18.849
+   "start": 31.132,
+   "end": 33.513,
+   "who": "whale"
   },
   {
    "text": "本鲸 · walk 行走",
-   "start": 18.849,
-   "end": 21.249
+   "start": 33.693,
+   "end": 35.776,
+   "who": "whale"
+  },
+  {
+   "text": "大肥鱼 · idle 呼吸待机",
+   "start": 35.956,
+   "end": 38.932,
+   "who": "whale"
+  },
+  {
+   "text": "大肥鱼 · wave 挥手打招呼",
+   "start": 39.112,
+   "end": 42.386,
+   "who": "whale"
+  },
+  {
+   "text": "大肥鱼 · point 递出去（让位）",
+   "start": 42.566,
+   "end": 46.584,
+   "who": "whale"
+  },
+  {
+   "text": "大肥鱼 · eat 干饭",
+   "start": 46.764,
+   "end": 48.996,
+   "who": "whale"
+  },
+  {
+   "text": "大肥鱼 · hop 开心跳",
+   "start": 49.176,
+   "end": 51.706,
+   "who": "whale"
+  },
+  {
+   "text": "大肥鱼 · nod 点头",
+   "start": 51.886,
+   "end": 54.118,
+   "who": "whale"
+  },
+  {
+   "text": "大肥鱼 · shake 摇头",
+   "start": 54.298,
+   "end": 56.828,
+   "who": "whale"
+  },
+  {
+   "text": "大肥鱼 · bow 鞠躬",
+   "start": 57.008,
+   "end": 59.24,
+   "who": "whale"
+  },
+  {
+   "text": "大肥鱼 · sway 摇摆舞",
+   "start": 59.42,
+   "end": 62.099,
+   "who": "whale"
+  },
+  {
+   "text": "大肥鱼 · surprise 吃惊",
+   "start": 62.279,
+   "end": 65.255,
+   "who": "whale"
+  },
+  {
+   "text": "大肥鱼 · sad 低落",
+   "start": 65.435,
+   "end": 67.667,
+   "who": "whale"
+  },
+  {
+   "text": "大肥鱼 · spin 转圈",
+   "start": 67.847,
+   "end": 70.228,
+   "who": "whale"
+  },
+  {
+   "text": "大肥鱼 · shiver 发抖",
+   "start": 70.408,
+   "end": 73.087,
+   "who": "whale"
+  },
+  {
+   "text": "大肥鱼 · walk 行走",
+   "start": 73.267,
+   "end": 75.648,
+   "who": "whale"
   },
   {
    "text": "本鲸扮小克 · idle 呼吸待机",
-   "start": 21.249,
-   "end": 23.249
+   "start": 75.828,
+   "end": 79.399,
+   "who": "whale"
   },
   {
    "text": "本鲸扮小克 · wave 挥手打招呼",
-   "start": 23.249,
-   "end": 25.249
+   "start": 79.579,
+   "end": 83.448,
+   "who": "whale"
   },
   {
    "text": "本鲸扮小克 · point 递出去（让位）",
-   "start": 25.249,
-   "end": 26.499
+   "start": 83.628,
+   "end": 88.241,
+   "who": "whale"
   },
   {
    "text": "本鲸扮小克 · eat 干饭",
-   "start": 26.499,
-   "end": 27.832
+   "start": 88.421,
+   "end": 91.248,
+   "who": "whale"
   },
   {
    "text": "本鲸扮小克 · hop 开心跳",
-   "start": 27.832,
-   "end": 29.165
+   "start": 91.428,
+   "end": 94.553,
+   "who": "whale"
   },
   {
    "text": "本鲸扮小克 · nod 点头",
-   "start": 29.165,
-   "end": 30.365
+   "start": 94.733,
+   "end": 97.56,
+   "who": "whale"
   },
   {
    "text": "本鲸扮小克 · shake 摇头",
-   "start": 30.365,
-   "end": 31.565
+   "start": 97.74,
+   "end": 100.865,
+   "who": "whale"
   },
   {
    "text": "本鲸扮小克 · bow 鞠躬",
-   "start": 31.565,
-   "end": 32.865
+   "start": 101.045,
+   "end": 103.872,
+   "who": "whale"
   },
   {
    "text": "本鲸扮小克 · sway 摇摆舞",
-   "start": 32.865,
-   "end": 34.865
+   "start": 104.052,
+   "end": 107.326,
+   "who": "whale"
   },
   {
    "text": "本鲸扮小克 · surprise 吃惊",
-   "start": 34.865,
-   "end": 36.065
+   "start": 107.506,
+   "end": 111.077,
+   "who": "whale"
   },
   {
    "text": "本鲸扮小克 · sad 低落",
-   "start": 36.065,
-   "end": 37.565
+   "start": 111.257,
+   "end": 114.084,
+   "who": "whale"
   },
   {
    "text": "本鲸扮小克 · spin 转圈",
-   "start": 37.565,
-   "end": 38.898
+   "start": 114.264,
+   "end": 117.24,
+   "who": "whale"
   },
   {
    "text": "本鲸扮小克 · shiver 发抖",
-   "start": 38.898,
-   "end": 40.098
+   "start": 117.42,
+   "end": 120.694,
+   "who": "whale"
   },
   {
    "text": "本鲸扮小克 · walk 行走",
-   "start": 40.098,
-   "end": 42.498
+   "start": 120.874,
+   "end": 123.85,
+   "who": "whale"
   },
   {
    "text": "龙娘 · float 悬浮待机",
-   "start": 42.498,
-   "end": 44.498
+   "start": 124.03,
+   "end": 126.857,
+   "who": "whale"
   },
   {
    "text": "龙娘 · hover 振翅飞行",
-   "start": 44.498,
-   "end": 46.498
+   "start": 127.037,
+   "end": 129.864,
+   "who": "whale"
   },
   {
    "text": "龙娘 · cast 施法",
-   "start": 46.498,
-   "end": 48.098
+   "start": 130.044,
+   "end": 132.127,
+   "who": "whale"
   },
   {
    "text": "龙娘 · rage 生气",
-   "start": 48.098,
-   "end": 49.298
+   "start": 132.307,
+   "end": 134.39,
+   "who": "whale"
   },
   {
    "text": "龙娘 · nod 点头",
-   "start": 49.298,
-   "end": 50.498
+   "start": 134.57,
+   "end": 136.505,
+   "who": "whale"
   },
   {
    "text": "龙娘 · tilt 歪头（疑问）",
-   "start": 50.498,
-   "end": 51.748
+   "start": 136.685,
+   "end": 139.959,
+   "who": "whale"
   },
   {
    "text": "龙娘 · bow 鞠躬",
-   "start": 51.748,
-   "end": 53.048
+   "start": 140.139,
+   "end": 142.074,
+   "who": "whale"
   },
   {
    "text": "龙娘 · surprise 吃惊",
-   "start": 53.048,
-   "end": 54.248
+   "start": 142.254,
+   "end": 144.933,
+   "who": "whale"
   },
   {
    "text": "龙娘 · shake 摇头",
-   "start": 54.248,
-   "end": 55.448
+   "start": 145.113,
+   "end": 147.345,
+   "who": "whale"
   },
   {
    "text": "龙娘 · walk 行走",
-   "start": 55.448,
-   "end": 57.848
+   "start": 147.525,
+   "end": 149.608,
+   "who": "whale"
   },
   {
    "text": "小克 · idle 呼吸待机",
-   "start": 57.848,
-   "end": 59.848
+   "start": 149.788,
+   "end": 152.467,
+   "who": "whale"
   },
   {
    "text": "小克 · curtsy 提裙行礼",
-   "start": 59.848,
-   "end": 61.148
+   "start": 152.647,
+   "end": 155.623,
+   "who": "whale"
   },
   {
    "text": "小克 · read 低头看书",
-   "start": 61.148,
-   "end": 63.548
+   "start": 155.803,
+   "end": 158.482,
+   "who": "whale"
   },
   {
    "text": "小克 · tilt 歪头（疑问）",
-   "start": 63.548,
-   "end": 64.798
+   "start": 158.662,
+   "end": 161.936,
+   "who": "whale"
   },
   {
    "text": "小克 · nod 点头",
-   "start": 64.798,
-   "end": 65.998
+   "start": 162.116,
+   "end": 164.051,
+   "who": "whale"
   },
   {
    "text": "小克 · shake 摇头",
-   "start": 65.998,
-   "end": 67.198
+   "start": 164.231,
+   "end": 166.463,
+   "who": "whale"
   },
   {
    "text": "小克 · petri 石化",
-   "start": 67.198,
-   "end": 68.448
+   "start": 166.643,
+   "end": 168.875,
+   "who": "whale"
   },
   {
    "text": "小克 · lookaround 左右张望",
-   "start": 68.448,
-   "end": 71.115
+   "start": 169.055,
+   "end": 172.626,
+   "who": "whale"
   },
   {
    "text": "小克 · sad 低落",
-   "start": 71.115,
-   "end": 72.615
+   "start": 172.806,
+   "end": 174.741,
+   "who": "whale"
   },
   {
    "text": "小克 · hop 开心跳",
-   "start": 72.615,
-   "end": 73.948
+   "start": 174.921,
+   "end": 177.153,
+   "who": "whale"
   },
   {
    "text": "小克 · walk 行走",
-   "start": 73.948,
-   "end": 76.348
+   "start": 177.333,
+   "end": 179.416,
+   "who": "whale"
   },
   {
    "text": "哈吉米 · idle 呼吸待机",
-   "start": 76.348,
-   "end": 78.348
+   "start": 179.596,
+   "end": 182.572,
+   "who": "whale"
   },
   {
    "text": "哈吉米 · lookaround 左右张望",
-   "start": 78.348,
-   "end": 81.015
+   "start": 182.752,
+   "end": 186.621,
+   "who": "whale"
   },
   {
    "text": "哈吉米 · choose 两边想想再选",
-   "start": 81.015,
-   "end": 82.944
+   "start": 186.801,
+   "end": 190.67,
+   "who": "whale"
   },
   {
    "text": "哈吉米 · hop 开心跳",
-   "start": 82.944,
-   "end": 84.277
+   "start": 190.85,
+   "end": 193.38,
+   "who": "whale"
   },
   {
    "text": "哈吉米 · sway 摇摆舞",
-   "start": 84.277,
-   "end": 86.277
+   "start": 193.56,
+   "end": 196.239,
+   "who": "whale"
   },
   {
    "text": "哈吉米 · spin 转圈",
-   "start": 86.277,
-   "end": 87.61
+   "start": 196.419,
+   "end": 198.8,
+   "who": "whale"
   },
   {
    "text": "哈吉米 · nod 点头",
-   "start": 87.61,
-   "end": 88.81
+   "start": 198.98,
+   "end": 201.212,
+   "who": "whale"
   },
   {
    "text": "哈吉米 · surprise 吃惊",
-   "start": 88.81,
-   "end": 90.01
+   "start": 201.392,
+   "end": 204.368,
+   "who": "whale"
   },
   {
    "text": "哈吉米 · tilt 歪头（疑问）",
-   "start": 90.01,
-   "end": 91.26
+   "start": 204.548,
+   "end": 208.119,
+   "who": "whale"
   },
   {
    "text": "哈吉米 · walk 行走",
-   "start": 91.26,
-   "end": 93.66
+   "start": 208.299,
+   "end": 210.68,
+   "who": "whale"
   },
   {
    "text": "豆包 · idle 呼吸待机",
-   "start": 93.66,
-   "end": 95.66
+   "start": 210.86,
+   "end": 213.539,
+   "who": "whale"
   },
   {
    "text": "豆包 · step 踩拍",
-   "start": 95.66,
-   "end": 97.66
+   "start": 213.719,
+   "end": 215.802,
+   "who": "whale"
   },
   {
    "text": "豆包 · sway 摇摆舞",
-   "start": 97.66,
-   "end": 99.66
+   "start": 215.982,
+   "end": 218.363,
+   "who": "whale"
   },
   {
    "text": "豆包 · hop 开心跳",
-   "start": 99.66,
-   "end": 100.993
+   "start": 218.543,
+   "end": 220.775,
+   "who": "whale"
   },
   {
    "text": "豆包 · nod 点头",
-   "start": 100.993,
-   "end": 102.193
+   "start": 220.955,
+   "end": 222.89,
+   "who": "whale"
   },
   {
    "text": "豆包 · bow 鞠躬",
-   "start": 102.193,
-   "end": 103.493
+   "start": 223.07,
+   "end": 225.005,
+   "who": "whale"
   },
   {
    "text": "豆包 · tilt 歪头（疑问）",
-   "start": 103.493,
-   "end": 104.743
+   "start": 225.185,
+   "end": 228.459,
+   "who": "whale"
   },
   {
    "text": "豆包 · surprise 吃惊",
-   "start": 104.743,
-   "end": 105.943
+   "start": 228.639,
+   "end": 231.318,
+   "who": "whale"
   },
   {
    "text": "豆包 · spin 转圈",
-   "start": 105.943,
-   "end": 107.276
+   "start": 231.498,
+   "end": 233.581,
+   "who": "whale"
   },
   {
    "text": "豆包 · walk 行走",
-   "start": 107.276,
-   "end": 109.676
+   "start": 233.761,
+   "end": 235.844,
+   "who": "whale"
   }
- ],
- "source": {
-  "script": "台词.txt",
-  "script_sha256": "c4965c1b9b491f159767bed37da894d303d6747ed9d8e8a586f6b165c5445dfb"
- }
+ ]
 }

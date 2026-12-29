@@ -15,7 +15,7 @@
 | `通用模板/cast/` | 图集与动作烘焙管线（`bake_atlas.mjs`、`source/bake_actions.mjs`、`source/*.js` 像素与动作数据） |
 | `通用模板/样板/` | 动作能力目录与口播骨架：`all_actions`（全部人物全部动作）、`backwalk`、`windwalk`、`day`（只剩工程契约，无示例场景）。**MV 工程不在仓库存样板**——`npm run template:new -- mv` 由 `cli/scaffold.mjs` 现场生成空白骨架（无示例场景、剧情或运镜，镜头全部自己写；历史示例已删除，原项目保留） |
 | `通用模板/tests/`、`actions_preview/`、`preview/`、`来源/` | 测试、动作预览台、预览台、引擎来源补丁 |
-| `人物/q版/` | Q版全量图集：whale、gpt、claude、gemini、doubao、`本鲸扮小克`、grok、笨鱼（含 `_px` 与来源说明） |
+| `人物/q版/` | Q版全量图集：whale、大肥鱼、gpt、claude、gemini、doubao、`本鲸扮小克`、grok、笨鱼（含 `_px` 与来源说明） |
 | `人物/index.json`、`atlas.png`、`角色索引.json`、`README.md`、`高清素材包说明.md` | Q版帧索引（sheet/atlas 矩形与 actions）、像素母图、角色名册 |
 | `设定/`（含 `动作库.md`、`立绘.md`、`人物/*.md` 全部人物设定） | 人设与动作设计文档 |
 | `docs/` | 制作入口等文档（`docs/mv/制作入口.md` 等） |
@@ -23,7 +23,7 @@
 | `tools/`、`assets.manifest.json` | 工具脚本（Q版重建、清单校验、MV上下文、QA 等）与资产版本清单 |
 
 在册人物（动作调用）：本鲸 `whale`、龙娘 `gpt`、小克 `claude`、哈吉米 `gemini`、
-豆包 `doubao`（无高清补丁帧，走旧图集）、本鲸扮小克 `bigfish`。封存的 Kimi/千问/狐狸设定文档在 `设定/人物/`，不参与调用。
+豆包 `doubao`（无高清补丁帧，走旧图集）、大肥鱼 `bigfish`（第一版本鲸造型复制）、本鲸扮小克 `fishcopy`。封存的 Kimi/千问/狐狸设定文档在 `设定/人物/`，不参与调用。
 
 ## 调用逻辑（整体）
 

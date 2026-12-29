@@ -98,14 +98,15 @@ export const ROADMAP: { stage: string; when: string; items: string[] }[] = [
 
 export interface CastRow { id: CharId; name: string; portrait: string; before: string; now: string; why: string }
 // 2026-12-24 封存：kimi/qwen/zai 已下架（封存行恢复方法见 封存/旧人物2026-12-24/README.md）；
-// 同日新增 bigfish 大肥鱼（本鲸伪装成小克的形态，只出演「装作他」的场次）。
+// 同日新增本鲸扮小克（旧 id bigfish）；2026-12-29 拆分：扮小克改名 fishcopy，bigfish 改作「大肥鱼」= 第一版本鲸像素造型的复制独立角色。
 export const CAST: CastRow[] = [
   { id: 'whale', name: '鲸鱼娘', portrait: 'p_whale_neutral', before: '勇者（跑图主角）', now: '主角 · 河流引路人 / 小人鱼', why: '主角位延续；鲸尾设定天然对上人鱼，水下戏只加一条鱼尾。' },
   { id: 'gpt', name: 'GPT 龙娘', portrait: 'p_gpt_rage', before: '恶龙（LV.99 Boss）', now: '大灰狼暗影 / 守财恶龙 / 塔尖龙影', why: '反派位延续；银发红瞳龙角做成剪影也一眼能认。' },
   { id: 'claude', name: 'Claude 大小姐', portrait: 'p_claude_neutral', before: '女王陛下', now: '白雪公主 / 睡美人', why: '皇室位延续；仓库设定「公主只由 Claude 出演」，全片只有她戴金冠。' },
   { id: 'doubao', name: '豆包', portrait: 'p_doubao_neutral', before: '公主', now: '小红帽 / 红舞鞋', why: '仓库《童话镇》设定明确：豆包是红披风小红帽、不是公主、没有皇冠。' },
   { id: 'gemini', name: 'Gemini', portrait: 'p_gemini', before: '王城使者', now: '爱丽丝 / 木偶剧场报幕', why: '好奇、引路的位置延续；蓝蝴蝶结作识别。' },
-  { id: 'bigfish', name: '大肥鱼', portrait: 'p_bigfish', before: '伪装者（装作小克）', now: '大肥鱼（装作小克出演的场次）', why: '本鲸的另一个形态，MV 里需要装作他时用这个形象；橘色伪装下露出点深藏青鲸尾，没藏好。' },
+  { id: 'bigfish', name: '大肥鱼', portrait: 'p_whale_neutral', before: '鲸鱼娘（主角本体旧像素造型）', now: '大肥鱼（第一版造型独立出演）', why: '本鲸第一版像素/高清造型的完整复制：whale 改走骨骼版后旧造型以新名独立登记，动作、行走、道具与旧本鲸一致。' },
+  { id: 'fishcopy', name: '本鲸扮小克', portrait: 'p_fishcopy', before: '伪装者（装作小克）', now: '本鲸扮小克（装作小克出演的场次）', why: '本鲸的伪装形态（原 id bigfish，2026-12-29 改名 fishcopy），MV 里需要装作他时用这个形象；橘色伪装下露出点深藏青鲸鳍，没藏好。' },
 ];
 
 export const LEARNED: { rule: string; here: string }[] = [

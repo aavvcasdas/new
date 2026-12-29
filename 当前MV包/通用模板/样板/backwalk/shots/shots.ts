@@ -1,4 +1,4 @@
-// 背走样板镜头：验证本鲸 / 本鲸扮小克的背走处理（移植自《蝴蝶》opus5.6 工程 chars.ts 的 showBack）。
+// 背走样板镜头：验证本鲸 / 大肥鱼 / 本鲸扮小克的背走处理（移植自《蝴蝶》opus5.6 工程 chars.ts 的 showBack）。
 // 没有背走动画帧：单张 back 定格姿势经 Actor.backWalkBy() 按距离合成步态（重心摆动/落地压扁/浮动），
 // 着色器里两腿交替抬起、尾巴随步摆动；walkAway() 是背对镜头走远的走法，back() 是背向站立呼吸。
 import * as THREE from 'three';
@@ -47,13 +47,30 @@ export const SHOTS: ShotDef[] = [
     },
   },
   {
-    id: 'bigfish_backwalk',
+    id: 'fishcopy_backwalk',
     look: 'day',
     title: '本鲸扮小克 · 背走（斜行走远）',
     note: '本鲸扮小克斜向背走远离，位置自算、步态由走过的距离驱动（backWalkBy）。',
-    cast: ['bigfish'],
+    cast: ['fishcopy'],
     build: (k: Kit) => {
       stage(k, '本鲸扮小克 · 背走 斜行');
+      const actor = k.actor('fishcopy');
+      const dx = 2.8, dz = -4.6;
+      const total = Math.hypot(dx, dz);
+      return ({ u }) => {
+        actor.backWalkBy(u * total).at(-1.4 + dx * u, 0, 1.8 + dz * u).size(1.7).noShadow();
+        return A;
+      };
+    },
+  },
+  {
+    id: 'bigfish_backwalk',
+    look: 'day',
+    title: '大肥鱼 · 背走（斜行走远）',
+    note: '大肥鱼斜向背走远离，位置自算、步态由走过的距离驱动（backWalkBy）；背姿势与本鲸旧图集一致。',
+    cast: ['bigfish'],
+    build: (k: Kit) => {
+      stage(k, '大肥鱼 · 背走 斜行');
       const actor = k.actor('bigfish');
       const dx = 2.8, dz = -4.6;
       const total = Math.hypot(dx, dz);

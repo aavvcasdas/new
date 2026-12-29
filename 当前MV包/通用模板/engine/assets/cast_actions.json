@@ -1220,6 +1220,256 @@
      90
     ]
    }
+  },
+  "fishcopy": {
+   "idle": {
+    "label": "呼吸待机",
+    "fps": 8,
+    "loop": true,
+    "frames": [
+     "act_fishcopy_idle_0",
+     "act_fishcopy_idle_1",
+     "act_fishcopy_idle_2",
+     "act_fishcopy_idle_3",
+     "act_fishcopy_idle_4",
+     "act_fishcopy_idle_5",
+     "act_fishcopy_idle_6",
+     "act_fishcopy_idle_7"
+    ],
+    "fx": null,
+    "size": [
+     84,
+     90
+    ]
+   },
+   "wave": {
+    "label": "挥手打招呼",
+    "fps": 8,
+    "loop": true,
+    "frames": [
+     "act_fishcopy_wave_0",
+     "act_fishcopy_wave_1",
+     "act_fishcopy_wave_2",
+     "act_fishcopy_wave_3",
+     "act_fishcopy_wave_4",
+     "act_fishcopy_wave_5",
+     "act_fishcopy_wave_6",
+     "act_fishcopy_wave_7"
+    ],
+    "fx": null,
+    "size": [
+     88,
+     91
+    ]
+   },
+   "point": {
+    "label": "递出去（让位）",
+    "fps": 8,
+    "loop": false,
+    "frames": [
+     "act_fishcopy_point_0",
+     "act_fishcopy_point_1",
+     "act_fishcopy_point_2",
+     "act_fishcopy_point_3",
+     "act_fishcopy_point_4",
+     "act_fishcopy_point_5"
+    ],
+    "fx": null,
+    "size": [
+     94,
+     90
+    ]
+   },
+   "eat": {
+    "label": "干饭",
+    "fps": 12,
+    "loop": true,
+    "frames": [
+     "act_fishcopy_eat_0",
+     "act_fishcopy_eat_1",
+     "act_fishcopy_eat_2",
+     "act_fishcopy_eat_3",
+     "act_fishcopy_eat_4",
+     "act_fishcopy_eat_5",
+     "act_fishcopy_eat_6",
+     "act_fishcopy_eat_7"
+    ],
+    "fx": "fx_steam",
+    "size": [
+     84,
+     90
+    ]
+   },
+   "hop": {
+    "label": "开心跳",
+    "fps": 12,
+    "loop": true,
+    "frames": [
+     "act_fishcopy_hop_0",
+     "act_fishcopy_hop_1",
+     "act_fishcopy_hop_2",
+     "act_fishcopy_hop_3",
+     "act_fishcopy_hop_4",
+     "act_fishcopy_hop_5",
+     "act_fishcopy_hop_6",
+     "act_fishcopy_hop_7"
+    ],
+    "fx": "fx_sparkle",
+    "size": [
+     88,
+     104
+    ]
+   },
+   "nod": {
+    "label": "点头",
+    "fps": 10,
+    "loop": false,
+    "frames": [
+     "act_fishcopy_nod_0",
+     "act_fishcopy_nod_1",
+     "act_fishcopy_nod_2",
+     "act_fishcopy_nod_3",
+     "act_fishcopy_nod_4",
+     "act_fishcopy_nod_5"
+    ],
+    "fx": null,
+    "size": [
+     84,
+     90
+    ]
+   },
+   "shake": {
+    "label": "摇头",
+    "fps": 12,
+    "loop": false,
+    "frames": [
+     "act_fishcopy_shake_0",
+     "act_fishcopy_shake_1",
+     "act_fishcopy_shake_2",
+     "act_fishcopy_shake_3",
+     "act_fishcopy_shake_4",
+     "act_fishcopy_shake_5",
+     "act_fishcopy_shake_6",
+     "act_fishcopy_shake_7"
+    ],
+    "fx": null,
+    "size": [
+     90,
+     90
+    ]
+   },
+   "bow": {
+    "label": "鞠躬",
+    "fps": 10,
+    "loop": false,
+    "frames": [
+     "act_fishcopy_bow_0",
+     "act_fishcopy_bow_1",
+     "act_fishcopy_bow_2",
+     "act_fishcopy_bow_3",
+     "act_fishcopy_bow_4",
+     "act_fishcopy_bow_5",
+     "act_fishcopy_bow_6",
+     "act_fishcopy_bow_7"
+    ],
+    "fx": null,
+    "size": [
+     84,
+     90
+    ]
+   },
+   "sway": {
+    "label": "摇摆舞",
+    "fps": 8,
+    "loop": true,
+    "frames": [
+     "act_fishcopy_sway_0",
+     "act_fishcopy_sway_1",
+     "act_fishcopy_sway_2",
+     "act_fishcopy_sway_3",
+     "act_fishcopy_sway_4",
+     "act_fishcopy_sway_5",
+     "act_fishcopy_sway_6",
+     "act_fishcopy_sway_7"
+    ],
+    "fx": null,
+    "size": [
+     94,
+     91
+    ]
+   },
+   "surprise": {
+    "label": "吃惊",
+    "fps": 12,
+    "loop": false,
+    "frames": [
+     "act_fishcopy_surprise_0",
+     "act_fishcopy_surprise_1",
+     "act_fishcopy_surprise_2",
+     "act_fishcopy_surprise_3",
+     "act_fishcopy_surprise_4",
+     "act_fishcopy_surprise_5"
+    ],
+    "fx": "fx_exclaim",
+    "size": [
+     86,
+     98
+    ]
+   },
+   "sad": {
+    "label": "低落",
+    "fps": 6,
+    "loop": false,
+    "frames": [
+     "act_fishcopy_sad_0",
+     "act_fishcopy_sad_1",
+     "act_fishcopy_sad_2",
+     "act_fishcopy_sad_3",
+     "act_fishcopy_sad_4",
+     "act_fishcopy_sad_5"
+    ],
+    "fx": "fx_gloom",
+    "size": [
+     86,
+     90
+    ]
+   },
+   "spin": {
+    "label": "转圈",
+    "fps": 12,
+    "loop": true,
+    "frames": [
+     "act_fishcopy_spin_0",
+     "act_fishcopy_spin_1",
+     "act_fishcopy_spin_2",
+     "act_fishcopy_spin_3",
+     "act_fishcopy_spin_4",
+     "act_fishcopy_spin_5",
+     "act_fishcopy_spin_6",
+     "act_fishcopy_spin_7"
+    ],
+    "fx": null,
+    "size": [
+     82,
+     90
+    ]
+   },
+   "shiver": {
+    "label": "发抖",
+    "fps": 16,
+    "loop": true,
+    "frames": [
+     "act_fishcopy_shiver_0",
+     "act_fishcopy_shiver_1",
+     "act_fishcopy_shiver_2",
+     "act_fishcopy_shiver_3"
+    ],
+    "fx": "fx_sweat",
+    "size": [
+     86,
+     90
+    ]
+   }
   }
  },
  "props": [
@@ -1260,7 +1510,11 @@
    "prop_catclock",
    "prop_brush"
   ],
-  "bigfish": []
+  "bigfish": [
+   "prop_bowl",
+   "prop_basket"
+  ],
+  "fishcopy": []
  },
  "fx": {
   "fx_heart": [

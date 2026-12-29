@@ -1,186 +1,263 @@
 {
  "measured": false,
- "method": "飘发走路样板规划轴：五位高清角色逐人七项参考处理（正面小步走/飘发/侧走飘发/呼吸歪头前倾/落地回弹/动作过渡/节拍跳跃），无配音，只出无声样片。",
- "beat": null,
+ "method": "规划轴：按 3.36 字/秒估算（每个分句不少于 0.8 秒，每个标点 0.15 秒，句间 0.18 秒）。没有对齐任何音频，只能出无声样片",
  "source": {
   "script": "台词.txt",
-  "script_sha256": "8d9d78d20446eb77a8e276971c007a5e8050db1b6655abf7c1d3347bc5d4d2ae"
+  "script_sha256": "29834a59f34a37d829ae35d9ce8f421e6787b7fb904d896640a02bbea8839fae"
  },
+ "beat": null,
  "lines": [
   {
    "text": "本鲸 · 正面小步走（抬腿+飘发）",
-   "start": 0.0,
-   "end": 4.0
+   "start": 0.25,
+   "end": 4.565,
+   "who": "whale"
   },
   {
    "text": "本鲸 · 飘发（强风）",
-   "start": 4.0,
-   "end": 7.0
+   "start": 4.745,
+   "end": 7.424,
+   "who": "whale"
   },
   {
    "text": "本鲸 · 侧走行走（飘发）",
-   "start": 7.0,
-   "end": 11.0
+   "start": 7.604,
+   "end": 10.878,
+   "who": "whale"
   },
   {
    "text": "本鲸 · 呼吸·歪头·前倾",
-   "start": 11.0,
-   "end": 14.0
+   "start": 11.058,
+   "end": 14.332,
+   "who": "whale"
   },
   {
    "text": "本鲸 · 落地回弹（弹簧挤压）",
-   "start": 14.0,
-   "end": 17.5
+   "start": 14.512,
+   "end": 18.381,
+   "who": "whale"
   },
   {
    "text": "本鲸 · 动作过渡（transition）",
-   "start": 17.5,
-   "end": 20.0
+   "start": 18.561,
+   "end": 22.728,
+   "who": "whale"
   },
   {
    "text": "本鲸 · 节拍跳跃",
-   "start": 20.0,
-   "end": 23.0
+   "start": 22.908,
+   "end": 24.991,
+   "who": "whale"
+  },
+  {
+   "text": "大肥鱼 · 正面小步走（抬腿+飘发）",
+   "start": 25.171,
+   "end": 29.784,
+   "who": "whale"
+  },
+  {
+   "text": "大肥鱼 · 飘发（强风）",
+   "start": 29.964,
+   "end": 32.94,
+   "who": "whale"
+  },
+  {
+   "text": "大肥鱼 · 侧走行走（飘发）",
+   "start": 33.12,
+   "end": 36.691,
+   "who": "whale"
+  },
+  {
+   "text": "大肥鱼 · 呼吸·歪头·前倾",
+   "start": 36.871,
+   "end": 40.442,
+   "who": "whale"
+  },
+  {
+   "text": "大肥鱼 · 落地回弹（弹簧挤压）",
+   "start": 40.622,
+   "end": 44.789,
+   "who": "whale"
+  },
+  {
+   "text": "大肥鱼 · 动作过渡（transition）",
+   "start": 44.969,
+   "end": 49.433,
+   "who": "whale"
+  },
+  {
+   "text": "大肥鱼 · 节拍跳跃",
+   "start": 49.613,
+   "end": 51.994,
+   "who": "whale"
   },
   {
    "text": "本鲸扮小克 · 正面小步走（抬腿+飘发）",
-   "start": 23.0,
-   "end": 27.0
+   "start": 52.174,
+   "end": 57.382,
+   "who": "whale"
   },
   {
    "text": "本鲸扮小克 · 飘发（强风）",
-   "start": 27.0,
-   "end": 30.0
+   "start": 57.562,
+   "end": 61.133,
+   "who": "whale"
   },
   {
    "text": "本鲸扮小克 · 侧走行走（飘发）",
-   "start": 30.0,
-   "end": 34.0
+   "start": 61.313,
+   "end": 65.48,
+   "who": "whale"
   },
   {
    "text": "本鲸扮小克 · 呼吸·歪头·前倾",
-   "start": 34.0,
-   "end": 37.0
+   "start": 65.66,
+   "end": 69.827,
+   "who": "whale"
   },
   {
    "text": "本鲸扮小克 · 落地回弹（弹簧挤压）",
-   "start": 37.0,
-   "end": 40.5
+   "start": 70.007,
+   "end": 74.769,
+   "who": "whale"
   },
   {
    "text": "本鲸扮小克 · 动作过渡（transition）",
-   "start": 40.5,
-   "end": 43.0
+   "start": 74.949,
+   "end": 80.009,
+   "who": "whale"
   },
   {
    "text": "本鲸扮小克 · 节拍跳跃",
-   "start": 43.0,
-   "end": 46.0
+   "start": 80.189,
+   "end": 83.165,
+   "who": "whale"
   },
   {
    "text": "小克 · 正面小步走（抬腿+飘发）",
-   "start": 46.0,
-   "end": 50.0
+   "start": 83.345,
+   "end": 87.66,
+   "who": "whale"
   },
   {
    "text": "小克 · 飘发（强风）",
-   "start": 50.0,
-   "end": 53.0
+   "start": 87.84,
+   "end": 90.519,
+   "who": "whale"
   },
   {
    "text": "小克 · 侧走行走（飘发）",
-   "start": 53.0,
-   "end": 57.0
+   "start": 90.699,
+   "end": 93.973,
+   "who": "whale"
   },
   {
    "text": "小克 · 呼吸·歪头·前倾",
-   "start": 57.0,
-   "end": 60.0
+   "start": 94.153,
+   "end": 97.427,
+   "who": "whale"
   },
   {
    "text": "小克 · 落地回弹（弹簧挤压）",
-   "start": 60.0,
-   "end": 63.5
+   "start": 97.607,
+   "end": 101.476,
+   "who": "whale"
   },
   {
    "text": "小克 · 动作过渡（transition）",
-   "start": 63.5,
-   "end": 66.0
+   "start": 101.656,
+   "end": 105.823,
+   "who": "whale"
   },
   {
    "text": "小克 · 节拍跳跃",
-   "start": 66.0,
-   "end": 69.0
+   "start": 106.003,
+   "end": 108.086,
+   "who": "whale"
   },
   {
    "text": "哈吉米 · 正面小步走（抬腿+飘发）",
-   "start": 69.0,
-   "end": 73.0
+   "start": 108.266,
+   "end": 112.879,
+   "who": "whale"
   },
   {
    "text": "哈吉米 · 飘发（强风）",
-   "start": 73.0,
-   "end": 76.0
+   "start": 113.059,
+   "end": 116.035,
+   "who": "whale"
   },
   {
    "text": "哈吉米 · 侧走行走（飘发）",
-   "start": 76.0,
-   "end": 80.0
+   "start": 116.215,
+   "end": 119.786,
+   "who": "whale"
   },
   {
    "text": "哈吉米 · 呼吸·歪头·前倾",
-   "start": 80.0,
-   "end": 83.0
+   "start": 119.966,
+   "end": 123.537,
+   "who": "whale"
   },
   {
    "text": "哈吉米 · 落地回弹（弹簧挤压）",
-   "start": 83.0,
-   "end": 86.5
+   "start": 123.717,
+   "end": 127.884,
+   "who": "whale"
   },
   {
    "text": "哈吉米 · 动作过渡（transition）",
-   "start": 86.5,
-   "end": 89.0
+   "start": 128.064,
+   "end": 132.528,
+   "who": "whale"
   },
   {
    "text": "哈吉米 · 节拍跳跃",
-   "start": 89.0,
-   "end": 92.0
+   "start": 132.708,
+   "end": 135.089,
+   "who": "whale"
   },
   {
    "text": "龙娘 · 正面小步走（抬腿+飘发）",
-   "start": 92.0,
-   "end": 96.0
+   "start": 135.269,
+   "end": 139.584,
+   "who": "whale"
   },
   {
    "text": "龙娘 · 飘发（强风）",
-   "start": 96.0,
-   "end": 99.0
+   "start": 139.764,
+   "end": 142.443,
+   "who": "whale"
   },
   {
    "text": "龙娘 · 侧走行走（飘发）",
-   "start": 99.0,
-   "end": 103.0
+   "start": 142.623,
+   "end": 145.897,
+   "who": "whale"
   },
   {
    "text": "龙娘 · 呼吸·歪头·前倾",
-   "start": 103.0,
-   "end": 106.0
+   "start": 146.077,
+   "end": 149.351,
+   "who": "whale"
   },
   {
    "text": "龙娘 · 落地回弹（弹簧挤压）",
-   "start": 106.0,
-   "end": 109.5
+   "start": 149.531,
+   "end": 153.4,
+   "who": "whale"
   },
   {
    "text": "龙娘 · 动作过渡（transition）",
-   "start": 109.5,
-   "end": 112.0
+   "start": 153.58,
+   "end": 157.747,
+   "who": "whale"
   },
   {
    "text": "龙娘 · 节拍跳跃",
-   "start": 112.0,
-   "end": 115.0
+   "start": 157.927,
+   "end": 160.01,
+   "who": "whale"
   }
  ]
 }

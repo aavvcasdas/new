@@ -349,7 +349,7 @@ track([[0, A], [0.5, B], [1, C]], u) // 多段运镜；每段起止机位要不�
 | `.front(T)` | 正面待机 + 自动眨眼 |
 | `.set('格子名')` | 立即换造型；可用 `.transition(from,to,p)` 显式单表面抖动溶解，不叠两层半透明 |
 | `.walk(T, 速率 = 1)` / `.walkBy(走过的距离)` / `.walkX(a, b, p, y, z)` | 步态：每格 3 个整帧 / 按位移播（脚不打滑）/ 沿 x 轴从 a 走到 b。`walkBy` 一轮走过的距离是 **1.15 × 当前缩放**（跟人物大小走，另加 0.035 的上下颠），所以小个子和大个子的步幅都对得上；距离为负时回绕（倒着播），不会报缺格 |
-| `.backWalk(相位, 步幅 = 0.65)` / `.backWalkBy(走过的距离)` / `.walkAway(z1, z2, p, x, y)` / `.back(T)` | 背走/背向站立（移植自《蝴蝶》opus5.6 工程的 showBack 处理）：单张 `back` 定格姿势按相位合成步态（重心摆动、落地压扁、浮动，着色器两腿交替抬起、尾巴随步摆），`backWalkBy` 按距离播（与 `walkBy` 同周期），`walkAway` 背对镜头走进场景，`back(T)` 背向站立呼吸。只支持高清图集中有 `back` 姿势的角色（本鲸/本鲸扮小克；不得与 `wear`/`transition` 混用，背走期间不要 `flip`）。样例见 `样板/backwalk` |
+| `.backWalk(相位, 步幅 = 0.65)` / `.backWalkBy(走过的距离)` / `.walkAway(z1, z2, p, x, y)` / `.back(T)` | 背走/背向站立（移植自《蝴蝶》opus5.6 工程的 showBack 处理）：单张 `back` 定格姿势按相位合成步态（重心摆动、落地压扁、浮动，着色器两腿交替抬起、尾巴随步摆），`backWalkBy` 按距离播（与 `walkBy` 同周期），`walkAway` 背对镜头走进场景，`back(T)` 背向站立呼吸。只支持高清图集中有 `back` 姿势的角色（本鲸/大肥鱼/本鲸扮小克；不得与 `wear`/`transition` 混用，背走期间不要 `flip`）。样例见 `样板/backwalk` |
 | `.wind(强度 = 0.78, 风向 = 0)` / `.frontWalk(相位圈数, 方向 = 0, 快步 = false)` / `.frontWalkBy(走过的距离)` / `.head(弧度)` / `.lean(弧度)` / `.breath(幅度 = 1)` | 飘发、正面小步走与刚体歪头/前倾/呼吸（移植自《神的随波逐流》工程 `actors.ts` 的顶点次级运动）：按各角色实测骨架参数（护头椭圆 + 垂发带 + 腿区 + 颈部支点）做交替抬腿、垂发随风摆动（发梢增益、钟摆下垂）、绕颈歪头与绕脚前倾，走路自带飘发提速与方向前倾；`wind`/`breath` 链在带时间的方法（`act`/`front`/`walk*`）之后，侧走仍用 `walkX` 的真实走路格。豆包无骨架参数：飘发无效、正面走与歪头报错。样例见 `样板/windwalk`（五人 × 七项共 35 镜） |
 | `.at(x, y, z)` `.flip()` `.size(s)` | 位置、水平翻转、缩放 |
 | `.talk(T, 在说话吗)` | 说话时轻轻颠（写在 `.lift()` / `.sq()` 之后） |
@@ -397,7 +397,8 @@ track([[0, A], [0.5, B], [1, C]], u) // 多段运镜；每段起止机位要不�
 | `claude` | Claude 大小姐 | `idle`呼吸待机 `curtsy`提裙行礼 `read`低头看书 `tilt`歪头（疑问） `nod`点头 `shake`摇头 `petri`石化 `lookaround`左右张望 `sad`低落 `hop`开心跳 | `prop_teacup` `prop_book` `prop_hourglass` |
 | `doubao` | 豆包 | `idle`呼吸待机 `step`踩拍 `sway`摇摆舞 `hop`开心跳 `nod`点头 `bow`鞠躬 `tilt`歪头（疑问） `surprise`吃惊 `spin`转圈 | `prop_basket` `prop_redshoes` |
 | `gemini` | Gemini | `idle`呼吸待机 `lookaround`左右张望 `choose`两边想想再选 `hop`开心跳 `sway`摇摆舞 `spin`转圈 `nod`点头 `surprise`吃惊 `tilt`歪头（疑问） | `prop_catclock` `prop_brush` |
-| `bigfish` | 大肥鱼 | `idle`呼吸待机 `wave`挥手打招呼 `point`递出去（让位） `eat`干饭 `hop`开心跳 `nod`点头 `shake`摇头 `bow`鞠躬 `sway`摇摆舞 `surprise`吃惊 `sad`低落 `spin`转圈 `shiver`发抖 | — |
+| `bigfish` | 大肥鱼 | `idle`呼吸待机 `wave`挥手打招呼 `point`递出去（让位） `eat`干饭（8 帧已烘入可见饭碗） `hop`开心跳 `nod`点头 `shake`摇头 `bow`鞠躬 `sway`摇摆舞 `surprise`吃惊 `sad`低落 `spin`转圈 `shiver`发抖 | `prop_bowl` `prop_basket` |
+| `fishcopy` | 本鲸扮小克 | `idle`呼吸待机 `wave`挥手打招呼 `point`递出去（让位） `eat`干饭 `hop`开心跳 `nod`点头 `shake`摇头 `bow`鞠躬 `sway`摇摆舞 `surprise`吃惊 `sad`低落 `spin`转圈 `shiver`发抖 | — |
 | `kimi` | Kimi | `idle`呼吸待机 `think`想事情 `nod`点头 `bow`鞠躬 `lookaround`左右张望 `shake`摇头 `sad`低落 `hop`开心跳 | `prop_scroll` |
 | `qwen` | 千问 | `idle`呼吸待机 `spin`转圈 `bow`鞠躬 `sway`摇摆舞 `nod`点头 `tilt`歪头（疑问） `hop`开心跳 `shake`摇头 | `prop_fan` `prop_teacup` |
 | `zai` | 智谱 | `idle`呼吸待机 `doze`打盹 `alert`惊醒竖耳 `nod`点头 `shake`摇头 `tilt`歪头（疑问） `hop`开心跳 `lookaround`左右张望 | `prop_abacus` `prop_eyemask` |

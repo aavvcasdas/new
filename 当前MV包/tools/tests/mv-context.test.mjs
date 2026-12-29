@@ -10,10 +10,12 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const snapshot = context();
 
 test('索引列出全体候选角色、人设页和真实素材文件', () => {
-  assert.equal(snapshot.characters.length, 8); // 封存 kimi/qwen/zai 后 8 条；bigfish 已归入本鲸（whale.forms「本鲸扮小克」），不再单列
-  assert.equal(new Set(snapshot.characters.map((c) => c.id)).size, 8);
+  assert.equal(snapshot.characters.length, 9); // 封存后 8 条 + 2026-12-29 新增大肥鱼（bigfish）单列；fishcopy 归入本鲸（whale.forms「本鲸扮小克」）
+  assert.equal(new Set(snapshot.characters.map((c) => c.id)).size, 9);
   assert.equal(snapshot.characters.find((c) => c.id === 'gemini').name, '哈吉米');
-  assert.equal(snapshot.characters.find((c) => c.id === 'whale').forms[0].name, '本鲸扮小克'); // bigfish 归入本鲸名下，仅扮演小克时登场
+  assert.equal(snapshot.characters.find((c) => c.id === 'whale').forms[0].id, 'fishcopy'); // 本鲸扮小克归入本鲸名下，仅扮演小克时登场
+  assert.equal(snapshot.characters.find((c) => c.id === 'whale').forms[0].name, '本鲸扮小克');
+  assert.equal(snapshot.characters.find((c) => c.id === 'bigfish').name, '大肥鱼'); // 第一版本鲸造型的复制，独立单列
   for (const c of snapshot.characters) {
     assert.ok(fs.statSync(path.join(ROOT, c.persona)).isFile(), c.persona);
     for (const a of c.assets) assert.ok(fs.statSync(path.join(ROOT, a.path)).isFile(), a.path);
