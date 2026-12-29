@@ -183,32 +183,34 @@ function bowl(g: G, x: number, y: number, ph = 0, rice = 0) {
   }
   // 软糯白米饭团（rice 0=满/1=半/2=空）
   if (rice < 2) {
-    g.lineWidth = 3.2; g.strokeStyle = '#333b7a'; g.fillStyle = '#fbfcff';
-    const half = rice >= 1, top = half ? -18 : -46, lx = half ? -28 : -48, rx = half ? 28 : 48;
+    g.lineWidth = 4; g.strokeStyle = '#232650'; g.fillStyle = '#fbfcff'; // 描边同碗身，白色饭团在白色上衣前也看得清
+    const half = rice >= 1, top = half ? -46 : -64, lx = half ? -44 : -50, rx = half ? 44 : 50; // 满碗饭团高高隆出碗口
     g.beginPath(); g.moveTo(-48, -10); g.lineTo(lx, -10);
-    g.bezierCurveTo(lx - 2, half ? -20 : -34, half ? -12 : -22, top, 0, top);
-    g.bezierCurveTo(half ? 12 : 22, top, rx + 2, half ? -20 : -34, rx, -10); g.lineTo(48, -10); g.closePath(); g.fill();
+    g.bezierCurveTo(lx - 2, half ? -38 : -48, half ? -22 : -28, top, 0, top);
+    g.bezierCurveTo(half ? 22 : 28, top, rx + 2, half ? -38 : -48, rx, -10); g.lineTo(52, -10); g.closePath(); g.fill(); g.stroke(); // 立刻描轮廓（clip 后的当前路径会被米粒短线占用）
     g.save(); g.clip();
-    const rg = g.createLinearGradient(0, top, 0, -8); rg.addColorStop(0, '#ffffff'); rg.addColorStop(0.68, '#f6f8ff'); rg.addColorStop(1, '#dce3f8');
-    g.fillStyle = rg; g.fillRect(-52, top - 4, 104, 44 + top + 10);
-    g.strokeStyle = '#c8d1ec'; g.lineWidth = 2;
-    const grains = half ? [[-16, -12], [4, -14], [18, -11]] : [[-24, -22], [-6, -34], [14, -28], [26, -18], [-12, -17], [4, -21]];
+    const rg = g.createLinearGradient(0, top, 0, -8); rg.addColorStop(0, '#ffffff'); rg.addColorStop(0.62, '#eef2ff'); rg.addColorStop(1, '#c3d2f2');
+    g.fillStyle = rg; g.fillRect(-56, top - 4, 112, -4 - top);
+    g.strokeStyle = '#8fa3cc'; g.lineWidth = 2.4;
+    const grains = half ? [[-20, -26], [4, -30], [20, -24]] : [[-28, -30], [-8, -44], [12, -38], [28, -24], [-16, -22], [2, -28]];
     for (const [a, b] of grains) { g.beginPath(); g.moveTo(a, b); g.lineTo(a + 7, b - 2); g.stroke(); }
     if (half) {
-      g.strokeStyle = '#d9e1f5'; g.lineWidth = 1.6;
-      g.beginPath(); g.ellipse(0, -14, 22, 4.2, 0, 0, TAU); g.stroke();
+      g.strokeStyle = '#a9bde0'; g.lineWidth = 1.8;
+      g.beginPath(); g.ellipse(0, -26, 26, 5, 0, 0, TAU); g.stroke();
     }
-    g.restore(); g.stroke();
-  } else {
+    g.restore();
+  } else { // 吃光：碗底留几粒沾着的米
     g.lineWidth = 2; g.strokeStyle = '#c8d1ec';
     g.beginPath(); g.ellipse(0, -12, 38, 5, 0, 0, TAU); g.stroke();
+    g.strokeStyle = '#dfe7fa'; g.lineWidth = 2.2;
+    for (const [a, b] of [[-14, -11], [0, -13], [13, -11]]) { g.beginPath(); g.moveTo(a, b); g.lineTo(a + 6, b - 1); g.stroke(); }
   }
   // 青花瓷碗身 + 小鲸鱼图案
   const q = g.createLinearGradient(-56, -12, 56, 38); q.addColorStop(0, '#72aef0'); q.addColorStop(0.55, '#4b82cf'); q.addColorStop(1, '#31549e');
   g.beginPath(); g.moveTo(-56, -12); g.bezierCurveTo(-51, 28, -28, 38, 0, 38); g.bezierCurveTo(28, 38, 51, 28, 56, -12); g.closePath();
   g.fillStyle = q; g.fill(); g.lineWidth = 3.4; g.strokeStyle = '#232650'; g.stroke();
-  g.fillStyle = '#9fd3fb'; g.beginPath(); g.ellipse(0, -12, 56, 7.5, 0, 0, TAU); g.fill(); g.lineWidth = 2.8; g.stroke();
-  g.fillStyle = '#e8f3ff'; g.beginPath(); g.ellipse(0, -12, 46, 4.5, 0, 0, TAU); g.fill();
+  g.fillStyle = '#f2f7ff'; g.beginPath(); g.ellipse(0, -12, 56, 7.5, 0, 0, TAU); g.fill(); g.lineWidth = 3; g.stroke(); // 白瓷碗口（原浅蓝读作水面）
+  g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(0, -12, 46, 4.5, 0, 0, TAU); g.fill();
   // 碗上的小鲸鱼印花
   g.save(); g.translate(-4, 14); g.scale(0.6, 0.6); g.fillStyle = '#ffffff';
   g.beginPath(); g.ellipse(0, 0, 18, 12, 0, 0, TAU); g.fill();

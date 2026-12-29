@@ -39,7 +39,7 @@ const A = cam([0, 1.8, 7], [0, 1.4, 0], 34);
 
 const CHARS: { id: CharId; name: string }[] = [
   { id: 'whale', name: '本鲸' },
-  { id: 'bigfish', name: '大肥鱼' },
+  { id: 'bigfish', name: '大肥鱼（本鲸图集版）' },
   { id: 'fishcopy', name: '本鲸扮小克' },
   { id: 'claude', name: '小克' },
   { id: 'gemini', name: '哈吉米' },

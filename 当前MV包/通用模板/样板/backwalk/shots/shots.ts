@@ -66,11 +66,11 @@ export const SHOTS: ShotDef[] = [
   {
     id: 'bigfish_backwalk',
     look: 'day',
-    title: '大肥鱼 · 背走（斜行走远）',
-    note: '大肥鱼斜向背走远离，位置自算、步态由走过的距离驱动（backWalkBy）；背姿势与本鲸旧图集一致。',
+    title: '大肥鱼（本鲸图集版） · 背走（斜行走远）',
+    note: '大肥鱼（本鲸图集版）斜向背走远离，位置自算、步态由走过的距离驱动（backWalkBy）；背姿势与本鲸旧图集一致。',
     cast: ['bigfish'],
     build: (k: Kit) => {
-      stage(k, '大肥鱼 · 背走 斜行');
+      stage(k, '大肥鱼（本鲸图集版） · 背走 斜行');
       const actor = k.actor('bigfish');
       const dx = 2.8, dz = -4.6;
       const total = Math.hypot(dx, dz);

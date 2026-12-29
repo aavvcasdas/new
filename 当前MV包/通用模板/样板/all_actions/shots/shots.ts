@@ -9,7 +9,7 @@ import { canvasTex, disc } from '@tpl/kit';
 
 const CHARS: { id: CharId; name: string }[] = [
   { id: 'whale', name: '本鲸' },
-  { id: 'bigfish', name: '大肥鱼' },
+  { id: 'bigfish', name: '大肥鱼（本鲸图集版）' },
   { id: 'fishcopy', name: '本鲸扮小克' },
   { id: 'gpt', name: '龙娘' },
   { id: 'claude', name: '小克' },
