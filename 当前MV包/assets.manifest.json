@@ -38,8 +38,8 @@
     {
       "path": "人物/index.json",
       "role": "derived-index",
-      "sha256": "9dd15ae4ec26faefc70be90b59ae84f63514ce8b3680002e164e09097a69dbd2",
-      "bytes": 134588
+      "sha256": "29d778bc208529fefe0799daa6c4c96790d0848280e91305e83a30fdc1060497",
+      "bytes": 134587
     },
     {
       "path": "通用模板/engine/assets/fonts/ZCOOLKuaiLe-Regular.ttf",
