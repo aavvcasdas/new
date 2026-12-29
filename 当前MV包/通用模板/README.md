@@ -60,7 +60,7 @@ npm test && npm run typecheck                      # 改了引擎之后跑
 │   ├─ audio_mix.py   音轨按采样对位、淡出、配乐压低
 │   └─ qa.py          逐帧 / 卡点 / 成片自检，分镜总览图
 ├─ cast/          图集的源数据与重建脚本（npm run atlas:check 校验逐字节一致）
-├─ 样板/          历史结构示例（不整套复制为新作）：样板/mv、样板/day、样板/tachie（长大版立绘进成片，带分镜总览与长大段 gif）
+├─ 样板/          空白骨架与动作目录（不整套复制为新作）：样板/mv、样板/day 只剩工程契约与占位歌词/台词，无示例场景、剧情或运镜，镜头全部由每部作品自己写；all_actions、backwalk、windwalk 是动作能力目录（历史示例样板/tachie、rigid、whale_clarity 已删，原项目保留）
 ├─ preview/       预览台
 ├─ tests/         node --test + python unittest
 └─ 来源/          来源压缩包与原页面的诊断报告（只读）
@@ -555,7 +555,7 @@ track([[0, A], [0.5, B], [1, C]], u) // 多段运镜；每段起止机位要不�
 - `ProjectDef.subtitleLayout` / `subtitleByShot`：上下居中、左右位置、边距、字号、宽度、无底框、关闭；不再强制占用底部区域。
 - `ProjectDef.font`：两套真实本地字形选择，预览与出片同源加载并逐字预检。Canvas 字须使用所选 `fontCss`；不接受系统字体碰巧可用。
 - `mouthAt` / `faceWithSpeech`：音量开合表接入已有刚性角色独立五官；单层角色不自动多出嘴部。音量不是音素，逐字对口型仍要人工校对。
-- `样板/mv/shots/expressive.ts`：独立曲面纸带、可寻址雨点、连续变光与长焦低机位示例；MV 新样板首镜采用此风格，其他镜头保留不同语言。不是全仓替换布景或强加统一滤镜。
+- 引擎 QA 用空白检查镜头：`tests/fixtures/expressive-browser.ts` 内联定义（平地 + 本鲸 idle→wave 过渡），只服务像素确定性检查；样板 `mv`/`day` 不再携带示例镜头，避免新作品照抄样板布景与运镜。
 
 纯逻辑测试：`node --experimental-transform-types --disable-warning=ExperimentalWarning --test 通用模板/tests/expressive.test.mjs`。小尺寸合成 WebGL 测试：`node 通用模板/tests/browser-expressive.mjs`（不写视频或图片）。
 

@@ -9,9 +9,24 @@ import { loadAtlas } from '../../engine/actors';
 import { planByCues } from '../../engine/timeline';
 import { loadFonts, fontCss } from '../../engine/fonts';
 import { SpatialPost } from '../../engine/post';
-import { EXPRESSIVE_SHOT } from '../../样板/mv/shots/expressive';
+import { cam, type ShotDef } from '../../engine/core';
 
 declare global { interface Window { __expressiveQA: Promise<unknown> } }
+
+// 引擎 QA 自己的空白检查镜头：平地 + 本鲸 idle→wave 过渡。不依赖任何样板示例内容。
+const QA_SHOT: ShotDef = {
+  id: 'EX', look: 'night', title: 'QA', note: '引擎像素确定性检查用空白镜头。', cast: ['whale'],
+  build(k) {
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(45, 80), new THREE.MeshToonMaterial({color: 0x365460}));
+    floor.rotation.x = -Math.PI/2; k.add(floor);
+    const whale = k.actor('whale');
+    return f => {
+      const p = Math.max(0, Math.min(1, (f.t-1)/.25));
+      whale.transition('whale_idle','whale_wave',p).at(0,0,0);
+      return cam([1.4,.95,9],[-.25,1.15,0],48);
+    };
+  },
+};
 window.__expressiveQA = (async () => {
   await Promise.all([loadFonts(), loadFonts('serif')]);
   if (!document.fonts.check(`24px ${fontCss('serif')}`, '明天你好')) throw new Error('serif not ready');
@@ -27,10 +42,10 @@ window.__expressiveQA = (async () => {
   root.unmount();host.remove();
   const atlas = await loadAtlas();
   const tl = planByCues([0],[2],[{id:'EX'}],{tail:0,lead:0,minGap:0,beat:'none'});
-  const report = castPreflight([EXPRESSIVE_SHOT],tl,atlas);
+  const report = castPreflight([QA_SHOT],tl,atlas);
   if (report.problems.length) throw new Error(report.problems.join('\n'));
   const canvas = document.getElementById('qa') as HTMLCanvasElement;
-  const engine = new FilmEngine(canvas,192,108,atlas,[EXPRESSIVE_SHOT]);
+  const engine = new FilmEngine(canvas,192,108,atlas,[QA_SHOT]);
   const gl = engine.renderer.getContext();
   const read = () => { const b=new Uint8Array(192*108*4);gl.readPixels(0,0,192,108,gl.RGBA,gl.UNSIGNED_BYTE,b);let hash=2166136261;for(const v of b)hash=Math.imul(hash^v,16777619);return hash>>>0; };
   const frames=[0,15,30,33,36,45,59], hashes = new Map<number,number>();
@@ -38,7 +53,7 @@ window.__expressiveQA = (async () => {
   for(const f of [59,0,36,15,45,33,30]){engine.render(f,tl);if(read()!==hashes.get(f))throw new Error(`pixel order mismatch ${f}`);}
   // Fresh engine/page history must agree, not just repeated queries on one instance.
   engine.dispose();
-  const fresh=new FilmEngine(canvas,192,108,atlas,[EXPRESSIVE_SHOT]);
+  const fresh=new FilmEngine(canvas,192,108,atlas,[QA_SHOT]);
   for(const f of [36,0,59]){fresh.render(f,tl);if(read()!==hashes.get(f))throw new Error(`fresh engine mismatch ${f}`);}
   fresh.dispose();
   // Independent known synthetic scene: effects must actually alter pixels.

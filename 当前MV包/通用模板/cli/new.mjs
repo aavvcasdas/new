@@ -57,13 +57,9 @@ if (kind === 'day') {
   1. 写台词        ${p('台词.txt')}（一行一句；行首可写「角色:」或「角色/头像:」）
   2. 估一份规划轴  npm run template:film -- plan ${relDest}
   3. 写镜头        ${p('shots/shots.ts')}，排镜在 ${p('project.tsx')} 的 planShots
-  4. 看分镜        npm run template:film -- sheet ${relDest}        （每个镜头一格的总览图）
-  5. 出无声样片    npm run template:film -- full ${relDest}
-  ——配音到位之后——
-  6. 把配音放进    ${p('素材/')}，并在 ${p('film.json')} 里加：
-       "audio": { "file": "素材/配音.wav", "offset": 0, "fadeOut": 0, "bgm": { "chip": 128 } }
-  7. 实测对齐      npm run template:film -- align ${relDest}
-  8. 出成片        npm run template:film -- full ${relDest}`);
+  4. 实时预览      起这一集自己的预览服务（绑定 0.0.0.0），给用户在端口里看；不做逐帧抽查、不出分镜总览
+  5. 成片按需      用户点名要成片才渲：npm run template:film -- align ${relDest}（配音到位后实测对齐）
+                   再 npm run template:film -- frames / encode / mux ${relDest}；mp4 直接交付给用户，不预存不入库`);
 } else {
   console.log(`接下来：
   1. 把原曲放进    ${p('素材/')}，并在 ${p('film.json')} 里加：
@@ -71,7 +67,7 @@ if (kind === 'day') {
   2. 换歌词        ${p('歌词.srt')}（带时间的 SRT；LRC 先转成 SRT）
   3. 实测对齐      npm run template:film -- align ${relDest}        （实测拍点，把每句起点吸附到最近的实拍）
   4. 写镜头        ${p('shots/shots.ts')}，排镜在 ${p('project.tsx')} 的 planShots
-  5. 看分镜        npm run template:film -- sheet ${relDest}
-  6. 出成片        npm run template:film -- full ${relDest}`);
+  5. 实时预览      起这一部自己的预览服务（绑定 0.0.0.0），给用户在端口里看；不做逐帧抽查、不出分镜总览
+  6. 成片按需      用户点名要成片才渲：npm run template:film -- frames / encode / mux ${relDest}；mp4 直接交付给用户，不预存不入库`);
 }
 console.log(`\n写镜头的规矩和可用的布景 / 道具 / 角色造型：通用模板/README.md`);
