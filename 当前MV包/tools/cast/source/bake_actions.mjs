@@ -47,6 +47,7 @@ const spr = (k) => { const s = getBakedSprite(k); if (!s) throw new Error(`精�
 // whale 恢复图集版；bigfish_* 像素格仍为 whale_* 的逐项复制（同走 WHALE_MOTION/WHALE_LINK 与 eat 盖碗），
 // 供 wear 叠层与像素回退。
 // 当前在册七位：whale/gpt/claude/doubao/gemini/bigfish(大肥鱼)/fishcopy(本鲸扮小克)。
+// 默认形象=whale（图集版）：本鲸出场默认用它；bigfish（大肥鱼，骨骼版）为备选形象，仅需骨骼连续动作时启用。
 const CHARS = {
   whale:  { name: '本鲸', front: 'whale_idle', blink: 'whale_blink', wave: 'whale_wave', point: 'whale_point', side: 'whale_side', ratio: { neck: 0.47, hip: 0.72 } },
   gpt:    { name: '龙娘', front: 'gpt_boss_idle', blink: 'gpt_boss_blink', rage: 'gpt_boss_rage', cast: ['gpt_boss_cast0', 'gpt_boss_cast1'], fly: ['gpt_fly_0', 'gpt_fly_1'], ratio: { neck: 0.36, hip: 0.6 } },
