@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """由 原图/ 重新生成侧边走六帧与大肥鱼的姿势图和蒙皮（2026-12-29 安装记录）。
 
-输入：本目录 原图/<角色>/*.png（走路包原图，600x580、脚底锚点 (300,560)；
+输入：同级 ../走路/<角色>/*.png 与 ../大肥鱼/*.png（走路包原图，600x580、脚底锚点 (300,560)；
 大肥鱼 sway/eat/hug/surprise/bounce/back 六张是紧裁图，锚点在 ANCHORS 里）。
 供体（donor）：`补丁原始rig.json`（补丁.zip 内的原始 rig.json，原样保存）里
 的对应姿势条目，权重与锚点按归一化坐标重采样到新图的网格；三角形位图 T
@@ -21,7 +21,8 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 RIG_PATH = os.path.join(HERE, 'rig.json')
 ASSETS_DIR = os.path.join(HERE, 'assets')
-ORIG_DIR = os.path.join(HERE, '原图')
+WALK_DIR = os.path.join(HERE, '..', '走路')
+BF_DIR = os.path.join(HERE, '..', '大肥鱼')
 
 ANCHORS = {  # 大肥鱼紧裁姿势图相对左上角的脚底锚点（走路包 rig-data.json）
     'sway': (196, 499), 'eat': (187, 499), 'hug': (196, 501),
@@ -133,12 +134,12 @@ def convert(src_path, donor_key, out_name, anchor=(300.0, 560.0), side=False, ba
 def main():
     new = {}
     for i in range(6):
-        new[f'fish_sw{i}'] = convert(os.path.join(ORIG_DIR, 'whale', f'walk_{i + 1}.png'),
+        new[f'fish_sw{i}'] = convert(os.path.join(WALK_DIR, 'whale', f'walk_{i + 1}.png'),
                                      f'fish_sw{i}', f'fish_sw{i}', side=True)
     cl_donors = ['claude_walk0', 'claude_walk1', 'claude_walk2',
                  'claude_walk1', 'claude_walk0', 'claude_walk1']
     for i in range(6):
-        new[f'claude_sw{i}'] = convert(os.path.join(ORIG_DIR, 'claude', f'walk_{i + 1}.png'),
+        new[f'claude_sw{i}'] = convert(os.path.join(WALK_DIR, 'claude', f'walk_{i + 1}.png'),
                                        cl_donors[i], f'claude_sw{i}', side=True)
     pose_donors = {'idle': 'fish_idle', 'smile': 'fish_calm', 'sway': 'fish_hum', 'eat': 'fish_eat',
                    'wave': 'fish_wave', 'hug': 'fish_hug', 'surprise': 'fish_shock', 'sad': 'fish_cry',
@@ -146,19 +147,19 @@ def main():
                    'moved': 'fish_calm', 'back': 'fish_back'}
     for pose, donor in pose_donors.items():
         anchor = ANCHORS.get(pose, (300.0, 560.0))
-        new[f'bigfish_{pose}'] = convert(os.path.join(ORIG_DIR, 'bigfish', f'{pose}.png'),
+        new[f'bigfish_{pose}'] = convert(os.path.join(BF_DIR, f'{pose}.png'),
                                          donor, f'bigfish_{pose}', anchor=anchor, back=(pose == 'back'))
     for i in range(6):
-        new[f'bigfish_sw{i}'] = convert(os.path.join(ORIG_DIR, 'bigfish', f'walk_{i + 1}.png'),
+        new[f'bigfish_sw{i}'] = convert(os.path.join(WALK_DIR, 'bigfish', f'walk_{i + 1}.png'),
                                         f'fish_sw{i}', f'bigfish_sw{i}', side=True)
     for i, donor in enumerate(['fish_idle', 'fish_jump', 'fish_idle']):
-        new[f'bigfish_hop{i}'] = convert(os.path.join(ORIG_DIR, 'bigfish', f'hop_{i + 1}.png'),
+        new[f'bigfish_hop{i}'] = convert(os.path.join(BF_DIR, f'hop_{i + 1}.png'),
                                          donor, f'bigfish_hop{i}')
     for i in range(5):
-        new[f'bigfish_cry{i}'] = convert(os.path.join(ORIG_DIR, 'bigfish', f'cry_{i + 1}.png'),
+        new[f'bigfish_cry{i}'] = convert(os.path.join(BF_DIR, f'cry_{i + 1}.png'),
                                          'fish_cry', f'bigfish_cry{i}')
     for i in range(4):
-        new[f'bigfish_blink{i}'] = convert(os.path.join(ORIG_DIR, 'bigfish', f'blink_{i + 1}.png'),
+        new[f'bigfish_blink{i}'] = convert(os.path.join(BF_DIR, f'blink_{i + 1}.png'),
                                            'fish_idle', f'bigfish_blink{i}')
     rig.update(new)
     with open(RIG_PATH, 'w', encoding='utf-8') as f:

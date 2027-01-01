@@ -18,6 +18,6 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["人物/q版/大肥鱼/**/*.ts", "人物/代码/笨鱼/benyu.ts", "人物/代码/治愈表演/**/*.ts"],
+  "include": ["人物/代码/笨鱼/benyu.ts", "人物/q版/治愈表演/**/*.ts"],
   "exclude": ["存档", "node_modules"]
 }
