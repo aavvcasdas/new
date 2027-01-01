@@ -38,8 +38,8 @@
     {
       "path": "人物/index.json",
       "role": "derived-index",
-      "sha256": "eadee9d4c44ddbdec3ee8e3c4636ae8c1c2829a35015023c2422bd29871dc43e",
-      "bytes": 46570
+      "sha256": "d00a3ad4c4456ed0cca0557f49e7e3e8f5850b29e5afb137b2c7478835526d0b",
+      "bytes": 46567
     },
     {
       "path": "tools/cast/assets/fonts/ZCOOLKuaiLe-Regular.ttf",
