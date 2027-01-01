@@ -19,8 +19,10 @@ Q 版人物图包总目录：老图集表（像素图集管线）与新画图包
 
 | 文件夹 | 内容 |
 |---|---|
-| `治愈表演/` | 木偶模块（`puppet.ts`/`acts.ts`/`rig.json`/`assets/`）：`whale`/`claude`/`bigfish` 三角色新画版，新片默认。模块说明见其 `README.md`。 |
+| `治愈表演模块/` | 木偶模块（`puppet.ts`/`acts.ts`/`rig.json`/`assets/`）：`whale`/`claude`/`bigfish` 三角色新画版，新片默认。模块说明见其 `README.md`。 |
 | `走路原图/` | 走路包侧边走六帧原图：`whale/`、`claude/`、`bigfish/` 各 `walk_1..6.png`。说明见其 `README.md`。 |
 | `大肥鱼原图/` | 大肥鱼新画姿势与逐帧原图 26 张（姿势 14 + 小跳 3 + 流泪 5 + 眨眼 4）。说明见其 `README.md`。 |
 
-关系：`走路原图/` 与 `大肥鱼原图/` 是源 PNG，经 `治愈表演/生成蒙皮.py` 生成模块内的 `治愈表演/assets/*.webp` 与 `rig.json` 蒙皮；改原图后在 `治愈表演/` 目录重跑该脚本即可。`bigfish` 是备选形象，仅点名启用；`whale`/`claude` 新片默认走本图包。
+默认主角：文档未提及时，主角默认为本鲸（`whale`）、副主角为小克（`claude`）；`bigfish`（大肥鱼）为备选形象，仅点名启用。
+
+关系：`走路原图/` 与 `大肥鱼原图/` 是源 PNG，经 `治愈表演模块/生成蒙皮.py` 生成模块内的 `治愈表演模块/assets/*.webp` 与 `rig.json` 蒙皮；改原图后在 `治愈表演模块/` 目录重跑该脚本即可。`bigfish` 是备选形象，仅点名启用；`whale`/`claude` 新片默认走本图包。

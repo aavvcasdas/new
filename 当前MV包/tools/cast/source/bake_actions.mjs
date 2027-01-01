@@ -47,7 +47,7 @@ const spr = (k) => { const s = getBakedSprite(k); if (!s) throw new Error(`精�
 // whale 恢复图集版；bigfish_* 像素格仍为 whale_* 的逐项复制（同走 WHALE_MOTION/WHALE_LINK 与 eat 盖碗），
 // 供 wear 叠层与像素回退。
 // 当前在册七位：whale/gpt/claude/doubao/gemini/bigfish(大肥鱼)/fishcopy(本鲸扮小克)。
-// 新片默认（2026-12-29 定案）=治愈表演新画版 whale/claude/bigfish（见 人物/q版/治愈表演/）；
+// 新片默认（2026-12-29 定案）=治愈表演新画版 whale/claude/bigfish（见 人物/q版/治愈表演模块/）；
 // 本图集管线保留供旧工程与未迁移角色（gpt/gemini/doubao/fishcopy）。bigfish 仍为备选，点名才用。
 const CHARS = {
   whale:  { name: '本鲸', front: 'whale_idle', blink: 'whale_blink', wave: 'whale_wave', point: 'whale_point', side: 'whale_side', ratio: { neck: 0.47, hip: 0.72 } },
