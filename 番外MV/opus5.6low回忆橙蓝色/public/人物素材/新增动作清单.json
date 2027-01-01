@@ -1,0 +1,298 @@
+{
+  "frames": [
+    {
+      "file": "whale.run.png",
+      "dir": "本鲸_新增动作",
+      "character": "whale",
+      "pose": "run",
+      "label": "奔跑",
+      "anchorX": 0.823,
+      "w": 443,
+      "h": 525
+    },
+    {
+      "file": "whale.sit.png",
+      "dir": "本鲸_新增动作",
+      "character": "whale",
+      "pose": "sit",
+      "label": "坐地",
+      "anchorX": 0.245,
+      "w": 461,
+      "h": 513
+    },
+    {
+      "file": "whale.push.png",
+      "dir": "本鲸_新增动作",
+      "character": "whale",
+      "pose": "push",
+      "label": "推",
+      "anchorX": 0.459,
+      "w": 458,
+      "h": 520
+    },
+    {
+      "file": "whale.dive.png",
+      "dir": "本鲸_新增动作",
+      "character": "whale",
+      "pose": "dive",
+      "label": "飞扑",
+      "anchorX": 0.366,
+      "w": 534,
+      "h": 427
+    },
+    {
+      "file": "whale.sleep.png",
+      "dir": "本鲸_新增动作",
+      "character": "whale",
+      "pose": "sleep",
+      "label": "睡着",
+      "anchorX": 0.87,
+      "w": 512,
+      "h": 420
+    },
+    {
+      "file": "whale.mope.png",
+      "dir": "本鲸_新增动作",
+      "character": "whale",
+      "pose": "mope",
+      "label": "抱膝",
+      "anchorX": 0.326,
+      "w": 438,
+      "h": 481
+    },
+    {
+      "file": "whale.up.png",
+      "dir": "本鲸_新增动作",
+      "character": "whale",
+      "pose": "up",
+      "label": "举高",
+      "anchorX": 0.461,
+      "w": 396,
+      "h": 619
+    },
+    {
+      "file": "whale.throw.png",
+      "dir": "本鲸_新增动作",
+      "character": "whale",
+      "pose": "throw",
+      "label": "扔东西",
+      "anchorX": 0.511,
+      "w": 462,
+      "h": 596
+    },
+    {
+      "file": "whale.fall.png",
+      "dir": "本鲸_新增动作",
+      "character": "whale",
+      "pose": "fall",
+      "label": "摔倒",
+      "anchorX": 0.336,
+      "w": 434,
+      "h": 557
+    },
+    {
+      "file": "whale.tip.png",
+      "dir": "本鲸_新增动作",
+      "character": "whale",
+      "pose": "tip",
+      "label": "垫脚",
+      "anchorX": 0.429,
+      "w": 359,
+      "h": 623
+    },
+    {
+      "file": "whale.cup.png",
+      "dir": "本鲸_新增动作",
+      "character": "whale",
+      "pose": "cup",
+      "label": "捧着",
+      "anchorX": 0.449,
+      "w": 400,
+      "h": 625
+    },
+    {
+      "file": "whale.bawl.png",
+      "dir": "本鲸_新增动作",
+      "character": "whale",
+      "pose": "bawl",
+      "label": "大哭",
+      "anchorX": 0.462,
+      "w": 424,
+      "h": 507
+    },
+    {
+      "file": "fishcopy.run.png",
+      "dir": "本鲸扮小克_新增动作",
+      "character": "fishcopy",
+      "pose": "run",
+      "label": "奔跑",
+      "anchorX": 0.235,
+      "w": 419,
+      "h": 527
+    },
+    {
+      "file": "fishcopy.sit.png",
+      "dir": "本鲸扮小克_新增动作",
+      "character": "fishcopy",
+      "pose": "sit",
+      "label": "坐地",
+      "anchorX": 0.229,
+      "w": 455,
+      "h": 504
+    },
+    {
+      "file": "fishcopy.push.png",
+      "dir": "本鲸扮小克_新增动作",
+      "character": "fishcopy",
+      "pose": "push",
+      "label": "推",
+      "anchorX": 0.537,
+      "w": 472,
+      "h": 518
+    },
+    {
+      "file": "fishcopy.dive.png",
+      "dir": "本鲸扮小克_新增动作",
+      "character": "fishcopy",
+      "pose": "dive",
+      "label": "飞扑",
+      "anchorX": 0.652,
+      "w": 530,
+      "h": 401
+    },
+    {
+      "file": "fishcopy.sleep.png",
+      "dir": "本鲸扮小克_新增动作",
+      "character": "fishcopy",
+      "pose": "sleep",
+      "label": "睡着",
+      "anchorX": 0.792,
+      "w": 518,
+      "h": 337
+    },
+    {
+      "file": "fishcopy.mope.png",
+      "dir": "本鲸扮小克_新增动作",
+      "character": "fishcopy",
+      "pose": "mope",
+      "label": "抱膝",
+      "anchorX": 0.669,
+      "w": 428,
+      "h": 488
+    },
+    {
+      "file": "fishcopy.up.png",
+      "dir": "本鲸扮小克_新增动作",
+      "character": "fishcopy",
+      "pose": "up",
+      "label": "举高",
+      "anchorX": 0.478,
+      "w": 366,
+      "h": 622
+    },
+    {
+      "file": "fishcopy.fuse.png",
+      "dir": "本鲸扮小克_新增动作",
+      "character": "fishcopy",
+      "pose": "fuse",
+      "label": "点火",
+      "anchorX": 0.518,
+      "w": 438,
+      "h": 519
+    },
+    {
+      "file": "fishcopy.fall.png",
+      "dir": "本鲸扮小克_新增动作",
+      "character": "fishcopy",
+      "pose": "fall",
+      "label": "摔倒",
+      "anchorX": 0.337,
+      "w": 446,
+      "h": 545
+    },
+    {
+      "file": "fishcopy.tip.png",
+      "dir": "本鲸扮小克_新增动作",
+      "character": "fishcopy",
+      "pose": "tip",
+      "label": "垫脚",
+      "anchorX": 0.483,
+      "w": 324,
+      "h": 620
+    },
+    {
+      "file": "fishcopy.cup.png",
+      "dir": "本鲸扮小克_新增动作",
+      "character": "fishcopy",
+      "pose": "cup",
+      "label": "捧着",
+      "anchorX": 0.591,
+      "w": 339,
+      "h": 625
+    },
+    {
+      "file": "fishcopy.tug.png",
+      "dir": "本鲸扮小克_新增动作",
+      "character": "fishcopy",
+      "pose": "tug",
+      "label": "拔河",
+      "anchorX": 0.353,
+      "w": 402,
+      "h": 603
+    },
+    {
+      "file": "duo.hug.png",
+      "dir": "双人互动",
+      "character": "duo",
+      "pose": "hug",
+      "label": "抱抱",
+      "anchorX": 0.518,
+      "w": 614,
+      "h": 617
+    },
+    {
+      "file": "duo.back.png",
+      "dir": "双人互动",
+      "character": "duo",
+      "pose": "back",
+      "label": "背对背",
+      "anchorX": 0.51,
+      "w": 628,
+      "h": 577
+    },
+    {
+      "file": "duo.doze.png",
+      "dir": "双人互动",
+      "character": "duo",
+      "pose": "doze",
+      "label": "挨着睡",
+      "anchorX": 0.521,
+      "w": 677,
+      "h": 523
+    },
+    {
+      "file": "duo.joy.png",
+      "dir": "双人互动",
+      "character": "duo",
+      "pose": "joy",
+      "label": "牵手欢呼",
+      "anchorX": 0.516,
+      "w": 638,
+      "h": 626
+    }
+  ],
+  "reference": {
+    "whale": {
+      "frame": "w.idle",
+      "stdHeight": 87,
+      "refHeightPx": 468,
+      "unitsPerPixel": 0.1859
+    },
+    "fishcopy": {
+      "frame": "k.idle",
+      "stdHeight": 86,
+      "refHeightPx": 481,
+      "unitsPerPixel": 0.17879
+    }
+  }
+}

@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@font-face { font-family: "MVK"; src: url("./mv/assets/zcool.woff2") format("woff2"); }
+.mv-font { font-family: "MVK", "PingFang SC", "Microsoft YaHei", sans-serif; }
+body { margin: 0; background: #0b1230; font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
