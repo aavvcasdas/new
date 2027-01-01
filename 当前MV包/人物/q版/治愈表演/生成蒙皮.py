@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """由 原图/ 重新生成侧边走六帧与大肥鱼的姿势图和蒙皮（2026-12-29 安装记录）。
 
-输入：同级 ../走路/<角色>/*.png 与 ../大肥鱼/*.png（走路包原图，600x580、脚底锚点 (300,560)；
+输入：同级 ../走路原图/<角色>/*.png 与 ../大肥鱼原图/*.png（走路包原图，600x580、脚底锚点 (300,560)；
 大肥鱼 sway/eat/hug/surprise/bounce/back 六张是紧裁图，锚点在 ANCHORS 里）。
 供体（donor）：`补丁原始rig.json`（补丁.zip 内的原始 rig.json，原样保存）里
 的对应姿势条目，权重与锚点按归一化坐标重采样到新图的网格；三角形位图 T
@@ -21,8 +21,8 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 RIG_PATH = os.path.join(HERE, 'rig.json')
 ASSETS_DIR = os.path.join(HERE, 'assets')
-WALK_DIR = os.path.join(HERE, '..', '走路')
-BF_DIR = os.path.join(HERE, '..', '大肥鱼')
+WALK_DIR = os.path.join(HERE, '..', '走路原图')
+BF_DIR = os.path.join(HERE, '..', '大肥鱼原图')
 
 ANCHORS = {  # 大肥鱼紧裁姿势图相对左上角的脚底锚点（走路包 rig-data.json）
     'sway': (196, 499), 'eat': (187, 499), 'hug': (196, 501),
