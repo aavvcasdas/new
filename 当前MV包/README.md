@@ -12,7 +12,8 @@
 | `tools/cast/assets/` | `cast_atlas.png/.json`（像素总图集，本鲸等在册角色）、`cast_actions.json`（派生动作表）、`tachie/` 立绘与锚点、字体（原在模板引擎 assets 内，模板删除后迁至此处） |
 | `tools/cast/` | 图集与动作烘焙管线（`bake_atlas.mjs`、`source/bake_actions.mjs`、`source/*.js` 像素与动作数据；`hd-characters/` 为 Q 版高清重建数据） |
 | 模板引擎 / 样板 / 预览台 / CLI | 已删除（原 `通用模板/` 整目录于 2026-12-29 删除）——仓库不再提供模板与脚手架，每支工程的引擎与写法自理；`番外MV/` 单独存放的历史工程，只读不调用（细则见其 `AGENTS.md`） |
-| `人物/q版/` | Q版全量图集：whale、gpt、claude、gemini、doubao、`本鲸扮小克`、grok、笨鱼（含 `_px` 与来源说明）；大肥鱼骨骼版部件图与代码在 `大肥鱼/` 子目录 |
+| `人物/q版/` | Q版全量图集：whale、gpt、claude、gemini、doubao、`本鲸扮小克`、grok、笨鱼（含 `_px` 与来源说明）；旧大肥鱼骨骼版部件图与代码在 `大肥鱼/` 子目录（2026-12-29 起暂停使用，文件保留） |
+| `人物/代码/治愈表演/` | 2026-12-29 安装的补丁 v2 木偶模块（本鲸/小克/大肥鱼新画姿势 + WebGL2 蒙皮渲染）：侧边走用走路包六帧，大肥鱼在模块内；`puppet.ts`/`acts.ts`/`rig.json`/`assets/`，原图与生成脚本在同目录 |
 | `人物/index.json`、`atlas.png`、`角色索引.json`、`README.md`、`高清素材包说明.md` | Q版帧索引（sheet/atlas 矩形与 actions）、像素母图、角色名册 |
 | `设定/`（含 `动作库.md`、`立绘.md`、`人物/*.md` 全部人物设定） | 人设与动作设计文档 |
 | `docs/` | 制作入口等文档（`docs/mv/制作入口.md` 等） |
@@ -20,7 +21,7 @@
 | `tools/`、`assets.manifest.json` | 工具脚本（Q版重建、清单校验、MV上下文、QA 等）与资产版本清单 |
 
 在册人物（动作调用）：本鲸 `whale`（图集版）、龙娘 `gpt`、小克 `claude`、哈吉米 `gemini`、
-豆包 `doubao`（无高清补丁帧，走旧图集）、大肥鱼 `bigfish`（骨骼版）、本鲸扮小克 `fishcopy`。封存的 Kimi/千问/狐狸设定文档在 `设定/人物/`，不参与调用。
+豆包 `doubao`（无高清补丁帧，走旧图集）、大肥鱼 `bigfish`（治愈表演木偶版，模块在 `人物/代码/治愈表演/`；旧骨骼版暂停）、本鲸扮小克 `fishcopy`。封存的 Kimi/千问/狐狸设定文档在 `设定/人物/`，不参与调用。
 
 ## 调用逻辑（整体）
 
