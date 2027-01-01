@@ -5,7 +5,7 @@
 // cell/pad/margin 与每帧 sheet 矩形，帧名、行列、atlas 矩形、actions 保持不变。
 // 三表（gpt/gemini/本鲸扮小克）必须全部存在于补丁图集，缺帧直接报错（不许静默用旧图兜底或漏帧）。
 // whale/claude 的 Q 版表已于 2026-12-29 按用户要求删除、由 q版/治愈表演模块/ 图包替换，不再走本脚本；
-// 大肥鱼新图包在 q版/大肥鱼原图/，走路六帧在 q版/走路原图/。doubao 不在补丁内，保持原样；Grok / 笨鱼是独立静态图，不动。
+// 大肥鱼新图包（含走路六帧 walk_1..6）在 q版/大肥鱼原图/。doubao 不在补丁内，保持原样；Grok / 笨鱼是独立静态图，不动。
 // split_cast.py 重跑会把三表覆盖回旧图集裁图并重建整个 index，慎跑。
 // 用法：node tools/rebuild_qban_hd.mjs
 import fs from 'node:fs';

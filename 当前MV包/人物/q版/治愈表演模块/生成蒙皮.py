@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""由 原图/ 重新生成侧边走六帧与大肥鱼的姿势图和蒙皮（2026-12-29 安装记录）。
+"""重新生成大肥鱼的姿势图和蒙皮（2026-12-29 安装记录；2026-12-29 用户决定：whale/claude 侧走改回补丁原生帧 fish_sw0..7 / claude_walk0..2，不再由本脚本生成，脚本只生成 bigfish 的 32 项）。
 
-输入：同级 ../走路原图/<角色>/*.png 与 ../大肥鱼原图/*.png（走路包原图，600x580、脚底锚点 (300,560)；
+输入：同级 ../大肥鱼原图/*.png（走路包原图，600x580、脚底锚点 (300,560)，含 walk_1..6.png 六帧侧走；
 大肥鱼 sway/eat/hug/surprise/bounce/back 六张是紧裁图，锚点在 ANCHORS 里）。
 供体（donor）：`补丁原始rig.json`（补丁.zip 内的原始 rig.json，原样保存）里
 的对应姿势条目，权重与锚点按归一化坐标重采样到新图的网格；三角形位图 T
@@ -21,7 +21,6 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 RIG_PATH = os.path.join(HERE, 'rig.json')
 ASSETS_DIR = os.path.join(HERE, 'assets')
-WALK_DIR = os.path.join(HERE, '..', '走路原图')
 BF_DIR = os.path.join(HERE, '..', '大肥鱼原图')
 
 ANCHORS = {  # 大肥鱼紧裁姿势图相对左上角的脚底锚点（走路包 rig-data.json）
@@ -133,14 +132,7 @@ def convert(src_path, donor_key, out_name, anchor=(300.0, 560.0), side=False, ba
 
 def main():
     new = {}
-    for i in range(6):
-        new[f'fish_sw{i}'] = convert(os.path.join(WALK_DIR, 'whale', f'walk_{i + 1}.png'),
-                                     f'fish_sw{i}', f'fish_sw{i}', side=True)
-    cl_donors = ['claude_walk0', 'claude_walk1', 'claude_walk2',
-                 'claude_walk1', 'claude_walk0', 'claude_walk1']
-    for i in range(6):
-        new[f'claude_sw{i}'] = convert(os.path.join(WALK_DIR, 'claude', f'walk_{i + 1}.png'),
-                                       cl_donors[i], f'claude_sw{i}', side=True)
+    # whale/claude 侧走用补丁原生帧（rig 条目与 webp 已在模块内），不再生成；仅 bigfish 六帧侧走由本脚本从大肥鱼原图/walk_1..6.png 生成。
     pose_donors = {'idle': 'fish_idle', 'smile': 'fish_calm', 'sway': 'fish_hum', 'eat': 'fish_eat',
                    'wave': 'fish_wave', 'hug': 'fish_hug', 'surprise': 'fish_shock', 'sad': 'fish_cry',
                    'bounce': 'fish_jump', 'sing': 'fish_sing', 'offer': 'fish_offer', 'bow': 'fish_bow',
@@ -150,7 +142,7 @@ def main():
         new[f'bigfish_{pose}'] = convert(os.path.join(BF_DIR, f'{pose}.png'),
                                          donor, f'bigfish_{pose}', anchor=anchor, back=(pose == 'back'))
     for i in range(6):
-        new[f'bigfish_sw{i}'] = convert(os.path.join(WALK_DIR, 'bigfish', f'walk_{i + 1}.png'),
+        new[f'bigfish_sw{i}'] = convert(os.path.join(BF_DIR, f'walk_{i + 1}.png'),
                                         f'fish_sw{i}', f'bigfish_sw{i}', side=True)
     for i, donor in enumerate(['fish_idle', 'fish_jump', 'fish_idle']):
         new[f'bigfish_hop{i}'] = convert(os.path.join(BF_DIR, f'hop_{i + 1}.png'),

@@ -77,8 +77,8 @@ function fishActs(main: string): Record<string, Act> {
     walk: { label: '正面小步走', note: '抬脚交替，重心压向支撑脚', dur: 1.44, arts: [[0, I]], pose: (t) => step(t, 1.44, 15) },
     walk_back: { label: '背面走', note: '新画的八帧背面走路循环', dur: 1.6, fade: 0.001, arts: [[0, 'fish_bw0'], [0.2, 'fish_bw1'], [0.4, 'fish_bw2'], [0.6, 'fish_bw3'], [0.8, 'fish_bw4'], [1.0, 'fish_bw5'], [1.2, 'fish_bw6'], [1.4, 'fish_bw7']], pose: () => ({ br: 0.3, wind: 0.9 }) },
     idle_back: { label: '背面待机', note: '只剩呼吸和发梢', dur: 8, arts: [[0, 'fish_back']], pose: (t) => base(t, 8, 1.3) },
-    walk_side: { label: '侧面走', note: '走路包六帧侧面走（walk_1..6），一轮两步', dur: 1.6, fade: 0.001, arts: [[0, 'fish_sw0'], [0.27, 'fish_sw1'], [0.53, 'fish_sw2'], [0.8, 'fish_sw3'], [1.07, 'fish_sw4'], [1.33, 'fish_sw5']], pose: () => ({ br: 0.3, wind: 0.9 }) },
-    run_side: { label: '侧面小跑', note: '同一套六帧侧面走加快播', dur: 0.96, fade: 0.001, arts: [[0, 'fish_sw0'], [0.16, 'fish_sw1'], [0.32, 'fish_sw2'], [0.48, 'fish_sw3'], [0.64, 'fish_sw4'], [0.8, 'fish_sw5']], pose: () => ({ br: 0.5, wind: 1.5, lean: 0.03 }) },
+    walk_side: { label: '侧面走', note: '新画的八帧侧面走路循环', dur: 1.6, fade: 0.001, arts: [[0, 'fish_sw0'], [0.2, 'fish_sw1'], [0.4, 'fish_sw2'], [0.6, 'fish_sw3'], [0.8, 'fish_sw4'], [1.0, 'fish_sw5'], [1.2, 'fish_sw6'], [1.4, 'fish_sw7']], pose: () => ({ br: 0.3, wind: 0.9 }) },
+    run_side: { label: '侧面小跑', note: '同一套八帧中间帧加快播', dur: 0.96, fade: 0.001, arts: [[0, 'fish_sw0'], [0.12, 'fish_sw1'], [0.24, 'fish_sw2'], [0.36, 'fish_sw3'], [0.48, 'fish_sw4'], [0.6, 'fish_sw5'], [0.72, 'fish_sw6'], [0.84, 'fish_sw7']], pose: () => ({ br: 0.5, wind: 1.5, lean: 0.03 }) },
   };
 }
 const C = 'claude_idle';
@@ -100,7 +100,7 @@ const claude: Record<string, Act> = {
   sway: { label: '随歌轻摆', note: '胯先走，头最后到', dur: 8, arts: [[0, 'claude_hum']], pose: (t) => add(base(t), { sway: S(t, 4) * 7.5, hip: S(t, 4, 0.07) * 5, head: -S(t, 4, -0.09) * 0.036, yaw: S(t, 4, -0.1) * 0.18, mouth: syl(t) * 0.8, aR: S(t, 4, -0.1) * 0.05, blush: 0.3 }) },
   spin: { label: '慢慢转一圈', note: '转完接一个提裙', dur: 4.6, fade: 0.2, arts: [[0, C], [0.7, 'claude_walk1'], [1.25, 'claude_back'], [1.8, 'claude_walk1', 1], [2.3, 'claude_curtsy'], [3.8, C]], pose: (t) => ({ br: breath(t, 4.6), sx: turn(t, [0.78, 1.33, 1.88, 2.38]), y: -Math.sin(Math.PI * cl((t - 0.5) / 1.9)) * 5, sway: K(t, [[0, 0], [0.5, -4], [1.5, 3], [2.6, 2], [3.6, 0]]), sq: 1 - 0.02 * K(t, [[2.3, 0], [2.9, 1], [3.4, 1], [3.9, 0]]), eye: K(t, [[0.4, 0], [0.55, 0.6], [0.8, 0], [3.6, 0.6], [4.1, 0]]), wind: 1.5 }) },
   walk: { label: '正面小步走', note: '步子更小，肩几乎不动', dur: 1.6, arts: [[0, C]], pose: (t) => step(t, 1.6, 11) },
-  walk_side: { label: '侧面走', note: '走路包六帧侧面走（walk_1..6），慢步一轮两步', dur: 1.68, fade: 0.001, arts: [[0, 'claude_sw0'], [0.28, 'claude_sw1'], [0.56, 'claude_sw2'], [0.84, 'claude_sw3'], [1.12, 'claude_sw4'], [1.4, 'claude_sw5']], pose: () => ({ br: 0.3, wind: 0.9 }) },
+  walk_side: { label: '侧面走', note: '慢步，一轮两步', dur: 1.68, fade: 0.1, arts: [[0, 'claude_walk0'], [0.42, 'claude_walk1'], [0.84, 'claude_walk2'], [1.26, 'claude_walk1']], pose: (t) => add(side(t, 1.68), { eye: blink(t, 0.5) * 0.9 }) },
   walk_back: { label: '背面走', note: '同正面步态', dur: 1.6, arts: [[0, 'claude_back']], pose: (t) => step(t, 1.6, 11) },
   idle_back: { label: '背面待机', note: '只剩呼吸和发梢', dur: 8, arts: [[0, 'claude_back']], pose: (t) => base(t, 8, 1.1) },
 };
