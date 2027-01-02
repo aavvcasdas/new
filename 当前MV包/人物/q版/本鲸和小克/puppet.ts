@@ -220,6 +220,17 @@ export class PuppetRenderer {
     } else this.layer(f.art, f.p, f.flip, x, y, s, 1, 0, 0, 0, tint);
   }
 }
+/**
+ * 整个页面只开一个 WebGL2 上下文。Remotion 每一帧都调用它，不能每帧 new 一个（浏览器上限约 8–16 个，超了 CONTEXT_LOST）。
+ * 尺寸变化时只改 region，纹理缓存保留。
+ */
+let SHARED: PuppetRenderer | null = null;
+export function sharedRenderer(w = 1280, h = 720): PuppetRenderer {
+  if (!SHARED) SHARED = new PuppetRenderer(w, h);
+  else SHARED.region(w, h);
+  return SHARED;
+}
+
 /** 把当前帧的骨骼网格画成线框，调试权重用 */
 export function wire(g: CanvasRenderingContext2D, f: Frame, x: number, y: number, s: number) {
   const m = deform(f.art, f.p, 0, 0, 0), q = f.flip ? -1 : 1, px = (i: number) => x + (m.buf[i * 4] * q + 0) * s + f.p.x * s, py = (i: number) => y + m.buf[i * 4 + 1] * s + f.p.y * s;

@@ -16,23 +16,43 @@
 
 ## 接入
 
+模块入口是 `index.ts`（`export * from './puppet'; export * from './acts';`），按工程实际相对路径引用，例如 `import { sharedRenderer, perform } from '../人物/q版/本鲸和小克/index';`。
+
 ```ts
-import { PuppetRenderer, perform, actAt, artUrl } from './治愈表演'; // 按工程实际相对路径引用
+import { sharedRenderer, perform, type Cue } from './index';
 
-const R = new PuppetRenderer(1280, 720);
-await R.load(['fish_idle', 'claude_idle', 'bigfish_idle'], artUrl); // 或自己给 (art) => 图片地址
+const R = sharedRenderer(1280, 720);          // 整页只开一个 WebGL2 上下文
+await R.load(['fish_idle', 'claude_idle'], (art) => `/puppet/${art}.webp`); // 地址由使用工程给，见下
 
-// 整段演出：cues 是动作时间轴
-const frame = perform('whale', [
+const cues: Cue[] = [
   { t: 0, act: 'idle' },
-  { t: 4, act: 'gaze' },
+  { t: 4, act: 'look' },
   { t: 9, act: 'sing' },
-], T);
+];
+
+// 某一帧：T 只能由帧号算出来（纯函数），不能依赖上一帧
+const T = frame / fps;
+const f = perform('whale', cues, T);
 R.clear();
-R.draw(frame, 640, 660, 1); // x、y 是脚底画布坐标，最后一个参数是每角色单位像素
+R.draw(f, 640, 660, 1); // x、y 是脚底画布坐标，最后一个参数是每角色单位像素
 ```
 
-`artUrl` 不在本模块内：姿势地址由使用工程自己给（例如 Vite 的 `import.meta.glob('./assets/*.webp', { query: '?url' })`，或把 `assets/` 当静态目录发）。three.js 工程可以把渲染器画布离屏后当 `CanvasTexture` 用。
+### 地址由使用工程给（两条路，选定一条，不混用）
+
+- **Remotion（推荐）**：`assets/*.webp` 拷进工程的 `public/puppet/`，用 `staticFile()` 取地址，例如 `(art) => staticFile('puppet/' + art + '.webp')`。`@remotion/bundler` 走 webpack，**不要**用 Vite 的 `import.meta.glob`。`R.load` 必须放在 `delayRender` / `continueRender` 之间，图片没到位不出帧。
+- **纯 Vite 应用**（不经 Remotion）：可以用 `import.meta.glob('./assets/*.webp', { query: '?url', import: 'default', eager: true })` 取地址。
+
+three.js 工程可以把渲染器画布离屏后当 `CanvasTexture` 用。
+
+## 接入 Remotion 的硬约束
+
+1. **每帧是纯函数**：`useCurrentFrame()` → `T = frame / fps` → `perform(c, cues, T)` → `R.clear(); R.draw(...)`。不写 `requestAnimationFrame` 循环，不把上一帧的状态带到下一帧。Remotion 会乱序、并发、seek 地跑帧。`perform` 内部的弹簧每次从 `T-1.7s` 重算，所以任意 T 结果一致。
+2. **WebGL 上下文只开一个**：用 `sharedRenderer()`，不要每帧 `new PuppetRenderer()`。每个渲染页面一个上下文；Remotion 的多页面并发各持一个，在浏览器上限内。
+3. **资源**：图片走 `staticFile` 并在 `delayRender` 里等 `load()` 完成（见上）。
+4. 本模块只负责人物。音轨、字体、歌词卡点属于使用工程，见根目录 `当前MV包/AGENTS.md` 与各工程自己的 README；约定如下：
+   - `useAudioData()` / `getAudioData()` 只认 `.wav`，mp3/m4a 先用 ffmpeg 转 wav 再用；
+   - 字体用 `@remotion/fonts` 的 `loadFont()` 并在 `delayRender` 里等就绪；ZCOOL KuaiLe 不含日文假名，日文歌词要另配 OFL 日文字体；
+   - 卡点用真实音频对齐（`measured`），不要用 BPM 硬算 `frame = bar * k`。
 
 角色 id：`whale` 本鲸（姿势名 `fish_*`）、`claude` 小克（`claude_*`）、`bigfish` 大肥鱼（`bigfish_*`）。
 
